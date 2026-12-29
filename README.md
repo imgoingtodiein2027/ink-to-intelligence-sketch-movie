@@ -2,16 +2,32 @@
 
 A **58-minute, 39-second** (`3,519.33 s`, `52,790` frames) hand-drawn animated sketch feature film explaining how to design your own programming language (**SparkScript** `.spark`) and build autonomous AI agents from scratch — complete with smooth neural voiceovers, procedural SFX, mood-matched ducked ambient score, **10 language subtitles**, **5 completed free neural audio tracks**, and an **offline 74-language dubbing engine**.
 
-## Watch & Download Full Movies (GitHub Releases)
+## Watch & Download Directly from This Repo
 
-Full-length videos exceed Git's 100 MB commit limit, so they are attached directly under [**Releases → `v1.0.0`**](https://github.com/imgoingtodiein2027/ink-to-intelligence-sketch-movie/releases/tag/v1.0.0):
+Every chapter video (`21–23 MB`) and neural audio track (`42–43 MB`) is well below GitHub's 100 MB limit, so you can download or watch every single part right here with **no external links required**:
 
-| File | Description |
-|---|---|
-| **`ink_to_intelligence_1hr_sketch_movie.mp4`** (`216 MB`) | Full `58:39` `1280×720` movie with smooth young male English narration (`en-US-AndrewNeural`), burned-in sketchbook subtitles, SFX, ambient score, and 10 chapter markers |
-| **`ink_to_intelligence_10subs_multilang.mkv`** (`~350 MB`) | Spotless **no-burned-subtitle** `1280×720` movie with **5 selectable neural audio tracks** (English, Hindi, Spanish, German, Mandarin) + **10 selectable UTF-8 subtitle tracks** (`en`, `hi`, `ta`, `te`, `bn`, `mr`, `es`, `fr`, `de`, `zh`) + 10 chapters *(open in VLC / mpv / Plex to switch audio & subtitles seamlessly!)* |
-| **`ink_to_intelligence_subtitles_10lang.zip`** (`~767 KB`) | All 20 standalone subtitle files (`.srt` + `.vtt`) in 10 languages |
-| **`ink_to_intelligence_preview_reel.mp4`** (`2.3 MB`) | 99-second highlight preview clip (also committed under `output/`) |
+- **Quick 99-second Highlight Preview:** [`output/ink_to_intelligence_preview_reel.mp4`](output/ink_to_intelligence_preview_reel.mp4) (`2.3 MB`)
+- **All 10 Chapters (full 58m 39s English movie, burned-in subtitles, `216 MB` total):**
+  - [Ch 01 — The Blank Page (`06:11`, 23 MB)](movies/chapters/ch01.mp4)
+  - [Ch 02 — The Lexer (`05:42`, 22 MB)](movies/chapters/ch02.mp4)
+  - [Ch 03 — The Parser & AST (`05:53`, 22 MB)](movies/chapters/ch03.mp4)
+  - [Ch 04 — Bringing Code to Life (`05:47`, 22 MB)](movies/chapters/ch04.mp4)
+  - [Ch 05 — Speed & Bytecode (`05:46`, 22 MB)](movies/chapters/ch05.mp4)
+  - [Ch 06 — Meet the AI Agent (`05:45`, 21 MB)](movies/chapters/ch06.mp4)
+  - [Ch 07 — Hands and Eyes (`05:56`, 22 MB)](movies/chapters/ch07.mp4)
+  - [Ch 08 — Remembering Everything (`05:56`, 22 MB)](movies/chapters/ch08.mp4)
+  - [Ch 09 — Teams of Agents (`06:00`, 23 MB)](movies/chapters/ch09.mp4)
+  - [Ch 10 — Trust & Launch (`05:43`, 22 MB)](movies/chapters/ch10.mp4)
+  - *Merge into one single MP4 losslessly in 2 seconds:* `bash movies/assemble_from_repo.sh`
+- **Full 58m 39s Free Neural Audio Tracks (`movies/audio_tracks/`, `42–43 MB` each):**
+  - [English — `en-US-AndrewNeural`](movies/audio_tracks/ink_to_intelligence_en.m4a)
+  - [Hindi (हिन्दी) — `hi-IN-MadhurNeural`](movies/audio_tracks/ink_to_intelligence_hi.m4a)
+  - [Spanish (Español) — `es-MX-JorgeNeural`](movies/audio_tracks/ink_to_intelligence_es.m4a)
+  - [German (Deutsch) — `de-DE-ChristophNeural`](movies/audio_tracks/ink_to_intelligence_de.m4a)
+  - [Mandarin (中文) — `zh-CN-YunxiNeural`](movies/audio_tracks/ink_to_intelligence_zh.m4a)
+- **All 10 Language Subtitles (`.srt` + `.vtt`):**
+  - ZIP bundle: [`output/ink_to_intelligence_subtitles_10lang.zip`](output/ink_to_intelligence_subtitles_10lang.zip) (`763 KB`)
+  - Individual files in [`output/subtitles/`](output/subtitles/): `en`, `hi`, `ta` (Tamil), `te` (Telugu), `bn` (Bengali), `mr` (Marathi), `es`, `fr` (French), `de`, `zh`.
 
 ## Preview Gallery
 
@@ -29,50 +45,28 @@ Full-length videos exceed Git's 100 MB commit limit, so they are attached direct
 
 ![Finale Credits](gallery/frame_ch10_finale.png)
 
-## Chapters (`58:39`, 9,182 English Words)
-
-| Ch | Start | Duration | Title |
-|---|---|---|---|
-| 01 | `00:00` | `06:11` | **The Blank Page** — Why Invent a Coding Language? |
-| 02 | `06:11` | `05:42` | **The Lexer** — Turning Raw Text into Tokens |
-| 03 | `11:53` | `05:53` | **The Parser & AST** — Finding Structure in Chaos |
-| 04 | `17:46` | `05:47` | **Bringing Code to Life** — The Tree-Walking Interpreter |
-| 05 | `23:33` | `05:46` | **Speed & Bytecode** — Building a Virtual Machine |
-| 06 | `29:20` | `05:45` | **Meet the AI Agent** — Beyond a Single Prompt |
-| 07 | `35:04` | `05:56` | **Hands and Eyes** — Tool Calling, APIs & MCP |
-| 08 | `41:00` | `05:56` | **Remembering Everything** — Working, Episodic & Semantic Memory |
-| 09 | `46:57` | `06:00` | **Teams of Agents** — Orchestration & Native SparkScript |
-| 10 | `52:56` | `05:43` | **Trust & Launch** — Guardrails, Evals & Grand Finale |
-
-## Languages Included
-
-- **Voiceover + word-synced subtitles ready now (5):**
-  - English (`en-US-AndrewNeural`)
-  - Hindi — हिन्दी (`hi-IN-MadhurNeural`)
-  - Spanish — Español (`es-MX-JorgeNeural`)
-  - German — Deutsch (`de-DE-ChristophNeural`)
-  - Mandarin Chinese — 中文 (`zh-CN-YunxiNeural`)
-- **Translated scripts & selectable UTF-8 subtitles ready now (+5 = 10 total):**
-  - Tamil — தமிழ் (`ta`), Telugu — తెలుగు (`te`), Bengali — বাংলা (`bn`), Marathi — मराठी (`mr`), French — Français (`fr`)
-
 ## Dub into All 74+ Free Languages
 
 This repo includes `engine/dub_language.py` and `engine/translate_nllb.py`, supporting **309 free neural voices across 75 locales** via `edge-tts` plus offline local translation via **NLLB-200-distilled-600M**. *(Note: `edge-tts` currently provides 0 Punjabi `pa` voices; NLLB-200 still covers Punjabi text/subtitles.)*
 
-See [`output/USAGE_74_LANGUAGES.md`](output/USAGE_74_LANGUAGES.md) for copy-paste commands:
+French (`fr`), Marathi (`mr`), Tamil (`ta`), Telugu (`te`), and Bengali (`bn`) already have translated 80-scene scripts (`i18n/`) and synced subtitles (`output/subtitles/`). To generate their audio tracks or add any other language:
 
 ```bash
 python3 engine/dub_language.py --list-languages
 python3 engine/dub_language.py --lang fr --rate +6%
+python3 engine/dub_language.py --lang ta --rate +20%
 python3 engine/dub_language.py --lang ja --auto-translate --gender male
 python3 engine/mux_multilang.py
 ```
 
+See [`output/USAGE_74_LANGUAGES.md`](output/USAGE_74_LANGUAGES.md) for the full guide.
+
 ## Repository Layout
 
+- `movies/` — All 10 full-length chapter MP4s, 5 neural audio tracks, and `assemble_from_repo.sh`
 - `MOVIE_BIBLE.md` / `CHAPTER_SCHEMA.md` — SparkScript syntax & visual storyboard schema
-- `chapters/ch01.json` .. `ch10.json` — All 10 structured sketch chapters (80 scenes)
-- `i18n/` — Source English + 9 translated 80-scene scripts (`hi`, `ta`, `te`, `bn`, `mr`, `es`, `fr`, `de`, `zh`)
-- `engine/` — PyCairo sketch animation engine, procedural SFX & ambient music synthesizer, TTS dubber, offline NLLB-200 translator, and FFmpeg MKV/MP4 muxer
+- `chapters/ch01.json` .. `ch10.json` — Structured sketch chapters (80 scenes)
+- `i18n/` — English source + 9 translated 80-scene scripts (`hi`, `ta`, `te`, `bn`, `mr`, `es`, `fr`, `de`, `zh`)
+- `engine/` — PyCairo sketch animation engine, procedural SFX & ambient score synthesizer, TTS dubber, offline NLLB-200 translator, and FFmpeg MKV/MP4 muxer
 - `output/` — `SCREENPLAY.md`, `USAGE_74_LANGUAGES.md`, standalone `.srt`/`.vtt` subtitles, ZIP pack, manifest, and `2.3 MB` preview reel
 - `gallery/` — Decoded preview frames from the final master MP4
