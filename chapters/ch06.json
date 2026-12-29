@@ -1,0 +1,854 @@
+{
+  "chapter": 6,
+  "title": "Meet the AI Agent",
+  "subtitle": "Beyond a Single Prompt",
+  "act": 3,
+  "mood": "futuristic",
+  "scenes": [
+    {
+      "id": "ch06_s01",
+      "title": "Act III Begins",
+      "theme": "sunset_paper",
+      "transition_in": "iris",
+      "camera": "zoom_in",
+      "narration": "Welcome to Act Three of Ink to Intelligence. Over the first two acts, we built a real programming language from scratch, complete with a lexer, a parser, an interpreter, and a bytecode virtual machine. Now our code is fast and reliable. In Chapter Six, we take the leap from plain programs to living workflows. Meet the AI agent.",
+      "sfx": [
+        { "type": "whoosh", "at_frac": 0.0 },
+        { "type": "chime", "at_frac": 0.28 },
+        { "type": "rise", "at_frac": 0.72 }
+      ],
+      "elements": [
+        {
+          "type": "title_card",
+          "kicker": "CHAPTER 06  •  ACT III",
+          "title": "Meet the AI Agent",
+          "subtitle": "Beyond a Single Prompt",
+          "color": "teal",
+          "at_frac": 0.02
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "wave",
+          "x": 0.11,
+          "y": 0.62,
+          "scale": 0.85,
+          "speech": "Welcome to Act Three!",
+          "at_frac": 0.22
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "celebrate",
+          "x": 0.89,
+          "y": 0.62,
+          "scale": 0.85,
+          "speech": "Hi, I'm Nova!",
+          "at_frac": 0.44
+        },
+        {
+          "type": "badge",
+          "text": "FROM FAST CODE TO GOAL-DRIVEN AGENTS",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.68
+        }
+      ]
+    },
+    {
+      "id": "ch06_s02",
+      "title": "Chatbot vs Workflow vs Agent",
+      "theme": "paper",
+      "transition_in": "page_turn",
+      "camera": "pan_right",
+      "narration": "People toss the word agent around for almost anything powered by a language model, so let us draw a crisp line between three very different systems. First comes a classic chatbot. You send one prompt, it sends one answer, and the human decides what happens next. Second is a workflow. Here, a developer hardcodes the path ahead of time, step A leads to step B, then step C, like following a strict kitchen recipe card. An autonomous agent changes who holds the steering wheel. Instead of fixed steps, you hand it a goal. It inspects the situation, chooses its own next move, checks what happened, and loops back until the job is done. Same model underneath, completely different control flow on top.",
+      "sfx": [
+        { "type": "page_turn", "at_frac": 0.0 },
+        { "type": "pop", "at_frac": 0.14 },
+        { "type": "pop", "at_frac": 0.30 },
+        { "type": "zap", "at_frac": 0.56 },
+        { "type": "aha", "at_frac": 0.78 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Chatbot vs Workflow vs Agent",
+          "sub": "Who holds the steering wheel?",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "blue",
+          "at_frac": 0.02
+        },
+        {
+          "type": "box",
+          "label": "1. Chatbot",
+          "sub": "1 prompt -> 1 reply",
+          "x": 0.05,
+          "y": 0.27,
+          "w": 0.26,
+          "h": 0.18,
+          "fill": "slate_soft",
+          "color": "gray",
+          "icon": "chat",
+          "at_frac": 0.12
+        },
+        {
+          "type": "arrow",
+          "x1": 0.31,
+          "y1": 0.36,
+          "x2": 0.37,
+          "y2": 0.36,
+          "label": "",
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.24
+        },
+        {
+          "type": "box",
+          "label": "2. Workflow",
+          "sub": "Fixed A -> B -> C steps",
+          "x": 0.37,
+          "y": 0.27,
+          "w": 0.26,
+          "h": 0.18,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "layers",
+          "at_frac": 0.28
+        },
+        {
+          "type": "arrow",
+          "x1": 0.63,
+          "y1": 0.36,
+          "x2": 0.69,
+          "y2": 0.36,
+          "label": "",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.42
+        },
+        {
+          "type": "box",
+          "label": "3. AI Agent",
+          "sub": "Goal-driven loop",
+          "x": 0.69,
+          "y": 0.27,
+          "w": 0.26,
+          "h": 0.18,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "bot",
+          "at_frac": 0.46
+        },
+        {
+          "type": "arrow",
+          "x1": 0.90,
+          "y1": 0.26,
+          "x2": 0.74,
+          "y2": 0.26,
+          "label": "loop",
+          "color": "coral",
+          "style": "curved",
+          "pulse": true,
+          "at_frac": 0.56
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            { "label": "Prompt", "sub": "Human steers", "color": "gray" },
+            { "label": "Chain", "sub": "Code steers", "color": "blue" },
+            { "label": "Router", "sub": "Rules branch", "color": "amber" },
+            { "label": "Agent", "sub": "Goal loops", "color": "teal" }
+          ],
+          "x": 0.06,
+          "y": 0.52,
+          "w": 0.88,
+          "at_frac": 0.64
+        },
+        {
+          "type": "badge",
+          "text": "SAME MODEL  •  DIFFERENT CONTROL FLOW",
+          "x": 0.50,
+          "y": 0.73,
+          "color": "amber",
+          "at_frac": 0.76
+        }
+      ]
+    },
+    {
+      "id": "ch06_s03",
+      "title": "The 6 Layers of an Agent",
+      "theme": "blueprint",
+      "transition_in": "whoosh",
+      "camera": "zoom_out",
+      "narration": "So what actually turns a bare model call into a real software agent? Almost every production agent you meet shares six architectural layers stacked like a clean blueprint. At the top sits perception, translating messy prompts, files, and incoming events into clear signals. Next comes reasoning, where the language model weighs choices and decides what matters. Beneath that is planning, breaking a big vague objective into smaller, achievable steps. Layer four is memory, holding both the immediate conversation and useful lessons from earlier runs. Layer five is tool use, letting the agent call outside functions, inspect code, or search for fresh facts. Finally, holding everything up as the foundation, sits oversight: budgets, validation checks, and hard stop rules that keep our bot Nova safe.",
+      "sfx": [
+        { "type": "whoosh", "at_frac": 0.0 },
+        { "type": "tick", "at_frac": 0.14 },
+        { "type": "tick", "at_frac": 0.34 },
+        { "type": "tick", "at_frac": 0.56 },
+        { "type": "chime", "at_frac": 0.74 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "The 6 Layers of an AI Agent",
+          "sub": "Production stack, top to foundation",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02
+        },
+        {
+          "type": "box",
+          "label": "1. Perception",
+          "sub": "Prompts, files & events",
+          "x": 0.06,
+          "y": 0.20,
+          "w": 0.59,
+          "h": 0.08,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "eye",
+          "at_frac": 0.10
+        },
+        {
+          "type": "box",
+          "label": "2. Reasoning",
+          "sub": "Model weighs choices",
+          "x": 0.06,
+          "y": 0.29,
+          "w": 0.59,
+          "h": 0.08,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "brain",
+          "at_frac": 0.22
+        },
+        {
+          "type": "box",
+          "label": "3. Planning",
+          "sub": "Splits goal into steps",
+          "x": 0.06,
+          "y": 0.38,
+          "w": 0.59,
+          "h": 0.08,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "tree",
+          "at_frac": 0.34
+        },
+        {
+          "type": "box",
+          "label": "4. Memory",
+          "sub": "Context & past lessons",
+          "x": 0.06,
+          "y": 0.47,
+          "w": 0.59,
+          "h": 0.08,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "db",
+          "at_frac": 0.46
+        },
+        {
+          "type": "box",
+          "label": "5. Tool Use",
+          "sub": "APIs, search & sandbox",
+          "x": 0.06,
+          "y": 0.56,
+          "w": 0.59,
+          "h": 0.08,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "wrench",
+          "at_frac": 0.58
+        },
+        {
+          "type": "box",
+          "label": "6. Oversight",
+          "sub": "Budgets, checks & stop rules",
+          "x": 0.06,
+          "y": 0.65,
+          "w": 0.59,
+          "h": 0.08,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "shield",
+          "at_frac": 0.70
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "point",
+          "x": 0.82,
+          "y": 0.60,
+          "scale": 0.90,
+          "speech": "My 6 layers!",
+          "at_frac": 0.16
+        },
+        {
+          "type": "note",
+          "text": "Oversight is the bedrock that keeps every run safe!",
+          "x": 0.69,
+          "y": 0.22,
+          "w": 0.25,
+          "color": "yellow",
+          "angle": 2,
+          "at_frac": 0.75
+        }
+      ]
+    },
+    {
+      "id": "ch06_s04",
+      "title": "Inside the ReAct Loop",
+      "theme": "paper",
+      "transition_in": "page_turn",
+      "camera": "static",
+      "narration": "The beating heart inside most agents is a deceptively simple rhythm called the ReAct loop, short for reason and act. Think of it like a chef tasting a sauce before adding more salt. First comes a thought, where the model reviews its goal and plans the single best next move. Next comes an action, either calling an external tool or deciding to deliver the final answer. Then comes an observation, where the runtime feeds back what actually happened in the real world, not what the model imagined. With that fresh evidence on the table, the loop spins back to another thought. That cycle repeats until a clear stop condition fires: either the goal is genuinely met, or our step counter hits its limit.",
+      "sfx": [
+        { "type": "page_turn", "at_frac": 0.0 },
+        { "type": "pencil", "at_frac": 0.16 },
+        { "type": "zap", "at_frac": 0.34 },
+        { "type": "pop", "at_frac": 0.56 },
+        { "type": "aha", "at_frac": 0.78 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Inside the ReAct Loop",
+          "sub": "Reason + Act until stop condition",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02
+        },
+        {
+          "type": "box",
+          "label": "Thought",
+          "sub": "Plan next move",
+          "x": 0.24,
+          "y": 0.22,
+          "w": 0.20,
+          "h": 0.14,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "brain",
+          "at_frac": 0.14
+        },
+        {
+          "type": "arrow",
+          "x1": 0.44,
+          "y1": 0.29,
+          "x2": 0.53,
+          "y2": 0.47,
+          "label": "choose",
+          "color": "violet",
+          "style": "curved",
+          "pulse": true,
+          "at_frac": 0.26
+        },
+        {
+          "type": "box",
+          "label": "Action",
+          "sub": "Call tool or answer",
+          "x": 0.43,
+          "y": 0.47,
+          "w": 0.20,
+          "h": 0.14,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "bolt",
+          "at_frac": 0.30
+        },
+        {
+          "type": "arrow",
+          "x1": 0.43,
+          "y1": 0.54,
+          "x2": 0.25,
+          "y2": 0.54,
+          "label": "result",
+          "color": "amber",
+          "style": "curved",
+          "pulse": true,
+          "at_frac": 0.42
+        },
+        {
+          "type": "box",
+          "label": "Observation",
+          "sub": "Read real feedback",
+          "x": 0.05,
+          "y": 0.47,
+          "w": 0.20,
+          "h": 0.14,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "eye",
+          "at_frac": 0.46
+        },
+        {
+          "type": "arrow",
+          "x1": 0.15,
+          "y1": 0.47,
+          "x2": 0.24,
+          "y2": 0.29,
+          "label": "repeat",
+          "color": "teal",
+          "style": "curved",
+          "pulse": true,
+          "at_frac": 0.58
+        },
+        {
+          "type": "arrow",
+          "x1": 0.63,
+          "y1": 0.54,
+          "x2": 0.74,
+          "y2": 0.54,
+          "label": "stop met",
+          "color": "green",
+          "style": "dashed",
+          "pulse": true,
+          "at_frac": 0.66
+        },
+        {
+          "type": "box",
+          "label": "Final Answer",
+          "sub": "Return to user",
+          "x": 0.74,
+          "y": 0.47,
+          "w": 0.21,
+          "h": 0.14,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "check",
+          "at_frac": 0.70
+        },
+        {
+          "type": "note",
+          "text": "Chef rule: taste the sauce before adding more salt!",
+          "x": 0.70,
+          "y": 0.22,
+          "w": 0.24,
+          "color": "yellow",
+          "angle": -3,
+          "at_frac": 0.50
+        },
+        {
+          "type": "badge",
+          "text": "STOP WHEN: GOAL MET  OR  MAX STEPS REACHED",
+          "x": 0.50,
+          "y": 0.73,
+          "color": "coral",
+          "at_frac": 0.78
+        }
+      ]
+    },
+    {
+      "id": "ch06_s05",
+      "title": "Structured Outputs & Stop Rules",
+      "theme": "blueprint",
+      "transition_in": "whoosh",
+      "camera": "pan_left",
+      "narration": "Now here is where sloppy agent code falls apart in real life. If you let a model reply in free-form prose, it starts adding friendly chatter, forgetting field names, or ending vaguely with phrases like I am almost done. A loop written in regular code cannot reliably steer on vibes. The fix is strict structured output. We give the model a tight JSON schema, almost like a shipping manifest with exact required keys: a thought string, an action type, a tool name, typed arguments, the current step number, and a boolean done flag. If invalid JSON slips through, the runtime catches the error and asks for a clean retry. Pair that schema with a hard max steps cap, and Nova stays predictable instead of spinning forever.",
+      "sfx": [
+        { "type": "whoosh", "at_frac": 0.0 },
+        { "type": "error", "at_frac": 0.18 },
+        { "type": "type", "at_frac": 0.34 },
+        { "type": "chime", "at_frac": 0.74 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Structured Outputs & Stop Rules",
+          "sub": "JSON schemas keep loops predictable",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02
+        },
+        {
+          "type": "bullets",
+          "title": "Why Free-Form Prose Breaks",
+          "items": [
+            "Chatty intros trip parsers",
+            "Missing keys crash tool calls",
+            "Vague endings loop forever",
+            "Schema locks exact fields"
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.37,
+          "color": "coral",
+          "at_frac": 0.12
+        },
+        {
+          "type": "arrow",
+          "x1": 0.42,
+          "y1": 0.38,
+          "x2": 0.48,
+          "y2": 0.38,
+          "label": "fix",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.32
+        },
+        {
+          "type": "code",
+          "title": "agent_step.json",
+          "lines": [
+            "{",
+            "  \"thought\": \"Need Pratt parser notes\",",
+            "  \"action\": \"tool_call\",",
+            "  \"tool\": \"search\",",
+            "  \"args\": { \"query\": \"Pratt parsing\" },",
+            "  \"step\": 2,",
+            "  \"done\": false",
+            "}"
+          ],
+          "x": 0.48,
+          "y": 0.22,
+          "w": 0.47,
+          "h": 0.46,
+          "highlight_lines": [6, 7],
+          "at_frac": 0.24,
+          "effect": "typewriter"
+        },
+        {
+          "type": "box",
+          "label": "Hard Stop Guards",
+          "sub": "max_steps=5 | retry | timeout",
+          "x": 0.05,
+          "y": 0.57,
+          "w": 0.37,
+          "h": 0.11,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "lock",
+          "at_frac": 0.56
+        },
+        {
+          "type": "badge",
+          "text": "CONTRACT: VALID JSON  +  HARD MAX_STEPS",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.74
+        }
+      ]
+    },
+    {
+      "id": "ch06_s06",
+      "title": "Prompts, Personas & Dials",
+      "theme": "paper",
+      "transition_in": "eraser",
+      "camera": "zoom_in",
+      "narration": "Once the loop is safe, you shape how the agent thinks using two clear halves of context. Keep your system prompt stable: it defines identity, safety rules, tone, and how tools work, like a pilot checklist taped inside the cockpit. Keep dynamic task state completely separate, swapping in the current goal, recent history, and the latest observation on every turn. You also get two handy dials for control. Temperature acts like a creativity slider. When picking a tool or writing strict JSON, dial it way down near zero point one so choices stay crisp and repeatable. When brainstorming ideas, slide it higher toward zero point nine. Pair that with a reasoning budget: quick cheap thoughts for simple routing, deeper thinking only when planning gets tricky.",
+      "sfx": [
+        { "type": "pencil", "at_frac": 0.06 },
+        { "type": "pop", "at_frac": 0.26 },
+        { "type": "rise", "at_frac": 0.50 },
+        { "type": "aha", "at_frac": 0.76 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Prompts, Personas & Dials",
+          "sub": "Separate stable rules from live state",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "violet",
+          "at_frac": 0.02
+        },
+        {
+          "type": "box",
+          "label": "System Prompt (Stable)",
+          "sub": "Identity, rules & tool docs",
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.39,
+          "h": 0.16,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "lock",
+          "at_frac": 0.12
+        },
+        {
+          "type": "arrow",
+          "x1": 0.245,
+          "y1": 0.38,
+          "x2": 0.245,
+          "y2": 0.50,
+          "label": "paired each turn",
+          "color": "gray",
+          "style": "dashed",
+          "pulse": true,
+          "at_frac": 0.24
+        },
+        {
+          "type": "box",
+          "label": "Task State (Dynamic)",
+          "sub": "Goal, history & observation",
+          "x": 0.05,
+          "y": 0.50,
+          "w": 0.39,
+          "h": 0.16,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "doc",
+          "at_frac": 0.28
+        },
+        {
+          "type": "bars",
+          "title": "Temperature by Job",
+          "items": [
+            { "label": "Tool JSON", "value": 0.10, "val_text": "0.1", "color": "teal" },
+            { "label": "Reasoning", "value": 0.35, "val_text": "0.35", "color": "blue" },
+            { "label": "Drafting", "value": 0.65, "val_text": "0.65", "color": "violet" },
+            { "label": "Brainstorm", "value": 0.90, "val_text": "0.9", "color": "amber" }
+          ],
+          "x": 0.49,
+          "y": 0.22,
+          "w": 0.46,
+          "h": 0.33,
+          "at_frac": 0.42
+        },
+        {
+          "type": "box",
+          "label": "Reasoning Budget",
+          "sub": "Fast for routing  |  Deep for planning",
+          "x": 0.49,
+          "y": 0.57,
+          "w": 0.46,
+          "h": 0.10,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "chip",
+          "at_frac": 0.64
+        },
+        {
+          "type": "badge",
+          "text": "LOW TEMP FOR TOOLS  •  HIGH TEMP FOR IDEAS",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "violet",
+          "at_frac": 0.76
+        }
+      ]
+    },
+    {
+      "id": "ch06_s07",
+      "title": "Our First SparkScript Agent",
+      "theme": "blueprint",
+      "transition_in": "page_turn",
+      "camera": "static",
+      "narration": "Now let us bring all of that straight into SparkScript, the language we built in Acts One and Two. Instead of burying our agent inside fifty lines of glue code, SparkScript makes it a first-class citizen. Look at this declaration. We write agent Researcher, open a curly brace, and declare its entire personality cleanly: a fast model tier, episodic memory, access to the search tool, a hard cap of five steps, and a strict budget of twenty-five cents. Down below, we simply save our question and run Researcher on it. Remember the virtual machine from Chapter Five? Our compiler lowers that single run statement into an agent run opcode, wrapping our declarative spec inside a guarded ReAct loop automatically.",
+      "sfx": [
+        { "type": "page_turn", "at_frac": 0.0 },
+        { "type": "type", "at_frac": 0.18 },
+        { "type": "zap", "at_frac": 0.60 },
+        { "type": "chime", "at_frac": 0.76 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Our First SparkScript Agent",
+          "sub": "Native agent syntax in .spark",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02
+        },
+        {
+          "type": "code",
+          "title": "researcher.spark",
+          "lines": [
+            "agent Researcher {",
+            "    model: \"fast\",",
+            "    memory: episodic,",
+            "    tools: [search],",
+            "    max_steps: 5,",
+            "    budget: 0.25",
+            "}",
+            "",
+            "let q = \"Explain Pratt parsing in 3 lines\"",
+            "let answer = run Researcher(q)",
+            "print(answer)"
+          ],
+          "x": 0.05,
+          "y": 0.21,
+          "w": 0.49,
+          "h": 0.48,
+          "highlight_lines": [5, 6, 10],
+          "at_frac": 0.10,
+          "effect": "typewriter"
+        },
+        {
+          "type": "box",
+          "label": "Declarative Spec",
+          "sub": "model + memory + tools",
+          "x": 0.60,
+          "y": 0.21,
+          "w": 0.35,
+          "h": 0.12,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "doc",
+          "at_frac": 0.26
+        },
+        {
+          "type": "box",
+          "label": "Built-in Guards",
+          "sub": "5 steps max  |  $0.25 cap",
+          "x": 0.60,
+          "y": 0.36,
+          "w": 0.35,
+          "h": 0.12,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "shield",
+          "at_frac": 0.42
+        },
+        {
+          "type": "arrow",
+          "x1": 0.54,
+          "y1": 0.56,
+          "x2": 0.60,
+          "y2": 0.56,
+          "label": "",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.54
+        },
+        {
+          "type": "box",
+          "label": "OP_AGENT_RUN",
+          "sub": "VM spawns guarded ReAct loop",
+          "x": 0.60,
+          "y": 0.51,
+          "w": 0.35,
+          "h": 0.12,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "loop",
+          "at_frac": 0.60
+        },
+        {
+          "type": "badge",
+          "text": "ONE AGENT BLOCK  ->  FULL GUARDED LOOP",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.75
+        }
+      ]
+    },
+    {
+      "id": "ch06_s08",
+      "title": "Nova Takes Its First Step",
+      "theme": "sunset_paper",
+      "transition_in": "fade",
+      "camera": "zoom_in",
+      "narration": "Step back for a second and appreciate what just happened. Nova is no longer a clever parrot waiting for one lucky prompt. Inside SparkScript, it has an architecture, a reasoning loop, structured contracts, tuned dials, and built-in brakes. Right now, though, Nova is like a brilliant thinker sitting inside a quiet locked room with a notebook. It can plan carefully, ask smart questions, and format clean JSON requests, yet it still cannot actually reach outside to fetch a web page, query a database, or run a snippet of code. That changes next. In Chapter Seven, Hands and Eyes, we wire up tool calling, strict schemas, sandboxes, and the Model Context Protocol, giving our agent real power to act in the world.",
+      "sfx": [
+        { "type": "chime", "at_frac": 0.04 },
+        { "type": "pop", "at_frac": 0.24 },
+        { "type": "whoosh", "at_frac": 0.54 },
+        { "type": "rise", "at_frac": 0.78 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Nova Takes Its First Step",
+          "sub": "Next: Hands and Eyes with Tools & MCP",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "celebrate",
+          "x": 0.11,
+          "y": 0.58,
+          "scale": 0.90,
+          "speech": "Nova loops!",
+          "at_frac": 0.08
+        },
+        {
+          "type": "box",
+          "label": "Nova v1 Ready",
+          "sub": "Brain + ReAct + Guards",
+          "x": 0.25,
+          "y": 0.24,
+          "w": 0.22,
+          "h": 0.15,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "bot",
+          "at_frac": 0.18
+        },
+        {
+          "type": "arrow",
+          "x1": 0.47,
+          "y1": 0.315,
+          "x2": 0.55,
+          "y2": 0.315,
+          "label": "needs",
+          "color": "amber",
+          "style": "dashed",
+          "pulse": true,
+          "at_frac": 0.34
+        },
+        {
+          "type": "box",
+          "label": "Ch. 07: Tools",
+          "sub": "APIs, MCP & sandboxes",
+          "x": 0.55,
+          "y": 0.24,
+          "w": 0.22,
+          "h": 0.15,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "wrench",
+          "at_frac": 0.42
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "wave",
+          "x": 0.89,
+          "y": 0.58,
+          "scale": 0.90,
+          "speech": "Give me hands!",
+          "at_frac": 0.54
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            { "label": "Ch 06", "sub": "Agent Loop", "color": "teal" },
+            { "label": "Ch 07", "sub": "Tools & MCP", "color": "blue" },
+            { "label": "Ch 08", "sub": "Memory", "color": "violet" }
+          ],
+          "x": 0.22,
+          "y": 0.49,
+          "w": 0.56,
+          "at_frac": 0.62
+        },
+        {
+          "type": "badge",
+          "text": "NEXT UP: CHAPTER 07  —  HANDS AND EYES",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "teal",
+          "at_frac": 0.76
+        }
+      ]
+    }
+  ]
+}

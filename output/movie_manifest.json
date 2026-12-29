@@ -1,0 +1,92 @@
+{
+  "final_mp4": "/home/antigravity/sketch_movie/output/ink_to_intelligence_1hr_sketch_movie.mp4",
+  "size_mb": 215.72,
+  "duration_s": 3519.33,
+  "duration_min": 58.66,
+  "total_cues": 963,
+  "srt": "/home/antigravity/sketch_movie/output/ink_to_intelligence.srt",
+  "vtt": "/home/antigravity/sketch_movie/output/ink_to_intelligence.vtt",
+  "screenplay": "/home/antigravity/sketch_movie/output/SCREENPLAY.md",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "The Blank Page",
+      "subtitle": "Why Invent a Coding Language?",
+      "start": 0.0,
+      "duration": 371.39,
+      "words": 931
+    },
+    {
+      "chapter": 2,
+      "title": "The Lexer",
+      "subtitle": "Turning Raw Text into Tokens",
+      "start": 371.39,
+      "duration": 341.51,
+      "words": 922
+    },
+    {
+      "chapter": 3,
+      "title": "The Parser & AST",
+      "subtitle": "Finding Structure in Chaos",
+      "start": 712.9,
+      "duration": 353.34,
+      "words": 917
+    },
+    {
+      "chapter": 4,
+      "title": "Bringing Code to Life",
+      "subtitle": "The Tree-Walking Interpreter",
+      "start": 1066.24,
+      "duration": 347.0,
+      "words": 917
+    },
+    {
+      "chapter": 5,
+      "title": "Speed & Bytecode",
+      "subtitle": "Building a Virtual Machine",
+      "start": 1413.24,
+      "duration": 346.31,
+      "words": 913
+    },
+    {
+      "chapter": 6,
+      "title": "Meet the AI Agent",
+      "subtitle": "Beyond a Single Prompt",
+      "start": 1759.55,
+      "duration": 344.68,
+      "words": 918
+    },
+    {
+      "chapter": 7,
+      "title": "Hands and Eyes",
+      "subtitle": "Tool Calling, APIs & MCP",
+      "start": 2104.22,
+      "duration": 356.0,
+      "words": 933
+    },
+    {
+      "chapter": 8,
+      "title": "Remembering Everything",
+      "subtitle": "Working, Episodic & Semantic Memory",
+      "start": 2460.23,
+      "duration": 356.44,
+      "words": 910
+    },
+    {
+      "chapter": 9,
+      "title": "Teams of Agents",
+      "subtitle": "Orchestration & Native SparkScript",
+      "start": 2816.66,
+      "duration": 359.58,
+      "words": 911
+    },
+    {
+      "chapter": 10,
+      "title": "Trust & Launch",
+      "subtitle": "Guardrails, Evals & Grand Finale",
+      "start": 3176.24,
+      "duration": 343.09,
+      "words": 910
+    }
+  ]
+}

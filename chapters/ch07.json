@@ -1,0 +1,1115 @@
+{
+  "chapter": 7,
+  "title": "Hands and Eyes",
+  "subtitle": "Tool Calling, APIs & MCP",
+  "act": 3,
+  "mood": "futuristic",
+  "scenes": [
+    {
+      "id": "ch07_s01",
+      "title": "Hands and Eyes",
+      "theme": "blueprint",
+      "transition_in": "iris",
+      "camera": "zoom_in",
+      "narration": "In Chapter Six, we built Nova a ReAct brain that can think, plan, and reflect inside a single loop. Yet right now, she is still all thought and no touch. Welcome to Chapter Seven, Hands and Eyes. It is time to give our agent real tools, clean A P I connections, and a universal plug called the Model Context Protocol.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pencil",
+          "at_frac": 0.16
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.62
+        }
+      ],
+      "elements": [
+        {
+          "type": "title_card",
+          "kicker": "CHAPTER 07  •  ACT III",
+          "title": "Hands and Eyes",
+          "subtitle": "Tool Calling, APIs & MCP",
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "wave",
+          "x": 0.1,
+          "y": 0.62,
+          "scale": 0.76,
+          "at_frac": 0.22,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "explain",
+          "x": 0.9,
+          "y": 0.62,
+          "scale": 0.76,
+          "at_frac": 0.34,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "FROM REASONING TO REAL-WORLD ACTION",
+          "x": 0.5,
+          "y": 0.73,
+          "color": "amber",
+          "at_frac": 0.6,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s02",
+      "title": "Why Words Alone Fall Short",
+      "theme": "paper",
+      "transition_in": "page_turn",
+      "camera": "pan_right",
+      "narration": "Imagine locking the world's smartest navigator inside a windowless room. They have memorized every atlas ever printed, yet they cannot check today's weather, peek at a wall clock, or turn a steering wheel. A large language model on its own works just like that. Its knowledge is frozen at training time. It has no live clock, no reliable built-in calculator, and zero access to your files or the open web. If you ask for tonight's train schedule, it can only offer a confident guess. Tools change everything. They turn predicted words into verified real-world action, giving Nova eyes to inspect live facts and hands to run exact math, query fresh services, and safely touch real files. Without tools she guesses; with tools she proves.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pencil",
+          "at_frac": 0.14
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.42
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.75
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Why LLMs Alone Cannot Act",
+          "sub": "Brilliant Mind, Windowless Room",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "coral",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "think",
+          "x": 0.12,
+          "y": 0.54,
+          "scale": 0.86,
+          "speech": "What day is it?",
+          "at_frac": 0.08,
+          "effect": "pop"
+        },
+        {
+          "type": "bullets",
+          "title": "Model Alone Has:",
+          "items": [
+            "Frozen training cutoff",
+            "No live clock or web",
+            "Unreliable exact math",
+            "Zero filesystem access"
+          ],
+          "x": 0.26,
+          "y": 0.25,
+          "w": 0.23,
+          "color": "coral",
+          "at_frac": 0.16,
+          "effect": "slide_left"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.5,
+          "y1": 0.43,
+          "x2": 0.58,
+          "y2": 0.43,
+          "label": "tools",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.36,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Web & APIs",
+          "sub": "Fresh live facts",
+          "x": 0.6,
+          "y": 0.24,
+          "w": 0.165,
+          "h": 0.16,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "search",
+          "at_frac": 0.42,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Live Clock",
+          "sub": "Exact date & time",
+          "x": 0.785,
+          "y": 0.24,
+          "w": 0.165,
+          "h": 0.16,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "clock",
+          "at_frac": 0.5,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Calculator",
+          "sub": "Proven exact math",
+          "x": 0.6,
+          "y": 0.44,
+          "w": 0.165,
+          "h": 0.16,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "chip",
+          "at_frac": 0.58,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Files & Code",
+          "sub": "Verified real action",
+          "x": 0.785,
+          "y": 0.44,
+          "w": 0.165,
+          "h": 0.16,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "terminal",
+          "at_frac": 0.66,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "WORDS ALONE GUESS  •  TOOLS VERIFY",
+          "x": 0.5,
+          "y": 0.73,
+          "color": "teal",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s03",
+      "title": "Anatomy of a Tool Call",
+      "theme": "chalkboard",
+      "transition_in": "whoosh",
+      "camera": "zoom_in",
+      "narration": "Here is the big secret behind tool calling: the model never runs code directly. Think of it like a chef passing a neat order ticket through a kitchen window. First, the model writes a structured J S O N request containing a unique call identifier, the exact tool name, and typed arguments, such as asking for Tokyo's current weather in Celsius. Next, your agent runtime catches that ticket, executes the real function outside the model, and gathers the actual output from the live service. Finally, the runtime slides a structured observation message back into the message history with that matching identifier, so nothing ever gets mixed up. Now the model reads verified facts instead of guessing, and smoothly continues toward the final answer.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.24
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.42
+        },
+        {
+          "type": "type",
+          "at_frac": 0.56
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.76
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Anatomy of a Tool Call",
+          "sub": "Order Ticket In, Observation Back",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "1. AI Model",
+          "sub": "Emits JSON call",
+          "x": 0.06,
+          "y": 0.21,
+          "w": 0.22,
+          "h": 0.14,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "brain",
+          "at_frac": 0.1,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.285,
+          "y1": 0.28,
+          "x2": 0.385,
+          "y2": 0.28,
+          "label": "name + args",
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.2,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "2. Runtime",
+          "sub": "Executes real code",
+          "x": 0.39,
+          "y": 0.21,
+          "w": 0.22,
+          "h": 0.14,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "gear",
+          "at_frac": 0.34,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.615,
+          "y1": 0.28,
+          "x2": 0.715,
+          "y2": 0.28,
+          "label": "observation",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.5,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "3. Model Reads",
+          "sub": "Continues reply",
+          "x": 0.72,
+          "y": 0.21,
+          "w": 0.22,
+          "h": 0.14,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "chat",
+          "at_frac": 0.64,
+          "effect": "pop"
+        },
+        {
+          "type": "code",
+          "title": "tool_call.json",
+          "lines": [
+            "{",
+            "  \"id\": \"call_01\",",
+            "  \"name\": \"get_weather\",",
+            "  \"arguments\": {",
+            "    \"city\": \"Tokyo\",",
+            "    \"unit\": \"celsius\"",
+            "  }",
+            "}"
+          ],
+          "x": 0.06,
+          "y": 0.4,
+          "w": 0.42,
+          "h": 0.28,
+          "highlight_lines": [
+            3,
+            5,
+            6
+          ],
+          "at_frac": 0.24,
+          "effect": "typewriter"
+        },
+        {
+          "type": "code",
+          "title": "tool_result.json",
+          "lines": [
+            "{",
+            "  \"role\": \"tool\",",
+            "  \"tool_call_id\": \"call_01\",",
+            "  \"content\": {",
+            "    \"temp_c\": 14,",
+            "    \"sky\": \"clear\"",
+            "  }",
+            "}"
+          ],
+          "x": 0.52,
+          "y": 0.4,
+          "w": 0.42,
+          "h": 0.28,
+          "highlight_lines": [
+            2,
+            3,
+            5
+          ],
+          "at_frac": 0.56,
+          "effect": "typewriter"
+        },
+        {
+          "type": "badge",
+          "text": "THE MODEL ASKS  •  THE RUNTIME ACTS",
+          "x": 0.5,
+          "y": 0.73,
+          "color": "amber",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s04",
+      "title": "Strict Validation & Clean Tools",
+      "theme": "paper",
+      "transition_in": "eraser",
+      "camera": "pan_left",
+      "narration": "Of course, passing tickets only works when both sides honor the exact same contract. That starts with strict validation and clean tool design. Rather than wiring one giant do-everything lever that invites accidents, build small, focused tools with clear action verbs and crisp descriptions. Define every parameter through a strict schema with explicit types, allowed choices, and sensible numeric bounds, while rejecting unexpected fields outright. Imagine the model hallucinates a weather request asking for nine hundred ninety-nine forecast days. Your validator acts like a bouncer right at the door, catching that invalid argument and returning a clear correction before a single line of tool code ever executes. Clear contracts keep your agent sharp, predictable, and dramatically easier to debug.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.14
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.34
+        },
+        {
+          "type": "error",
+          "at_frac": 0.56
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.74
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Strict Validation & Clean Tool Design",
+          "sub": "Catch Bad Arguments Before Execution",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "weather_schema.json",
+          "lines": [
+            "{",
+            "  \"name\": \"get_weather\",",
+            "  \"desc\": \"Fetch live forecast\",",
+            "  \"params\": {",
+            "    \"city\": {\"type\": \"string\"},",
+            "    \"days\": {\"type\": \"int\", \"max\": 7}",
+            "  }",
+            "}"
+          ],
+          "x": 0.05,
+          "y": 0.21,
+          "w": 0.44,
+          "h": 0.33,
+          "highlight_lines": [
+            3,
+            5,
+            6
+          ],
+          "at_frac": 0.12,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.495,
+          "y1": 0.38,
+          "x2": 0.535,
+          "y2": 0.38,
+          "color": "blue",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.26,
+          "effect": "draw"
+        },
+        {
+          "type": "bullets",
+          "title": "Clean Tool Rules",
+          "items": [
+            "Small, single-purpose tools",
+            "Crystal-clear action descriptions",
+            "Strict types, enums, and bounds",
+            "Reject unknown fields at the door"
+          ],
+          "x": 0.54,
+          "y": 0.21,
+          "w": 0.41,
+          "color": "blue",
+          "at_frac": 0.3,
+          "effect": "slide_right"
+        },
+        {
+          "type": "box",
+          "label": "do_everything()",
+          "sub": "Too vague & risky",
+          "x": 0.05,
+          "y": 0.57,
+          "w": 0.21,
+          "h": 0.11,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "warn",
+          "at_frac": 0.44,
+          "effect": "shake"
+        },
+        {
+          "type": "box",
+          "label": "get_weather()",
+          "sub": "Focused & typed",
+          "x": 0.28,
+          "y": 0.57,
+          "w": 0.21,
+          "h": 0.11,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "check",
+          "at_frac": 0.5,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Blocked: days = 999 exceeds max 7!",
+          "x": 0.55,
+          "y": 0.53,
+          "w": 0.38,
+          "color": "pink",
+          "angle": -2,
+          "at_frac": 0.56,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "VALIDATE SCHEMA FIRST  •  EXECUTE SECOND",
+          "x": 0.5,
+          "y": 0.73,
+          "color": "green",
+          "at_frac": 0.73,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s05",
+      "title": "Model Context Protocol (MCP)",
+      "theme": "blueprint",
+      "transition_in": "whoosh",
+      "camera": "zoom_out",
+      "narration": "Once you connect more than a handful of tools, a new headache shows up. Three AI apps wired to five custom services quickly turn into fifteen brittle adapters you must maintain separately. Enter the Model Context Protocol, or M C P, often called the U S B C port for AI agents. Build one standard plug and any compatible app can connect instantly. M C P splits the job across three clean roles. The Host is your main app, such as a coding editor or assistant. Inside it lives the Client, keeping a neat two-way link over J S O N R P C. Across that wire sits the Server, exposing three core building blocks: Tools to run actions, Resources to read live data, and Prompts to share reusable workflows.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.14
+        },
+        {
+          "type": "zap",
+          "at_frac": 0.36
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.56
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.78
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Model Context Protocol (MCP)",
+          "sub": "USB-C for AI Agents  •  Build Once, Connect Anywhere",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "MCP Host",
+          "sub": "Editor or Agent App",
+          "x": 0.05,
+          "y": 0.35,
+          "w": 0.16,
+          "h": 0.18,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "bot",
+          "at_frac": 0.12,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.21,
+          "y1": 0.44,
+          "x2": 0.27,
+          "y2": 0.44,
+          "color": "violet",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.2,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "MCP Client",
+          "sub": "1-to-1 connector",
+          "x": 0.27,
+          "y": 0.35,
+          "w": 0.16,
+          "h": 0.18,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "loop",
+          "at_frac": 0.26,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.43,
+          "y1": 0.44,
+          "x2": 0.5,
+          "y2": 0.44,
+          "label": "JSON-RPC",
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.36,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "MCP Server",
+          "sub": "Local or remote",
+          "x": 0.5,
+          "y": 0.35,
+          "w": 0.16,
+          "h": 0.18,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "layers",
+          "at_frac": 0.44,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.66,
+          "y1": 0.4,
+          "x2": 0.74,
+          "y2": 0.2625,
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.54,
+          "effect": "draw"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.66,
+          "y1": 0.44,
+          "x2": 0.74,
+          "y2": 0.4325,
+          "color": "blue",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.6,
+          "effect": "draw"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.66,
+          "y1": 0.48,
+          "x2": 0.74,
+          "y2": 0.6025,
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.66,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Tools",
+          "sub": "Run real actions",
+          "x": 0.74,
+          "y": 0.2,
+          "w": 0.2,
+          "h": 0.125,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "wrench",
+          "at_frac": 0.56,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Resources",
+          "sub": "Read live data",
+          "x": 0.74,
+          "y": 0.37,
+          "w": 0.2,
+          "h": 0.125,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "db",
+          "at_frac": 0.62,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Prompts",
+          "sub": "Reusable templates",
+          "x": 0.74,
+          "y": 0.54,
+          "w": 0.2,
+          "h": 0.125,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "doc",
+          "at_frac": 0.68,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "ONE STANDARD PLUG  •  NO CUSTOM GLUE CODE",
+          "x": 0.44,
+          "y": 0.73,
+          "color": "amber",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s06",
+      "title": "Error Recovery & Retries",
+      "theme": "chalkboard",
+      "transition_in": "eraser",
+      "camera": "pan_right",
+      "narration": "Out in the real world, things break. Networks blink, servers hit rate limits, and remote endpoints return grumpy errors. The worst mistake is swallowing an error silently or letting one hiccup crash the entire agent. Instead, turn every failure into a helpful clue and return a clear, readable error message straight back into the loop so Nova can adapt. For flaky connections, use exponential backoff: knock politely after one second, then two, then four, instead of hammering the door. When a primary tool stays down, pivot to a safe fallback tool. And for actions that change real state, like billing a customer or sending an email, stamp each call with a unique idempotency key so retries never fire the same action twice.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "error",
+          "at_frac": 0.22
+        },
+        {
+          "type": "tick",
+          "at_frac": 0.46
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.64
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.76
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Error Recovery & Graceful Retries",
+          "sub": "Failures Are Signals, Not Silent Crashes",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "coral",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "bullets",
+          "title": "Resilient Tool Loop",
+          "items": [
+            "Return clear errors to the loop",
+            "Never swallow failures silently",
+            "Retry with exponential backoff",
+            "Pivot to a safe fallback tool",
+            "Stamp writes with idempotency keys"
+          ],
+          "x": 0.06,
+          "y": 0.23,
+          "w": 0.44,
+          "color": "coral",
+          "at_frac": 0.14,
+          "effect": "slide_left"
+        },
+        {
+          "type": "box",
+          "label": "Try 1",
+          "sub": "Wait 1s",
+          "x": 0.54,
+          "y": 0.25,
+          "w": 0.11,
+          "h": 0.13,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "warn",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.65,
+          "y1": 0.315,
+          "x2": 0.68,
+          "y2": 0.315,
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.41,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Try 2",
+          "sub": "Wait 2s",
+          "x": 0.68,
+          "y": 0.25,
+          "w": 0.11,
+          "h": 0.13,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "clock",
+          "at_frac": 0.46,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.79,
+          "y1": 0.315,
+          "x2": 0.82,
+          "y2": 0.315,
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.51,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Try 3",
+          "sub": "Wait 4s",
+          "x": 0.82,
+          "y": 0.25,
+          "w": 0.11,
+          "h": 0.13,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "check",
+          "at_frac": 0.55,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Idempotency key req_94a prevents double charges on retry!",
+          "x": 0.55,
+          "y": 0.45,
+          "w": 0.37,
+          "color": "yellow",
+          "angle": -2,
+          "at_frac": 0.64,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "RETURN ERROR  •  REASON  •  RECOVER",
+          "x": 0.5,
+          "y": 0.73,
+          "color": "amber",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s07",
+      "title": "Sandboxing & Least Privilege",
+      "theme": "blueprint",
+      "transition_in": "whoosh",
+      "camera": "zoom_in",
+      "narration": "Giving an agent hands also demands clear boundaries. Think of sandboxing like lending an apprentice keys to one practice workbench, never the entire building. Any untrusted code should run inside an isolated container or virtual machine with strict allowlists for commands and hosts, read-only file defaults, and firm time and memory limits. If a script hangs or spins out of control, the timer stops it cleanly. Passwords and tokens stay locked inside the runtime, never leaked into prompts. SparkScript bakes this safety mindset right into its syntax. With native tool declarations, you can define tool search taking a query string, or tool run code taking a snippet string, handing work straight to a guarded sandbox executor, keeping your machine safe. That gives Nova serious power wrapped cleanly in least privilege.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.14
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.36
+        },
+        {
+          "type": "zap",
+          "at_frac": 0.46
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.74
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Sandboxing & Least Privilege",
+          "sub": "Safe Power for SparkScript Tools",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "green",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "tools.spark",
+          "lines": [
+            "// Native SparkScript tools",
+            "tool search(query: string) -> string {",
+            "    return web_lookup(query)",
+            "}",
+            "",
+            "tool run_code(snippet: string) -> string {",
+            "    return sandbox_exec(snippet)",
+            "}"
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.45,
+          "h": 0.36,
+          "highlight_lines": [
+            2,
+            6,
+            7
+          ],
+          "at_frac": 0.14,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.505,
+          "y1": 0.3,
+          "x2": 0.555,
+          "y2": 0.3,
+          "label": "limits",
+          "color": "green",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.32,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Sandbox VM",
+          "sub": "Isolated runtime",
+          "x": 0.56,
+          "y": 0.22,
+          "w": 0.19,
+          "h": 0.14,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "shield",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Hard Limits",
+          "sub": "CPU & timeout",
+          "x": 0.76,
+          "y": 0.22,
+          "w": 0.19,
+          "h": 0.14,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "clock",
+          "at_frac": 0.44,
+          "effect": "pop"
+        },
+        {
+          "type": "bullets",
+          "title": "Least-Privilege Rules",
+          "items": [
+            "Tight host & command allowlists",
+            "Read-only access by default",
+            "Hard CPU & memory timeouts",
+            "No secrets leaked into prompts"
+          ],
+          "x": 0.56,
+          "y": 0.4,
+          "w": 0.39,
+          "color": "teal",
+          "at_frac": 0.5,
+          "effect": "slide_right"
+        },
+        {
+          "type": "badge",
+          "text": "ONLY THE KEYS NEEDED FOR ONE TASK",
+          "x": 0.5,
+          "y": 0.73,
+          "color": "green",
+          "at_frac": 0.72,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch07_s08",
+      "title": "Recap & Bridge to Memory",
+      "theme": "paper",
+      "transition_in": "page_turn",
+      "camera": "zoom_out",
+      "narration": "Step back and look at how far Nova has come. In Chapter Six, we sparked her thinking brain with a ReAct loop. Today, in Chapter Seven, we gave her real hands and eyes: structured J S O N tool calls, strict schema validation, the universal Model Context Protocol, graceful retries, and tightly sandboxed SparkScript tools that respect strict boundaries. She can now inspect live data, run experiments safely, and recover when the real world pushes back. Yet one huge piece is still missing. Every time a conversation grows long or resets, Nova's notepad wipes clean. How do we help an agent remember past clues and search giant libraries on demand? Meet us in Chapter Eight, Remembering Everything, where we unlock memory and R A G.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.16
+        },
+        {
+          "type": "rise",
+          "at_frac": 0.46
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.76
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Nova Has Hands and Eyes",
+          "sub": "Recap & Bridge to Chapter 8",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            {
+              "label": "Ch 06: Brain",
+              "sub": "ReAct loop",
+              "color": "violet"
+            },
+            {
+              "label": "Ch 07: Tools",
+              "sub": "APIs & MCP",
+              "color": "teal"
+            },
+            {
+              "label": "Ch 08: Memory",
+              "sub": "RAG & tiers",
+              "color": "amber"
+            },
+            {
+              "label": "Ch 09: Teams",
+              "sub": "Multi-agent",
+              "color": "blue"
+            }
+          ],
+          "x": 0.06,
+          "y": 0.24,
+          "w": 0.88,
+          "at_frac": 0.14,
+          "effect": "draw"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "celebrate",
+          "x": 0.14,
+          "y": 0.59,
+          "scale": 0.84,
+          "speech": "What a toolkit!",
+          "at_frac": 0.3,
+          "effect": "pop"
+        },
+        {
+          "type": "bullets",
+          "title": "Chapter 7 Toolkit",
+          "items": [
+            "Structured JSON tool calls",
+            "Strict schemas & validation",
+            "Universal MCP connections",
+            "Retries, fallbacks & sandboxes"
+          ],
+          "x": 0.29,
+          "y": 0.42,
+          "w": 0.4,
+          "color": "teal",
+          "at_frac": 0.42,
+          "effect": "slide_left"
+        },
+        {
+          "type": "note",
+          "text": "Next: How does Nova remember every clue?",
+          "x": 0.72,
+          "y": 0.48,
+          "w": 0.22,
+          "color": "green",
+          "angle": 2,
+          "at_frac": 0.62,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "NEXT: CHAPTER 08  •  REMEMBERING EVERYTHING",
+          "x": 0.5,
+          "y": 0.73,
+          "color": "amber",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    }
+  ]
+}

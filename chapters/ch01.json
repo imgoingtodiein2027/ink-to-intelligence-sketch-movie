@@ -1,0 +1,921 @@
+{
+  "chapter": 1,
+  "title": "The Blank Page",
+  "subtitle": "Why Invent a Coding Language?",
+  "act": 1,
+  "mood": "curious",
+  "scenes": [
+    {
+      "id": "ch01_s01",
+      "title": "Welcome to Ink to Intelligence",
+      "theme": "sunset_paper",
+      "transition_in": "fade",
+      "camera": "zoom_in",
+      "narration": "Welcome to Ink to Intelligence: Building Your Own Coding Language and AI Agents. Over the next hour, we are going to turn a blank sheet of paper into real engineering. Together, we will design a working programming language from scratch, power it with a virtual machine, and give it autonomous AI agents you can actually trust.",
+      "sfx": [
+        { "type": "page_turn", "at_frac": 0.0 },
+        { "type": "pencil", "at_frac": 0.18 },
+        { "type": "chime", "at_frac": 0.62 }
+      ],
+      "elements": [
+        {
+          "type": "title_card",
+          "kicker": "CHAPTER 01  •  ACT I",
+          "title": "The Blank Page",
+          "subtitle": "Why Invent a Coding Language?",
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "note",
+          "text": "One language. One VM. Safe AI agents.",
+          "x": 0.06,
+          "y": 0.09,
+          "w": 0.22,
+          "color": "yellow",
+          "angle": -3,
+          "at_frac": 0.14,
+          "effect": "fade"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "wave",
+          "x": 0.12,
+          "y": 0.62,
+          "scale": 0.80,
+          "speech": "Let's sketch!",
+          "at_frac": 0.28,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "wave",
+          "x": 0.88,
+          "y": 0.62,
+          "scale": 0.80,
+          "speech": "Ready to run!",
+          "at_frac": 0.44,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "INK TO INTELLIGENCE  •  10 CHAPTERS  •  60 MINUTES",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "teal",
+          "at_frac": 0.70,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s02",
+      "title": "From Human Thought to Silicon",
+      "theme": "paper",
+      "transition_in": "page_turn",
+      "camera": "pan_right",
+      "narration": "Before we draw a single brace or keyword, let us ask a simple question: what is a programming language really? Think of it like writing a recipe for a remarkably fast, painfully literal chef. Inside your head lives an idea, full of fuzzy intuition and shortcuts. Inside the machine sit billions of tiny switches that only understand ones and zeros. A programming language is the bridge between those two worlds. Back in the nineteen forties, programmers worked in raw binary. Soon came assembly, trading numbers for short words like load and add. In the nineteen seventies, C brought portable structure. Python prioritized human readability. Later, Rust focused on memory safety without sacrificing speed. Every wave did the same thing: let humans express intent clearly while keeping machines exact.",
+      "sfx": [
+        { "type": "page_turn", "at_frac": 0.0 },
+        { "type": "pencil", "at_frac": 0.10 },
+        { "type": "tick", "at_frac": 0.48 },
+        { "type": "aha", "at_frac": 0.74 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Bridging Human Thought and Silicon",
+          "sub": "Languages are translators, not magic",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "blue",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Human Idea",
+          "sub": "Goals & recipes",
+          "x": 0.06,
+          "y": 0.24,
+          "w": 0.20,
+          "h": 0.15,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "brain",
+          "at_frac": 0.08,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.26,
+          "y1": 0.315,
+          "x2": 0.37,
+          "y2": 0.315,
+          "label": "write",
+          "color": "ink",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.16,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Code Layer",
+          "sub": "Strict grammar",
+          "x": 0.37,
+          "y": 0.24,
+          "w": 0.24,
+          "h": 0.15,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "code",
+          "at_frac": 0.22,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.61,
+          "y1": 0.315,
+          "x2": 0.72,
+          "y2": 0.315,
+          "label": "translate",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.30,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "CPU Signals",
+          "sub": "0101 voltage",
+          "x": 0.72,
+          "y": 0.24,
+          "w": 0.22,
+          "h": 0.15,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "chip",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            { "label": "1940s", "sub": "Binary", "color": "gray" },
+            { "label": "1950s", "sub": "Assembly", "color": "amber" },
+            { "label": "1970s", "sub": "C Lang", "color": "blue" },
+            { "label": "1991", "sub": "Python", "color": "teal" },
+            { "label": "2015+", "sub": "Rust & DSLs", "color": "violet" }
+          ],
+          "x": 0.06,
+          "y": 0.47,
+          "w": 0.88,
+          "at_frac": 0.48,
+          "effect": "draw"
+        },
+        {
+          "type": "badge",
+          "text": "EVERY ERA TRADED TEDIUM FOR CLARITY",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s03",
+      "title": "Three Ways to Run Code",
+      "theme": "blueprint",
+      "transition_in": "whoosh",
+      "camera": "static",
+      "narration": "Once you write code, how does it actually run? Engineers rely on three classic strategies. A compiler is like translating an entire novel before anyone opens the cover. You wait briefly upfront, then the machine races through native instructions at blazing speed, like C or Rust. An interpreter works like a live translator at a conference. It reads one sentence, acts on it right away, and moves on. Startup is instant and debugging feels effortless, but repeating the translation inside loops slows things down. Then comes the clever middle ground: a bytecode virtual machine. It compiles your code into compact, numbered opcodes and runs them on a fast software processor. We will build an interpreter first for clarity, then upgrade to a bytecode machine for speed.",
+      "sfx": [
+        { "type": "whoosh", "at_frac": 0.0 },
+        { "type": "pop", "at_frac": 0.14 },
+        { "type": "type", "at_frac": 0.40 },
+        { "type": "rise", "at_frac": 0.62 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Compilers, Interpreters, and Bytecode VMs",
+          "sub": "Three execution engines, one source file",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Compiler",
+          "sub": "Builds native binary",
+          "x": 0.05,
+          "y": 0.23,
+          "w": 0.39,
+          "h": 0.12,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "gear",
+          "at_frac": 0.10,
+          "effect": "slide_left"
+        },
+        {
+          "type": "box",
+          "label": "Interpreter",
+          "sub": "Walks AST line by line",
+          "x": 0.05,
+          "y": 0.38,
+          "w": 0.39,
+          "h": 0.12,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "terminal",
+          "at_frac": 0.26,
+          "effect": "slide_left"
+        },
+        {
+          "type": "box",
+          "label": "Bytecode VM",
+          "sub": "Compact opcodes on stack",
+          "x": 0.05,
+          "y": 0.53,
+          "w": 0.39,
+          "h": 0.12,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "chip",
+          "at_frac": 0.42,
+          "effect": "slide_left"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.44,
+          "y1": 0.29,
+          "x2": 0.52,
+          "y2": 0.33,
+          "color": "coral",
+          "style": "dashed",
+          "pulse": true,
+          "at_frac": 0.18,
+          "effect": "draw"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.44,
+          "y1": 0.44,
+          "x2": 0.52,
+          "y2": 0.44,
+          "color": "teal",
+          "style": "dashed",
+          "pulse": true,
+          "at_frac": 0.34,
+          "effect": "draw"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.44,
+          "y1": 0.59,
+          "x2": 0.52,
+          "y2": 0.55,
+          "color": "amber",
+          "style": "dashed",
+          "pulse": true,
+          "at_frac": 0.50,
+          "effect": "draw"
+        },
+        {
+          "type": "bars",
+          "title": "Typical Runtime Speed",
+          "items": [
+            { "label": "Tree-Walk", "value": 0.24, "val_text": "1x", "color": "teal" },
+            { "label": "Bytecode VM", "value": 0.64, "val_text": "10x", "color": "amber" },
+            { "label": "Native Code", "value": 0.94, "val_text": "50x", "color": "coral" }
+          ],
+          "x": 0.53,
+          "y": 0.23,
+          "w": 0.42,
+          "h": 0.42,
+          "at_frac": 0.56,
+          "effect": "draw"
+        },
+        {
+          "type": "badge",
+          "text": "SPARKSCRIPT: TREE-WALK FIRST, BYTECODE VM NEXT",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.75,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s04",
+      "title": "Why Invent a DSL in 2026?",
+      "theme": "chalkboard",
+      "transition_in": "eraser",
+      "camera": "zoom_in",
+      "narration": "Wait a second. In twenty twenty-six, when powerful AI models already write code from plain English, why invent a small language of our own? Because English is wonderful for brainstorming, yet terrible as a wiring harness. When an entire agent system lives inside giant fuzzy prompts, things drift silently. One ambiguous sentence can trigger the wrong tool, spin in an infinite loop, or burn through your whole budget before breakfast. That brings us to the central thesis of this movie: domain-specific languages are the deterministic backbone of AI agents. Think of it like steel rails guiding a fast train. Let the language model bring creativity and reasoning, while your small, strict language locks down structure, tool contracts, memory choices, and safety caps. Creativity on top, certainty underneath.",
+      "sfx": [
+        { "type": "whoosh", "at_frac": 0.0 },
+        { "type": "error", "at_frac": 0.18 },
+        { "type": "zap", "at_frac": 0.40 },
+        { "type": "aha", "at_frac": 0.74 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Why Build a Small Language in 2026?",
+          "sub": "Determinism beats wishful prompting",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "bullets",
+          "title": "Wall of Prompts",
+          "items": [
+            "Fuzzy natural English",
+            "Silent budget overruns",
+            "Random tool ordering",
+            "Hard to test safely"
+          ],
+          "x": 0.06,
+          "y": 0.21,
+          "w": 0.39,
+          "color": "coral",
+          "at_frac": 0.12,
+          "effect": "slide_left"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.45,
+          "y1": 0.34,
+          "x2": 0.55,
+          "y2": 0.34,
+          "label": "upgrade",
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.30,
+          "effect": "draw"
+        },
+        {
+          "type": "bullets",
+          "title": "Domain-Specific Language",
+          "items": [
+            "Exact parseable syntax",
+            "Explicit tool contracts",
+            "Hard step and cost caps",
+            "Testable like real code"
+          ],
+          "x": 0.55,
+          "y": 0.21,
+          "w": 0.39,
+          "color": "teal",
+          "at_frac": 0.38,
+          "effect": "slide_right"
+        },
+        {
+          "type": "note",
+          "text": "AI brings creativity. Your DSL enforces rules.",
+          "x": 0.08,
+          "y": 0.54,
+          "w": 0.30,
+          "color": "yellow",
+          "angle": -2,
+          "at_frac": 0.54,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "explain",
+          "x": 0.87,
+          "y": 0.61,
+          "scale": 0.78,
+          "speech": "Rules keep me safe!",
+          "at_frac": 0.62,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "THESIS: DSLs ARE THE BACKBONE OF AI AGENTS",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.74,
+          "effect": "pulse"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s05",
+      "title": "Introducing SparkScript",
+      "theme": "paper",
+      "transition_in": "page_turn",
+      "camera": "pan_left",
+      "narration": "So let us meet the star of our entire film: SparkScript. Every example we write lives inside a dot spark file, small enough to hold in your head yet expressive enough to orchestrate real agents. Up top, it looks friendly and familiar. You declare values with let, package logic with fn, and combine strings effortlessly. Right beneath that sit first-class primitives built specifically for intelligence. You declare a tool contract with typed inputs and outputs. You configure an agent with its model, memory tier, allowed tools, and step limit. Then a single guard line enforces hard caps on steps and spending, while team wires several agents into a coordinated pipeline. One clean language, no messy glue scripts, straight to autonomous teamwork.",
+      "sfx": [
+        { "type": "page_turn", "at_frac": 0.0 },
+        { "type": "type", "at_frac": 0.10 },
+        { "type": "pop", "at_frac": 0.28 },
+        { "type": "pop", "at_frac": 0.44 },
+        { "type": "chime", "at_frac": 0.70 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Introducing SparkScript (.spark)",
+          "sub": "One cohesive language for code and agents",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "hello_agents.spark",
+          "lines": [
+            "let goal = \"tiny lexer\"",
+            "fn tag(s) { return \"ok:\" + s }",
+            "tool search(q: string) -> string",
+            "agent Researcher {",
+            "  model: \"fast\", memory: episodic,",
+            "  tools: [search], max_steps: 5",
+            "}",
+            "guard max_steps <= 6 and budget <= 1.00",
+            "let res = run Researcher(goal)",
+            "team [Researcher, Coder] -> pipeline(goal)"
+          ],
+          "x": 0.05,
+          "y": 0.21,
+          "w": 0.51,
+          "h": 0.48,
+          "highlight_lines": [3, 7],
+          "at_frac": 0.08,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.56,
+          "y1": 0.26,
+          "x2": 0.61,
+          "y2": 0.26,
+          "color": "blue",
+          "style": "dashed",
+          "pulse": true,
+          "at_frac": 0.22,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Core Language",
+          "sub": "let, fn, if, for",
+          "x": 0.61,
+          "y": 0.21,
+          "w": 0.34,
+          "h": 0.105,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "code",
+          "at_frac": 0.26,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.56,
+          "y1": 0.39,
+          "x2": 0.61,
+          "y2": 0.39,
+          "color": "teal",
+          "style": "dashed",
+          "pulse": true,
+          "at_frac": 0.38,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Native AI Blocks",
+          "sub": "tool, agent, team",
+          "x": 0.61,
+          "y": 0.34,
+          "w": 0.34,
+          "h": 0.105,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "bot",
+          "at_frac": 0.42,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Built-In Safety",
+          "sub": "guard, budget, steps",
+          "x": 0.61,
+          "y": 0.47,
+          "w": 0.34,
+          "h": 0.105,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "shield",
+          "at_frac": 0.56,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Same file. Zero messy glue scripts.",
+          "x": 0.63,
+          "y": 0.60,
+          "w": 0.30,
+          "color": "green",
+          "angle": 2,
+          "at_frac": 0.68,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "ONE COHESIVE SYNTAX: .SPARK",
+          "x": 0.31,
+          "y": 0.74,
+          "color": "teal",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s06",
+      "title": "Two Hosts and Four Acts",
+      "theme": "sunset_paper",
+      "transition_in": "iris",
+      "camera": "zoom_out",
+      "narration": "To keep this journey grounded, you will follow two friendly guides. On the left is Sketch, our builder and craftsperson. Sketch cares about clean grammars, tidy data structures, fast bytecode, and rock-solid guarantees. On the right is Nova, our curious AI agent bot. Nova wants to search, plan, remember past lessons, and collaborate with teammates, yet Nova performs best inside clear boundaries. Across four acts and ten chapters, watch how they team up. Every chapter builds directly on the sketch before it. Act One turns raw text into tokens. Act Two builds the parser, tree-walking interpreter, and bytecode virtual machine. Act Three wakes Nova up with reasoning loops, tools, and layered memory. Finally, Act Four orchestrates whole teams of agents behind strict guardrails, traces, and evaluation suites.",
+      "sfx": [
+        { "type": "whoosh", "at_frac": 0.0 },
+        { "type": "tick", "at_frac": 0.15 },
+        { "type": "pop", "at_frac": 0.32 },
+        { "type": "chime", "at_frac": 0.74 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Meet Your Guides and the 4-Act Roadmap",
+          "sub": "Ten chapters from blank ink to live agents",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            { "label": "Act I: Ink", "sub": "Ch 1-2 Lexer", "color": "amber" },
+            { "label": "Act II: Engine", "sub": "Ch 3-5 AST & VM", "color": "blue" },
+            { "label": "Act III: Mind", "sub": "Ch 6-8 Agent & Mem", "color": "teal" },
+            { "label": "Act IV: Launch", "sub": "Ch 9-10 Teams & Eval", "color": "violet" }
+          ],
+          "x": 0.06,
+          "y": 0.22,
+          "w": 0.88,
+          "at_frac": 0.12,
+          "effect": "draw"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "point",
+          "x": 0.13,
+          "y": 0.59,
+          "scale": 0.88,
+          "speech": "I build the rules!",
+          "at_frac": 0.26,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Sketch",
+          "sub": "Language builder",
+          "x": 0.24,
+          "y": 0.49,
+          "w": 0.20,
+          "h": 0.15,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "wrench",
+          "at_frac": 0.34,
+          "effect": "slide_left"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.44,
+          "y1": 0.565,
+          "x2": 0.56,
+          "y2": 0.565,
+          "label": "powers",
+          "color": "amber",
+          "style": "curved",
+          "pulse": true,
+          "at_frac": 0.46,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Nova",
+          "sub": "AI agent bot",
+          "x": 0.56,
+          "y": 0.49,
+          "w": 0.20,
+          "h": 0.15,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "bot",
+          "at_frac": 0.54,
+          "effect": "slide_right"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "celebrate",
+          "x": 0.87,
+          "y": 0.59,
+          "scale": 0.88,
+          "speech": "I reason safely!",
+          "at_frac": 0.62,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "10 CHAPTERS  •  60 MINUTES  •  ONE SYSTEM",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "violet",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s07",
+      "title": "The Six-Stage Pipeline",
+      "theme": "blueprint",
+      "transition_in": "whoosh",
+      "camera": "pan_right",
+      "narration": "Step back and look at the entire blueprint before we touch a single brick. Every run of SparkScript flows through six clean stages. First sits your raw dot spark source file, ordinary characters on disk. Second, the lexer chops those characters into labeled tokens, like words and punctuation. Third, the parser arranges those tokens into an abstract syntax tree that captures real meaning and operator order. Fourth, our execution engine either walks that tree directly or compiles it into virtual machine bytecode. Fifth, the agent runtime connects tools, memory tiers, and multi-agent workflows. Sixth, guardrails and evaluations verify budgets, block bad actions, and score outcomes. Each boundary stays neat, with no tangled black box inside, so you can inspect, test, or swap any stage.",
+      "sfx": [
+        { "type": "whoosh", "at_frac": 0.0 },
+        { "type": "tick", "at_frac": 0.12 },
+        { "type": "pop", "at_frac": 0.30 },
+        { "type": "type", "at_frac": 0.52 },
+        { "type": "chime", "at_frac": 0.74 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "The Complete SparkScript Pipeline",
+          "sub": "Six clear stages from plain text to safe action",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            { "label": "1. Source", "sub": ".spark text", "color": "gray" },
+            { "label": "2. Lexer", "sub": "Tokens", "color": "blue" },
+            { "label": "3. Parser", "sub": "AST Tree", "color": "teal" },
+            { "label": "4. Engine", "sub": "Tree or VM", "color": "amber" },
+            { "label": "5. Agents", "sub": "Tools & Mem", "color": "violet" },
+            { "label": "6. Guard", "sub": "Eval & Caps", "color": "green" }
+          ],
+          "x": 0.04,
+          "y": 0.22,
+          "w": 0.92,
+          "at_frac": 0.10,
+          "effect": "draw"
+        },
+        {
+          "type": "tokens",
+          "items": [
+            { "kind": "LET", "val": "let", "color": "violet" },
+            { "kind": "ID", "val": "x", "color": "blue" },
+            { "kind": "EQ", "val": "=", "color": "gray" },
+            { "kind": "NUM", "val": "5", "color": "teal" }
+          ],
+          "x": 0.06,
+          "y": 0.41,
+          "w": 0.42,
+          "at_frac": 0.28,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.48,
+          "y1": 0.47,
+          "x2": 0.54,
+          "y2": 0.47,
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.36,
+          "effect": "draw"
+        },
+        {
+          "type": "tree",
+          "nodes": [
+            { "id": "root", "label": "=", "x": 0.625, "y": 0.42, "color": "amber" },
+            { "id": "l", "label": "x", "x": 0.575, "y": 0.54, "color": "blue" },
+            { "id": "r", "label": "5", "x": 0.675, "y": 0.54, "color": "teal" }
+          ],
+          "edges": [
+            ["root", "l"],
+            ["root", "r"]
+          ],
+          "at_frac": 0.42,
+          "effect": "draw"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.705,
+          "y1": 0.47,
+          "x2": 0.765,
+          "y2": 0.47,
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.48,
+          "effect": "draw"
+        },
+        {
+          "type": "stack",
+          "title": "VM Stack",
+          "items": ["5", "STORE x", "OP_GUARD"],
+          "x": 0.77,
+          "y": 0.40,
+          "w": 0.18,
+          "h": 0.25,
+          "color": "amber",
+          "at_frac": 0.54,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Clean boundaries let you test or swap any stage.",
+          "x": 0.06,
+          "y": 0.56,
+          "w": 0.42,
+          "color": "yellow",
+          "angle": -1,
+          "at_frac": 0.64,
+          "effect": "fade"
+        },
+        {
+          "type": "badge",
+          "text": "TEXT TO TOKENS TO TREE TO VM TO AGENTS TO TRUST",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "green",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch01_s08",
+      "title": "Start Tiny, Build Vertically",
+      "theme": "sunset_paper",
+      "transition_in": "page_turn",
+      "camera": "zoom_in",
+      "narration": "Before we flip the page, let us adopt one calm rule of thumb: start tiny, build vertically, and test every single stage. Do not try to design an enormous language before running your first line of code. Build one slim slice end to end, prove it behaves properly, and add complexity only when you earn it. That mindset turns intimidating systems into playful sketchbook puzzles you can actually finish. Every small victory builds real momentum. Right now, our page is no longer blank. We have a clear thesis, a crisp language called SparkScript, and a six-stage map. So grab your pencil, because in Chapter Two, we build the very first brick: the lexer, turning raw streams of characters into clean, meaningful tokens.",
+      "sfx": [
+        { "type": "page_turn", "at_frac": 0.0 },
+        { "type": "pop", "at_frac": 0.12 },
+        { "type": "pop", "at_frac": 0.38 },
+        { "type": "rise", "at_frac": 0.72 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "How We Build Without Getting Overwhelmed",
+          "sub": "Three engineering habits for the whole film",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "1. Start Tiny",
+          "sub": "Smallest working slice",
+          "x": 0.06,
+          "y": 0.24,
+          "w": 0.27,
+          "h": 0.16,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "spark",
+          "at_frac": 0.10,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.33,
+          "y1": 0.32,
+          "x2": 0.365,
+          "y2": 0.32,
+          "color": "ink",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.18,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "2. Build Vertically",
+          "sub": "End-to-end early",
+          "x": 0.365,
+          "y": 0.24,
+          "w": 0.27,
+          "h": 0.16,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "layers",
+          "at_frac": 0.24,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.635,
+          "y1": 0.32,
+          "x2": 0.67,
+          "y2": 0.32,
+          "color": "ink",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.32,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "3. Test Every Stage",
+          "sub": "Zero silent bugs",
+          "x": 0.67,
+          "y": 0.24,
+          "w": 0.27,
+          "h": 0.16,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "check",
+          "at_frac": 0.38,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "celebrate",
+          "x": 0.13,
+          "y": 0.59,
+          "scale": 0.86,
+          "speech": "Let's slice text!",
+          "at_frac": 0.52,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Up Next: Chapter 02, The Lexer! Turning raw source text into clean tokens.",
+          "x": 0.28,
+          "y": 0.49,
+          "w": 0.48,
+          "color": "green",
+          "angle": -1,
+          "at_frac": 0.60,
+          "effect": "slide_left"
+        },
+        {
+          "type": "badge",
+          "text": "NEXT CHAPTER: 02  •  THE LEXER",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "blue",
+          "at_frac": 0.74,
+          "effect": "pulse"
+        }
+      ]
+    }
+  ]
+}

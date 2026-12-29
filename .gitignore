@@ -1,0 +1,14 @@
+# Large build artifacts & local ML model weights (published via GitHub Releases!)
+build/
+assets/nllb_600m_int8/
+assets/samples/
+output/tracks/
+output/*.mp4
+output/*.mkv
+!output/ink_to_intelligence_preview_reel.mp4
+__pycache__/
+*.pyc
+*.wav
+*.mp3
+*.log
+.DS_Store

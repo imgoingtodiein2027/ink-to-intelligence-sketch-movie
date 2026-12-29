@@ -1,0 +1,1030 @@
+{
+  "chapter": 8,
+  "title": "Remembering Everything",
+  "subtitle": "Working, Episodic & Semantic Memory",
+  "act": 3,
+  "mood": "futuristic",
+  "scenes": [
+    {
+      "id": "ch08_s01",
+      "title": "Remembering Everything",
+      "theme": "blueprint",
+      "transition_in": "page_turn",
+      "camera": "zoom_in",
+      "narration": "In Chapter Seven, tools and the Model Context Protocol gave Nova hands to act and eyes to inspect the world. Yet every time a session resets, her notepad wipes clean, like hiring a brilliant detective with zero notebooks. Welcome to Chapter Eight, Remembering Everything. Time to unlock persistent memory, notebooks, and R A G.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.14
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.44
+        },
+        {
+          "type": "rise",
+          "at_frac": 0.7
+        }
+      ],
+      "elements": [
+        {
+          "type": "title_card",
+          "kicker": "CHAPTER 08  •  ACT III",
+          "title": "Remembering Everything",
+          "subtitle": "Working, Episodic & Semantic Memory",
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "think",
+          "x": 0.09,
+          "y": 0.63,
+          "scale": 0.78,
+          "speech": "Wait... again?",
+          "at_frac": 0.26,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "explain",
+          "x": 0.91,
+          "y": 0.63,
+          "scale": 0.78,
+          "speech": "Time to remember!",
+          "at_frac": 0.44,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "ACT III  •  PERSISTENT AGENT MEMORY",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.68,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s02",
+      "title": "Why Context Windows Fill Up",
+      "theme": "chalkboard",
+      "transition_in": "whoosh",
+      "camera": "pan_right",
+      "narration": "Wait, can we just paste every single message and file into a giant context window? Tempting, right? That strategy hits three walls fast. First, total amnesia arrives the moment a session resets, wiping the slate back to zero. Second, your token bill snowballs, because every new turn resends the entire transcript all over again. By turn twenty, you are paying for turn one twenty times, and response latency climbs right alongside it. Third, language models suffer from what researchers call the lost in the middle problem. Recall stays sharp near the start and the very end of a long prompt, yet accuracy dips sharply when a crucial fact gets buried inside. Stuffing the desk does not make an agent smarter. It just makes it messy.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "tick",
+          "at_frac": 0.18
+        },
+        {
+          "type": "error",
+          "at_frac": 0.48
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.68
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Why Context Windows Fill Up Fast",
+          "sub": "Big Prompts Are Not Real Memory",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "coral",
+          "at_frac": 0.02,
+          "effect": "slide_left"
+        },
+        {
+          "type": "bullets",
+          "title": "Three Limits of Raw Context",
+          "items": [
+            "Total amnesia on restart",
+            "Token bill grows every turn",
+            "Slower answers over time",
+            "Buries facts in the middle"
+          ],
+          "x": 0.05,
+          "y": 0.24,
+          "w": 0.35,
+          "color": "amber",
+          "at_frac": 0.12,
+          "effect": "draw"
+        },
+        {
+          "type": "bars",
+          "title": "Typical Recall by Prompt Position",
+          "items": [
+            {
+              "label": "Start of Prompt",
+              "value": 0.92,
+              "val_text": "High",
+              "color": "teal"
+            },
+            {
+              "label": "Buried Middle",
+              "value": 0.44,
+              "val_text": "Drops!",
+              "color": "coral"
+            },
+            {
+              "label": "End of Prompt",
+              "value": 0.89,
+              "val_text": "High",
+              "color": "teal"
+            }
+          ],
+          "x": 0.43,
+          "y": 0.24,
+          "w": 0.52,
+          "h": 0.28,
+          "at_frac": 0.28,
+          "effect": "draw"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "warn",
+          "x": 0.89,
+          "y": 0.63,
+          "scale": 0.72,
+          "speech": "Lost my place!",
+          "at_frac": 0.46,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Bigger window is not better recall. Curate what enters!",
+          "x": 0.44,
+          "y": 0.57,
+          "w": 0.36,
+          "color": "yellow",
+          "angle": -2,
+          "at_frac": 0.56,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Snowball Cost",
+          "sub": "Every turn resends old text",
+          "x": 0.06,
+          "y": 0.57,
+          "w": 0.33,
+          "h": 0.13,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "clock",
+          "at_frac": 0.64,
+          "effect": "slide_left"
+        },
+        {
+          "type": "badge",
+          "text": "LOST IN THE MIDDLE  •  SELECTIVE RECALL WINS",
+          "x": 0.5,
+          "y": 0.75,
+          "color": "coral",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s03",
+      "title": "The Three Tiers of Memory",
+      "theme": "paper",
+      "transition_in": "page_turn",
+      "camera": "static",
+      "narration": "Humans never cram every life experience into short-term awareness, and good agents do not either. Instead, we borrow a three-tier memory architecture. Tier one is working memory, the active context window right in front of Nova. Think of it like a small wooden desk holding only the notes needed for this exact step. Fast, focused, and cleared when the task ends. Tier two is episodic memory, like a detective's diary recording recent runs, tool outcomes, errors, and what worked last Tuesday. Tier three is semantic memory, a permanent library of distilled facts, architecture rules, and documentation. Over time, lessons from the diary get distilled onto library shelves. Separating speed, history, and lasting knowledge keeps Nova nimble now while preserving months of experience on demand.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.14
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.34
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.54
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.76
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Three Tiers of Agent Memory",
+          "sub": "Desk, Diary, and Library",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "blue",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "1. Working Memory",
+          "sub": "Active prompt & scratchpad",
+          "x": 0.05,
+          "y": 0.26,
+          "w": 0.26,
+          "h": 0.21,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "bolt",
+          "at_frac": 0.12,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Desk: fast, tiny, cleared when task ends",
+          "x": 0.06,
+          "y": 0.52,
+          "w": 0.24,
+          "color": "yellow",
+          "angle": -2,
+          "at_frac": 0.2,
+          "effect": "fade"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.31,
+          "y1": 0.365,
+          "x2": 0.37,
+          "y2": 0.365,
+          "label": "save",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.28,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "2. Episodic Memory",
+          "sub": "Task logs & past outcomes",
+          "x": 0.37,
+          "y": 0.26,
+          "w": 0.26,
+          "h": 0.21,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "clock",
+          "at_frac": 0.32,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Diary: last run, bugs hit, what worked",
+          "x": 0.38,
+          "y": 0.52,
+          "w": 0.24,
+          "color": "blue",
+          "angle": 1,
+          "at_frac": 0.42,
+          "effect": "fade"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.63,
+          "y1": 0.365,
+          "x2": 0.69,
+          "y2": 0.365,
+          "label": "distill",
+          "color": "violet",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.48,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "3. Semantic Memory",
+          "sub": "Distilled facts & repo docs",
+          "x": 0.69,
+          "y": 0.26,
+          "w": 0.26,
+          "h": 0.21,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "book",
+          "at_frac": 0.52,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Library: SparkScript spec, rules & docs",
+          "x": 0.7,
+          "y": 0.52,
+          "w": 0.24,
+          "color": "green",
+          "angle": -1,
+          "at_frac": 0.64,
+          "effect": "fade"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s04",
+      "title": "Embeddings and Vector Similarity",
+      "theme": "blueprint",
+      "transition_in": "iris",
+      "camera": "zoom_in",
+      "narration": "Now comes a magic trick. When Nova needs a memory from that library, plain keyword search misses synonyms like bug and defect. So we turn text into embeddings, lists of numbers produced by an embedding model. Picture dropping every word onto a giant map of meaning. Real models use hundreds or thousands of coordinates, yet even a tiny two-number toy map shows the secret. On our map, parser and tokens land right beside grammar, pointing in nearly the same direction, while sandwich gets tossed far across the room. To measure closeness, we compute cosine similarity, checking the angle between two arrows. Small angle means matching meaning. Parser and grammar score zero point nine five, whereas grammar and sandwich score barely zero point zero nine.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pencil",
+          "at_frac": 0.16
+        },
+        {
+          "type": "zap",
+          "at_frac": 0.36
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.72
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Embeddings: A Map of Meaning",
+          "sub": "Similar Ideas Sit Close Together",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "parser",
+          "sub": "[0.92, 0.39]",
+          "x": 0.06,
+          "y": 0.25,
+          "w": 0.18,
+          "h": 0.12,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "code",
+          "at_frac": 0.12,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "grammar",
+          "sub": "[0.76, 0.65]",
+          "x": 0.34,
+          "y": 0.33,
+          "w": 0.18,
+          "h": 0.12,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "tree",
+          "at_frac": 0.22,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.24,
+          "y1": 0.31,
+          "x2": 0.34,
+          "y2": 0.37,
+          "label": "0.95",
+          "color": "green",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.32,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "tokens",
+          "sub": "[0.87, 0.49]",
+          "x": 0.12,
+          "y": 0.48,
+          "w": 0.18,
+          "h": 0.12,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "spark",
+          "at_frac": 0.38,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "sandwich",
+          "sub": "[-0.58, 0.81]",
+          "x": 0.72,
+          "y": 0.33,
+          "w": 0.2,
+          "h": 0.12,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "warn",
+          "at_frac": 0.48,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.52,
+          "y1": 0.39,
+          "x2": 0.72,
+          "y2": 0.39,
+          "label": "far (0.09)",
+          "color": "coral",
+          "style": "dashed",
+          "pulse": false,
+          "at_frac": 0.56,
+          "effect": "draw"
+        },
+        {
+          "type": "note",
+          "text": "Toy 2D slice! Real embeddings use 100s to 1,000s of dims.",
+          "x": 0.48,
+          "y": 0.52,
+          "w": 0.4,
+          "color": "yellow",
+          "angle": -1,
+          "at_frac": 0.64,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "COSINE SIMILARITY  •  SMALL ANGLE = CLOSE MEANING",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "teal",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s05",
+      "title": "The RAG Pipeline",
+      "theme": "paper",
+      "transition_in": "whoosh",
+      "camera": "pan_right",
+      "narration": "Armed with embeddings, we can wire up R A G, short for retrieval-augmented generation. Think of it as an open-book exam where Nova checks the library before answering. First, we slice long documents into small chunks, leaving a ten to twenty percent overlap so key sentences never get chopped awkwardly in half. Second, we embed every chunk into vectors. Third, we save those vectors inside a fast vector index built for nearest-neighbor lookup. Fourth, when a user asks a question, we embed the question too and retrieve the top K closest chunks. Finally, we paste only those relevant snippets into the prompt and ask Nova to cite the exact file and line number. Fewer guesses, far fewer hallucinations, and verifiable answers.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pencil",
+          "at_frac": 0.14
+        },
+        {
+          "type": "tick",
+          "at_frac": 0.34
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.56
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.76
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "The RAG Pipeline",
+          "sub": "Look It Up Before You Answer",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "blue",
+          "at_frac": 0.02,
+          "effect": "slide_left"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            {
+              "label": "Chunk",
+              "sub": "With overlap",
+              "color": "amber"
+            },
+            {
+              "label": "Embed",
+              "sub": "To vectors",
+              "color": "teal"
+            },
+            {
+              "label": "Index",
+              "sub": "Vector DB",
+              "color": "blue"
+            },
+            {
+              "label": "Top-K",
+              "sub": "Fetch best",
+              "color": "violet"
+            },
+            {
+              "label": "Cite",
+              "sub": "Ground prompt",
+              "color": "green"
+            }
+          ],
+          "x": 0.05,
+          "y": 0.23,
+          "w": 0.9,
+          "at_frac": 0.1,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Why Overlap?",
+          "sub": "Stops split sentences at edges",
+          "x": 0.06,
+          "y": 0.44,
+          "w": 0.34,
+          "h": 0.14,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "layers",
+          "at_frac": 0.28,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.4,
+          "y1": 0.51,
+          "x2": 0.47,
+          "y2": 0.51,
+          "label": "clean",
+          "color": "green",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.42,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Grounded Prompt",
+          "sub": "Facts + source file citations",
+          "x": 0.47,
+          "y": 0.44,
+          "w": 0.34,
+          "h": 0.14,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "check",
+          "at_frac": 0.5,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Rule of thumb: 10-20% chunk overlap protects context.",
+          "x": 0.08,
+          "y": 0.6,
+          "w": 0.42,
+          "color": "yellow",
+          "angle": -1,
+          "at_frac": 0.6,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "point",
+          "x": 0.89,
+          "y": 0.58,
+          "scale": 0.76,
+          "speech": "Got receipts!",
+          "at_frac": 0.66,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "OPEN-BOOK AI  •  RETRIEVE, GROUND, CITE",
+          "x": 0.5,
+          "y": 0.75,
+          "color": "green",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s06",
+      "title": "Hybrid Search and Reranking",
+      "theme": "chalkboard",
+      "transition_in": "eraser",
+      "camera": "zoom_out",
+      "narration": "Here is a secret that separates toy demos from production agents. Pure vector search has a funny blind spot. It captures fuzzy meaning wonderfully, yet it can fumble exact strings like a variable name, a SparkScript opcode, or an error code such as error parse forty-two. That is where hybrid search shines. We run two retrievers side by side. Classical keyword search using B M twenty-five nails exact identifiers, while vector search catches concepts and phrasing. Then we combine both ranked lists using reciprocal rank fusion and pass the top candidates through a reranker, a sharper second pass that scores each chunk directly against the question. On mixed technical queries, hybrid search plus reranking consistently beats either method working alone.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.16
+        },
+        {
+          "type": "tick",
+          "at_frac": 0.36
+        },
+        {
+          "type": "rise",
+          "at_frac": 0.54
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.76
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Hybrid Search & Reranking",
+          "sub": "Exact Match Meets Meaning",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "BM25 Keyword",
+          "sub": "Exact IDs & error codes",
+          "x": 0.05,
+          "y": 0.24,
+          "w": 0.25,
+          "h": 0.15,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "terminal",
+          "at_frac": 0.12,
+          "effect": "slide_left"
+        },
+        {
+          "type": "box",
+          "label": "Vector Search",
+          "sub": "Synonyms & user intent",
+          "x": 0.05,
+          "y": 0.43,
+          "w": 0.25,
+          "h": 0.15,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "brain",
+          "at_frac": 0.24,
+          "effect": "slide_left"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.3,
+          "y1": 0.315,
+          "x2": 0.39,
+          "y2": 0.39,
+          "label": "exact",
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.34,
+          "effect": "draw"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.3,
+          "y1": 0.505,
+          "x2": 0.39,
+          "y2": 0.43,
+          "label": "intent",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.38,
+          "effect": "draw"
+        },
+        {
+          "type": "bars",
+          "title": "Illustrative Hit Rate on Mixed Queries",
+          "items": [
+            {
+              "label": "BM25 Only",
+              "value": 0.56,
+              "val_text": "56%",
+              "color": "amber"
+            },
+            {
+              "label": "Vector Only",
+              "value": 0.68,
+              "val_text": "68%",
+              "color": "teal"
+            },
+            {
+              "label": "Hybrid + Rerank",
+              "value": 0.91,
+              "val_text": "91%",
+              "color": "green"
+            }
+          ],
+          "x": 0.4,
+          "y": 0.24,
+          "w": 0.55,
+          "h": 0.36,
+          "at_frac": 0.44,
+          "effect": "draw"
+        },
+        {
+          "type": "note",
+          "text": "ERR_PARSE_42 needs BM25, not fuzzy vibes!",
+          "x": 0.06,
+          "y": 0.6,
+          "w": 0.31,
+          "color": "pink",
+          "angle": -2,
+          "at_frac": 0.58,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "FUSE BOTH LISTS  •  RERANK THE BEST CANDIDATES",
+          "x": 0.5,
+          "y": 0.75,
+          "color": "green",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s07",
+      "title": "Compression, Reflection and Forgetting",
+      "theme": "blueprint",
+      "transition_in": "whoosh",
+      "camera": "pan_left",
+      "narration": "Of course, a library that only grows eventually turns into a junk drawer. Strong memory systems also know how to compress, reflect, and forget. After a long task, a lightweight pass summarizes old chat turns into crisp takeaways instead of storing every word verbatim. A reflection step extracts durable lessons, like noticing that one parser test expects a trailing newline. Deduplication merges repeated facts so the index stays lean, and time to live rules quietly expire stale temporary notes before outdated bugs haunt tomorrow. Pruning also protects private user details that should never linger forever. In SparkScript, choosing memory takes one readable line inside each agent block. Researcher keeps episodic logs of discoveries, while Coder taps semantic memory for lasting repository facts.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pencil",
+          "at_frac": 0.14
+        },
+        {
+          "type": "type",
+          "at_frac": 0.32
+        },
+        {
+          "type": "zap",
+          "at_frac": 0.62
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.78
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Compressing & Forgetting",
+          "sub": "Smart Memory Knows What to Prune",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "violet",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "bullets",
+          "title": "Memory Hygiene Loop",
+          "items": [
+            "Summarize old chat turns",
+            "Reflect on key lessons",
+            "Deduplicate repeat facts",
+            "Expire stale notes with TTL"
+          ],
+          "x": 0.05,
+          "y": 0.24,
+          "w": 0.38,
+          "color": "teal",
+          "at_frac": 0.12,
+          "effect": "slide_left"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.43,
+          "y1": 0.42,
+          "x2": 0.48,
+          "y2": 0.42,
+          "label": "",
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.32,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "agents.spark",
+          "lines": [
+            "agent Researcher {",
+            "    model: \"fast\",",
+            "    memory: episodic,",
+            "    tools: [search]",
+            "}",
+            "agent Coder {",
+            "    model: \"smart\",",
+            "    memory: semantic,",
+            "    tools: [run_code]",
+            "}"
+          ],
+          "x": 0.48,
+          "y": 0.23,
+          "w": 0.46,
+          "h": 0.45,
+          "highlight_lines": [
+            3,
+            8
+          ],
+          "at_frac": 0.24,
+          "effect": "typewriter"
+        },
+        {
+          "type": "note",
+          "text": "Forgetting is a feature: keep stale bugs out!",
+          "x": 0.06,
+          "y": 0.56,
+          "w": 0.36,
+          "color": "yellow",
+          "angle": -2,
+          "at_frac": 0.58,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "SUMMARIZE  •  DEDUPLICATE  •  EXPIRE WITH TTL",
+          "x": 0.5,
+          "y": 0.75,
+          "color": "amber",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch08_s08",
+      "title": "Act III Complete: Meet the Team",
+      "theme": "sunset_paper",
+      "transition_in": "fade",
+      "camera": "zoom_in",
+      "narration": "Take a second to appreciate how far we have come in Act Three. Back in Chapter Six, Nova gained a brain capable of reasoning through a ReAct loop. In Chapter Seven, tools and M C P added hands and eyes to interact with the real world. And now in Chapter Eight, working, episodic, and semantic memory let her learn from experience and answer with receipts. One solo agent is already remarkably capable. Yet big software projects rarely belong to a single lone genius. In Act Four, Chapter Nine, we bring in a whole crew. We will design teams of specialized agents, wire Researcher and Coder into a single pipeline, and compile agent, tool, team, and guard right into native SparkScript.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.14
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.28
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.42
+        },
+        {
+          "type": "rise",
+          "at_frac": 0.72
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Act III Complete: Nova Awakens",
+          "sub": "Brain, Hands, and Now Memory",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Brain (Ch 6)",
+          "sub": "Reasoning & ReAct loop",
+          "x": 0.06,
+          "y": 0.25,
+          "w": 0.26,
+          "h": 0.18,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "brain",
+          "at_frac": 0.12,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Hands (Ch 7)",
+          "sub": "Tools, APIs & MCP",
+          "x": 0.37,
+          "y": 0.25,
+          "w": 0.26,
+          "h": 0.18,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "wrench",
+          "at_frac": 0.24,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Memory (Ch 8)",
+          "sub": "Working, Episodic & RAG",
+          "x": 0.68,
+          "y": 0.25,
+          "w": 0.26,
+          "h": 0.18,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "db",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "celebrate",
+          "x": 0.12,
+          "y": 0.6,
+          "scale": 0.8,
+          "speech": "Solo agent ready!",
+          "at_frac": 0.48,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Next: Act IV - Chapter 9",
+          "sub": "Teams of Agents & Native SparkScript",
+          "x": 0.25,
+          "y": 0.5,
+          "w": 0.5,
+          "h": 0.16,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "rocket",
+          "at_frac": 0.56,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "celebrate",
+          "x": 0.88,
+          "y": 0.6,
+          "scale": 0.8,
+          "speech": "Bring a team!",
+          "at_frac": 0.66,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "NEXT: TEAM [RESEARCHER, CODER] -> PIPELINE",
+          "x": 0.5,
+          "y": 0.75,
+          "color": "teal",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    }
+  ]
+}

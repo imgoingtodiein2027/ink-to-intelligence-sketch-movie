@@ -1,0 +1,3579 @@
+1
+00:00:01,998 --> 00:00:05,896
+Willkommen bei Ink to Intelligence: Deine eigene Programmiersprache und
+
+2
+00:00:05,916 --> 00:00:09,981
+KI-Agenten. In der nächsten Stunde machen wir aus einem leeren Blatt
+
+3
+00:00:10,001 --> 00:00:14,300
+echte Technik. Gemeinsam entwerfen wir eine Sprache von Grund auf,
+
+4
+00:00:14,388 --> 00:00:17,589
+treiben sie mit einer virtuellen Maschine an und geben ihr autonome
+
+5
+00:00:17,609 --> 00:00:20,301
+KI-Agenten, denen du wirklich vertrauen kannst.
+
+6
+00:00:23,376 --> 00:00:26,616
+Bevor wir eine einzige Klammer zeichnen, fragen wir uns:
+
+7
+00:00:26,752 --> 00:00:28,951
+Was ist eine Programmiersprache eigentlich?
+
+8
+00:00:29,778 --> 00:00:32,381
+Stell sie dir als Rezept für einen rasend schnellen,
+
+9
+00:00:32,457 --> 00:00:33,983
+extrem wörtlichen Koch vor.
+
+10
+00:00:34,812 --> 00:00:38,200
+In deinem Kopf lebt eine Idee voller Intuition und Abkürzungen.
+
+11
+00:00:39,042 --> 00:00:42,530
+In der Maschine sitzen Milliarden winziger Schalter, die nur Einsen und
+
+12
+00:00:42,550 --> 00:00:45,986
+Nullen kennen. Die Sprache baut die Brücke dazwischen.
+
+13
+00:00:46,815 --> 00:00:50,972
+In den 1940er-Jahren arbeiteten Pioniere in reinem Binärcode.
+
+14
+00:00:51,801 --> 00:00:54,877
+Bald folgte Assembler mit kurzen Wörtern wie load und add.
+
+15
+00:00:55,706 --> 00:00:59,034
+In den 1970ern brachte C übertragbare Struktur.
+
+16
+00:00:59,863 --> 00:01:01,605
+Python setzte auf Lesbarkeit.
+
+17
+00:01:02,434 --> 00:01:05,306
+Später verband Rust Speichersicherheit mit hohem Tempo.
+
+18
+00:01:06,135 --> 00:01:09,948
+Jede Welle verfolgte dasselbe Ziel: Menschen drücken ihre Absicht klar
+
+19
+00:01:09,968 --> 00:01:11,950
+aus, und Maschinen bleiben exakt.
+
+20
+00:01:13,820 --> 00:01:16,488
+Wenn dein Code steht, wie läuft er eigentlich ab?
+
+21
+00:01:17,316 --> 00:01:18,890
+Es gibt drei klassische Wege.
+
+22
+00:01:19,720 --> 00:01:22,905
+Ein Compiler übersetzt wie bei einem ganzen Roman alles vorab.
+
+23
+00:01:23,734 --> 00:01:27,179
+Du wartest kurz, dann rast die Maschine durch schnellen Maschinencode,
+
+24
+00:01:27,292 --> 00:01:28,662
+etwa bei C oder Rust.
+
+25
+00:01:29,491 --> 00:01:32,280
+Ein Interpreter arbeitet wie ein Simultandolmetscher.
+
+26
+00:01:33,109 --> 00:01:36,234
+Er liest einen Satz, führt ihn sofort aus und geht weiter.
+
+27
+00:01:37,063 --> 00:01:40,613
+Der Start gelingt direkt und Fehlersuche ist leicht, doch ständiges
+
+28
+00:01:40,633 --> 00:01:42,448
+Neuübersetzen in Schleifen bremst.
+
+29
+00:01:43,277 --> 00:01:46,402
+Dazwischen liegt der clevere Mittelweg: eine Bytecode-VM.
+
+30
+00:01:47,232 --> 00:01:51,094
+Sie übersetzt deinen Code in kompakte, nummerierte Opcodes und führt sie
+
+31
+00:01:51,114 --> 00:01:53,133
+auf einem schnellen Software-Prozessor aus.
+
+32
+00:01:53,962 --> 00:01:57,716
+Wir bauen erst einen Interpreter für Klarheit und steigen dann für Tempo
+
+33
+00:01:57,736 --> 00:01:58,674
+auf Bytecode um.
+
+34
+00:02:01,912 --> 00:02:07,768
+Moment mal. Wenn starke KI-Modelle im Jahr 2026 Code schon auf Zuruf
+
+35
+00:02:07,788 --> 00:02:10,552
+schreiben, wozu noch eine eigene kleine Sprache?
+
+36
+00:02:11,381 --> 00:02:14,979
+Weil Alltagssprache toll zum Ideensammeln ist, aber ein schlechter
+
+37
+00:02:14,999 --> 00:02:20,043
+Kabelbaum. Lebt ein ganzes Agentensystem in riesigen, unscharfen Prompts,
+
+38
+00:02:20,155 --> 00:02:21,574
+gerät es still aus dem Takt.
+
+39
+00:02:22,403 --> 00:02:26,337
+Ein unklarer Satz löst das falsche Tool aus, dreht Endlosschleifen oder
+
+40
+00:02:26,357 --> 00:02:28,352
+verbrennt dein Budget vorm Frühstück.
+
+41
+00:02:29,182 --> 00:02:33,104
+Das führt zur Kernthese dieses Films: Domänenspezifische Sprachen sind
+
+42
+00:02:33,124 --> 00:02:35,708
+das deterministische Rückgrat für KI-Agenten.
+
+43
+00:02:36,538 --> 00:02:38,473
+Wie Stahlschienen für einen Schnellzug.
+
+44
+00:02:39,302 --> 00:02:43,056
+Das Modell liefert Kreativität und Denkkraft, deine kleine, strenge
+
+45
+00:02:43,076 --> 00:02:47,126
+Sprache sichert Struktur, Tool-Verträge, Speicherwahl und Schutzgrenzen.
+
+46
+00:02:47,956 --> 00:02:50,348
+Kreativität oben, Gewissheit darunter.
+
+47
+00:02:53,028 --> 00:02:56,237
+Darf ich den Star unseres Films vorstellen: SparkScript.
+
+48
+00:02:57,065 --> 00:03:00,378
+Jedes Beispiel lebt in einer Datei mit der Endung Punkt spark,
+
+49
+00:03:00,490 --> 00:03:03,639
+klein genug für den Kopf und stark genug für echte Agenten.
+
+50
+00:03:04,468 --> 00:03:06,067
+Oben sieht alles vertraut aus.
+
+51
+00:03:06,896 --> 00:03:09,981
+Mit let legst du Werte an, mit fn bündelst du Logik,
+
+52
+00:03:10,081 --> 00:03:11,872
+und Text kombinierst du mühelos.
+
+53
+00:03:12,714 --> 00:03:15,947
+Direkt darunter sitzen erstklassige Bausteine für Intelligenz.
+
+54
+00:03:16,776 --> 00:03:20,298
+Du definierst einen Tool-Vertrag mit festen Ein- und Ausgabetypen.
+
+55
+00:03:21,115 --> 00:03:25,182
+Du konfigurierst einen Agenten mit Modell, Speicherebene, erlaubten Tools
+
+56
+00:03:25,202 --> 00:03:29,352
+und Schrittlimit. Eine einzige guard-Zeile setzt harte Grenzen für
+
+57
+00:03:29,372 --> 00:03:32,874
+Schritte und Budget, während team mehrere Agenten zu einer Pipeline
+
+58
+00:03:32,894 --> 00:03:38,122
+verknüpft. Eine saubere Sprache, kein Klebecode, direkt zur Teamarbeit.
+
+59
+00:03:40,208 --> 00:03:43,009
+Auf dieser Reise begleiten uns zwei freundliche Guides.
+
+60
+00:03:43,848 --> 00:03:45,975
+Links steht Sketch, unser Baumeister.
+
+61
+00:03:46,805 --> 00:03:50,787
+Sketch liebt saubere Grammatiken, ordentliche Datenstrukturen, schnellen
+
+62
+00:03:50,807 --> 00:03:52,874
+Bytecode und felsenfeste Garantien.
+
+63
+00:03:53,716 --> 00:03:56,612
+Rechts steht Nova, unsere neugierige KI-Agentin.
+
+64
+00:03:57,442 --> 00:04:01,644
+Nova will suchen, planen, aus Erfahrung lernen und im Team arbeiten,
+
+65
+00:04:01,817 --> 00:04:04,257
+aber am besten glänzt sie in klaren Grenzen.
+
+66
+00:04:05,086 --> 00:04:08,175
+In vier Akten und zehn Kapiteln siehst du ihr Zusammenspiel.
+
+67
+00:04:09,004 --> 00:04:11,216
+Jedes Kapitel baut auf dem vorigen auf.
+
+68
+00:04:12,045 --> 00:04:14,293
+Akt eins verwandelt Rohtext in Tokens.
+
+69
+00:04:15,122 --> 00:04:18,127
+Akt zwei baut Parser, Interpreter und Bytecode-VM.
+
+70
+00:04:18,235 --> 00:04:21,937
+Akt drei weckt Nova mit Denkschleifen, Tools und gestuftem Speicher.
+
+71
+00:04:22,766 --> 00:04:26,833
+Akt vier lenkt ganze Agenten-Teams hinter strengen Guardrails, Traces und
+
+72
+00:04:26,853 --> 00:04:27,658
+Eval-Suites.
+
+73
+00:04:33,748 --> 00:04:37,250
+Tritt kurz zurück und schau auf den Gesamtplan, bevor wir den ersten
+
+74
+00:04:37,270 --> 00:04:41,931
+Stein legen. Jeder Lauf von SparkScript durchläuft sechs klare Stufen.
+
+75
+00:04:42,761 --> 00:04:46,178
+Erstens liegt da deine reine Punkt-spark-Datei als gewöhnliche Zeichen
+
+76
+00:04:46,198 --> 00:04:50,120
+auf der Festplatte. Zweitens zerlegt der Lexer diese Zeichen in
+
+77
+00:04:50,140 --> 00:04:52,676
+beschriftete Tokens wie Wörter und Satzzeichen.
+
+78
+00:04:53,494 --> 00:04:56,723
+Drittens ordnet der Parser sie zu einem abstrakten Syntaxbaum,
+
+79
+00:04:56,847 --> 00:04:58,950
+der Bedeutung und Reihenfolge festhält.
+
+80
+00:04:59,780 --> 00:05:03,209
+Viertens läuft unsere Engine entweder direkt über diesen Baum oder
+
+81
+00:05:03,229 --> 00:05:04,984
+kompiliert ihn zu VM-Bytecode.
+
+82
+00:05:05,813 --> 00:05:09,327
+Fünftens verbindet die Laufzeitumgebung Tools, Speicherebenen und
+
+83
+00:05:09,347 --> 00:05:13,962
+Multi-Agenten-Workflows. Sechstens prüfen Guardrails und Evals Budgets,
+
+84
+00:05:14,143 --> 00:05:16,354
+blockieren Fehler und bewerten Ergebnisse.
+
+85
+00:05:17,184 --> 00:05:19,684
+Jede Grenze bleibt sauber, ohne Blackbox.
+
+86
+00:05:26,688 --> 00:05:29,965
+Bevor wir umblättern, merken wir uns eine ruhige Faustregel:
+
+87
+00:05:30,102 --> 00:05:33,839
+Fang winzig an, bau vertikal und teste jede einzelne Stufe.
+
+88
+00:05:34,667 --> 00:05:38,177
+Entwirf keine riesige Sprache, bevor deine erste Zeile läuft.
+
+89
+00:05:39,006 --> 00:05:41,802
+Bau erst einen schlanken Durchstich von vorn bis hinten,
+
+90
+00:05:41,890 --> 00:05:45,472
+prüfe ihn und füg Komplexität erst hinzu, wenn du sie verdienst.
+
+91
+00:05:46,302 --> 00:05:49,667
+So werden gewaltige Systeme zu machbaren Skizzenblock-Rätseln.
+
+92
+00:05:50,496 --> 00:05:52,335
+Jeder kleine Erfolg bringt Schwung.
+
+93
+00:05:53,164 --> 00:05:54,955
+Unser Blatt ist jetzt nicht mehr leer.
+
+94
+00:05:55,785 --> 00:05:59,683
+Wir haben eine klare These, die Sprache SparkScript und eine Karte mit
+
+95
+00:05:59,703 --> 00:06:04,178
+sechs Stufen. Schnapp dir deinen Stift, denn in Kapitel zwei bauen wir
+
+96
+00:06:04,198 --> 00:06:08,144
+den ersten Baustein: den Lexer, der rohe Zeichen in saubere Tokens
+
+97
+00:06:08,164 --> 00:06:08,765
+verwandelt.
+
+98
+00:06:13,386 --> 00:06:16,447
+In Kapitel eins haben wir SparkScript auf Papier entworfen,
+
+99
+00:06:16,595 --> 00:06:19,360
+eine schlanke Sprache mit Guardrails für KI-Agenten.
+
+100
+00:06:20,187 --> 00:06:21,978
+Jetzt wird aus Tinte laufender Code.
+
+101
+00:06:22,807 --> 00:06:26,497
+Jede Sprache beginnt mit einem bescheidenen Schritt: reinen Text lesen.
+
+102
+00:06:27,326 --> 00:06:31,525
+Willkommen zu Kapitel zwei, der Lexer, wo rohe Zeichen zu klaren Tokens
+
+103
+00:06:31,545 --> 00:06:32,145
+werden.
+
+104
+00:06:35,388 --> 00:06:38,886
+Öffne eine SparkScript-Datei: Was sieht der Computer wirklich?
+
+105
+00:06:39,713 --> 00:06:42,502
+Keine Variablen. Keine Agenten.
+
+106
+00:06:43,331 --> 00:06:45,939
+Nur eine lange, flache Reihe einzelner Zeichen.
+
+107
+00:06:46,768 --> 00:06:51,159
+Leerzeichen, Zitate, Ziffern, Buchstaben und Satzzeichen stecken dicht in
+
+108
+00:06:51,179 --> 00:06:55,090
+einem String. Stell dir vor, du liest einen Roman Buchstabe für Buchstabe
+
+109
+00:06:55,110 --> 00:06:58,119
+und merkst dir erst l, e und t, bevor du das Wort
+
+110
+00:06:58,139 --> 00:07:01,336
+let erkennst. Du verlierst sofort den Faden.
+
+111
+00:07:02,165 --> 00:07:05,847
+Dein Gehirn springt direkt zu ganzen Wörtern, und der Lexer macht genau
+
+112
+00:07:05,867 --> 00:07:09,789
+das für Code. Nimm die Zeile let budget gleich null Komma fünf
+
+113
+00:07:09,809 --> 00:07:13,816
+null. Unser Lexer gleitet darüber und bündelt sie in vier saubere
+
+114
+00:07:13,836 --> 00:07:17,373
+Kärtchen: das Schlüsselwort let, den Bezeichner budget, ein
+
+115
+00:07:17,393 --> 00:07:20,014
+Gleichheitszeichen und die Zahl null Komma fünf null.
+
+116
+00:07:24,800 --> 00:07:27,336
+Was steckt genau in so einem Token-Kärtchen?
+
+117
+00:07:28,176 --> 00:07:31,517
+In Python braucht unsere Token-Klasse nur fünf kompakte Felder.
+
+118
+00:07:32,346 --> 00:07:35,639
+Erstens die Art, ein klares Label wie Zahl oder Bezeichner.
+
+119
+00:07:36,469 --> 00:07:40,058
+Zweitens das Lexem, den exakten Textausschnitt aus deinem Code,
+
+120
+00:07:40,159 --> 00:07:41,541
+etwa null Komma fünf null.
+
+121
+00:07:42,382 --> 00:07:45,808
+Drittens das Literal, den echten Rechenwert als Fließkommazahl.
+
+122
+00:07:46,637 --> 00:07:50,555
+Viertens und fünftens Zeilen- und Spaltennummer, wo das Token beginnt.
+
+123
+00:07:51,385 --> 00:07:53,993
+Die hüten wir sorgfältig für spätere Fehlermeldungen.
+
+124
+00:07:54,822 --> 00:07:58,584
+Unten siehst du sechs typische SparkScript-Schlüsselwörter: let, fn,
+
+125
+00:07:58,764 --> 00:08:00,748
+tool, agent, guard und team.
+
+126
+00:08:01,577 --> 00:08:05,900
+Sobald der Lexer eines unserer 22 reservierten Schlüsselwörter erkennt,
+
+127
+00:08:06,036 --> 00:08:07,863
+bekommt es seine eigene Kategorie.
+
+128
+00:08:12,410 --> 00:08:15,627
+Wie läuft der Lexer durch die Datei, ohne sich zu verlaufen?
+
+129
+00:08:16,435 --> 00:08:20,063
+Stell dir zwei Lesezeichen vor, die über ein Zeichenband gleiten.
+
+130
+00:08:20,873 --> 00:08:24,278
+Das erste heißt start und markiert den Beginn des aktuellen Tokens.
+
+131
+00:08:25,088 --> 00:08:28,011
+Das zweite heißt current und zeigt auf das nächste Zeichen.
+
+132
+00:08:28,822 --> 00:08:32,324
+In unserer Hauptschleife setzen wir bis zum Dateiende start auf current
+
+133
+00:08:32,344 --> 00:08:33,800
+und rufen scan token auf.
+
+134
+00:08:34,610 --> 00:08:36,594
+Drei winzige Helfer treiben alles an.
+
+135
+00:08:37,404 --> 00:08:40,328
+Advance liefert das aktuelle Zeichen und rückt eins vor.
+
+136
+00:08:41,138 --> 00:08:44,531
+Peek schaut auf das aktuelle Zeichen, ohne es zu verbrauchen.
+
+137
+00:08:45,341 --> 00:08:47,947
+Und peek next blickt noch einen Schritt weiter.
+
+138
+00:08:48,757 --> 00:08:52,354
+Da current immer nur vorwärts wandert, erledigt der Lexer alles in einem
+
+139
+00:08:52,374 --> 00:08:53,747
+einzigen schnellen Durchlauf.
+
+140
+00:08:55,605 --> 00:08:57,977
+Hier lauert eine klassische Falle für Einsteiger.
+
+141
+00:08:58,781 --> 00:09:01,374
+Angenommen, der Lexer sieht ein Gleichheitszeichen.
+
+142
+00:09:02,180 --> 00:09:05,944
+Soll er ein einzelnes gleich liefern, oder versteckt sich direkt daneben
+
+143
+00:09:05,964 --> 00:09:10,488
+ein zweites? Zu früh ausgegeben, zerreißt du einen Vergleich in zwei
+
+144
+00:09:10,508 --> 00:09:15,008
+kaputte Tokens. Uns rettet das Prinzip Maximal Munch, also gieriges
+
+145
+00:09:15,028 --> 00:09:18,532
+Lesen. Nimm immer zuerst das längste gültige Token.
+
+146
+00:09:19,350 --> 00:09:23,477
+Vor einem einzelnen gleich, Ausrufezeichen, Kleiner oder Minus rufen wir
+
+147
+00:09:23,497 --> 00:09:24,968
+deshalb den Helfer match auf.
+
+148
+00:09:25,774 --> 00:09:29,025
+Er prüft das nächste Zeichen, schluckt es nur bei einem Treffer und
+
+149
+00:09:29,045 --> 00:09:32,758
+gibt true zurück. Ein extra Blick macht aus gleich gleich,
+
+150
+00:09:32,806 --> 00:09:36,707
+ungleich, kleiner gleich und Pfeil jeweils ein einzelnes sauberes Token.
+
+151
+00:09:38,564 --> 00:09:42,120
+Operatoren sind gezähmt, jetzt zu Literalen und Kommentaren.
+
+152
+00:09:42,947 --> 00:09:46,556
+Leerzeichen, Tabs und Zeilenumbrüche haben in SparkScript keine
+
+153
+00:09:46,576 --> 00:09:48,702
+Bedeutung, der Lexer überspringt sie.
+
+154
+00:09:49,531 --> 00:09:53,295
+Trifft er auf zwei Schrägstriche, gleitet er bis zum Zeilenende und
+
+155
+00:09:53,315 --> 00:09:57,308
+ignoriert den Kommentar. Bei Strings liest er zwischen den beiden
+
+156
+00:09:57,328 --> 00:10:00,043
+Anführungszeichen und behält nur den inneren Text.
+
+157
+00:10:00,872 --> 00:10:04,769
+Bei Zahlen sammelt er Ziffern; zeigt peek next nach einem Punkt eine
+
+158
+00:10:04,789 --> 00:10:08,397
+weitere Ziffer, nimmt er auch die Nachkommastellen mit und erzeugt aus
+
+159
+00:10:08,417 --> 00:10:11,036
+null Komma zwei fünf eine echte Fließkommazahl.
+
+160
+00:10:11,865 --> 00:10:14,292
+Bei Wörtern prüft er das Schlüsselwörter-Wörterbuch.
+
+161
+00:10:15,121 --> 00:10:18,689
+So wird guard ein Schlüsselwort, während budget ein Bezeichner bleibt.
+
+162
+00:10:20,560 --> 00:10:24,302
+Echte Programmierer vertippen sich ständig, also bleibt ein guter Lexer
+
+163
+00:10:24,322 --> 00:10:28,952
+bei Fehlern ruhig. Zwei fiese Sonderfälle: Erstens schreibt jemand let
+
+164
+00:10:28,972 --> 00:10:32,674
+name gleich Anführungszeichen Nova und vergisst das schließende Zeichen.
+
+165
+00:10:33,503 --> 00:10:37,485
+Unsere Schleife läuft bis zum Dateiende; statt abzustürzen, meldet der
+
+166
+00:10:37,505 --> 00:10:39,380
+Lexer einen nicht geschlossenen String.
+
+167
+00:10:40,210 --> 00:10:43,555
+Zweitens schleicht sich vielleicht ein verirrter Klammeraffe in let cost
+
+168
+00:10:43,575 --> 00:10:45,402
+gleich At null Komma fünf null ein.
+
+169
+00:10:46,231 --> 00:10:50,057
+SparkScript nutzt kein At-Zeichen, also meldet der Standardzweig ein
+
+170
+00:10:50,077 --> 00:10:54,541
+unerwartetes Zeichen. Hier glänzen Zeile und Spalte: Bei jedem
+
+171
+00:10:54,561 --> 00:10:58,130
+Zeilenumbruch erhöhen wir die Zeile und setzen die Spalte auf eins.
+
+172
+00:10:58,960 --> 00:11:01,648
+So zeigt ein präziser Pfeil genau unter den Fehler,
+
+173
+00:11:01,748 --> 00:11:03,371
+und wir scannen trotzdem weiter.
+
+174
+00:11:09,396 --> 00:11:11,908
+Tritt kurz zurück und schau auf unser Ergebnis.
+
+175
+00:11:12,736 --> 00:11:16,586
+Gib unserem SparkScript-Lexer eine beliebige Punkt-spark-Datei: In einem
+
+176
+00:11:16,606 --> 00:11:20,183
+einzigen schnellen Lauf filtert er Leerzeichen und Kommentare heraus,
+
+177
+00:11:20,308 --> 00:11:23,701
+fängt Tippfehler mit genauen Koordinaten ab und liefert einen makellosen
+
+178
+00:11:23,721 --> 00:11:25,500
+Token-Strom bis zum Dateiende.
+
+179
+00:11:26,329 --> 00:11:29,518
+Aus der Schutzregel guard budget kleiner gleich eins Komma null null
+
+180
+00:11:29,538 --> 00:11:33,930
+entstehen fünf glasklare Tokens: guard, budget, kleiner gleich, eins
+
+181
+00:11:33,950 --> 00:11:35,380
+Komma null null und Ende.
+
+182
+00:11:36,221 --> 00:11:39,735
+Doch eine flache Liste weiß noch nicht, was zusammengehört oder was
+
+183
+00:11:39,755 --> 00:11:43,969
+zuerst rechnet. In Kapitel drei, der Parser und der AST,
+
+184
+00:11:44,094 --> 00:11:46,774
+weben wir diese Tokens zu lebendigen Syntaxbäumen.
+
+185
+00:11:54,894 --> 00:11:58,756
+Im letzten Kapitel hat unser Lexer rohen SparkScript-Text in ein sauberes
+
+186
+00:11:58,776 --> 00:12:03,093
+Token-Band zerschnitten. Es ist ordentlich, beschriftet und leicht
+
+187
+00:12:03,113 --> 00:12:04,700
+lesbar, aber völlig flach.
+
+188
+00:12:05,529 --> 00:12:08,462
+Allein verrät es nicht, welche Teile ineinandergehören.
+
+189
+00:12:09,291 --> 00:12:12,232
+Willkommen zu Kapitel drei, der Parser und der AST,
+
+190
+00:12:12,344 --> 00:12:14,580
+wo Struktur aus dem flachen Chaos entsteht.
+
+191
+00:12:17,760 --> 00:12:21,294
+Stell dir einen Token-Strom wie einen Haufen Wörter auf einem Tisch vor.
+
+192
+00:12:22,121 --> 00:12:25,827
+Du kannst jedes Wort vorlesen, aber erst Grammatik verbindet Verb und
+
+193
+00:12:25,847 --> 00:12:30,747
+Subjekt. Schau auf fünf harmlose Tokens: zwei, plus, drei,
+
+194
+00:12:30,883 --> 00:12:34,605
+mal, vier. Gruppierst du blind von links nach rechts,
+
+195
+00:12:34,741 --> 00:12:37,770
+ergibt zwei plus drei fünf, mal vier gleich zwanzig.
+
+196
+00:12:38,600 --> 00:12:41,388
+Falsch. Punkt vor Strich gilt immer.
+
+197
+00:12:42,217 --> 00:12:45,783
+Also müssen drei mal vier tiefer im Baum zu zwölf gebündelt werden,
+
+198
+00:12:45,907 --> 00:12:49,068
+bevor der obere Plus-Knoten zwei addiert und vierzehn liefert.
+
+199
+00:12:49,898 --> 00:12:53,375
+Flache Listen zeigen keine Verschachtelung, weder beim Rechnen noch bei
+
+200
+00:12:53,395 --> 00:12:57,726
+Schleifen in Funktionen. Diese verschachtelte Form ist ein abstrakter
+
+201
+00:12:57,746 --> 00:13:00,595
+Syntaxbaum, und seine Tiefe bestimmt die Reihenfolge.
+
+202
+00:13:03,428 --> 00:13:06,954
+Vor der ersten Zeile Parser-Code brauchen wir einen klaren Bauplan aller
+
+203
+00:13:06,974 --> 00:13:11,427
+erlaubten Sätze. In der Informatik heißt das kontextfreie Grammatik,
+
+204
+00:13:11,539 --> 00:13:14,123
+meist in Backus-Naur-Form oder BNF geschrieben.
+
+205
+00:13:14,953 --> 00:13:17,513
+Stell sie dir wie einen Stapel Rezeptkarten vor.
+
+206
+00:13:18,342 --> 00:13:21,639
+Die oberste Karte sagt: Ein Programm besteht aus null oder mehr
+
+207
+00:13:21,659 --> 00:13:23,486
+Anweisungen bis zum Dateiende.
+
+208
+00:13:24,316 --> 00:13:28,282
+Jede Anweisungskarte verzweigt per senkrechtem Strich: let-Anweisung,
+
+209
+00:13:28,498 --> 00:13:32,986
+Funktionsdeklaration, if-Abfrage oder später unsere agent-Deklaration mit
+
+210
+00:13:33,006 --> 00:13:34,484
+optionalen Kommas am Ende.
+
+211
+00:13:35,313 --> 00:13:39,175
+Ausdrücke zerfallen in Terme und Faktoren wie Matrjoschka-Puppen, bis
+
+212
+00:13:39,195 --> 00:13:41,635
+jeder Platzhalter auf ein echtes Token trifft.
+
+213
+00:13:42,465 --> 00:13:46,159
+Sobald die Grammatik auf eine Karte passt, schreibt sich der Parser fast
+
+214
+00:13:46,179 --> 00:13:46,840
+von selbst.
+
+215
+00:13:51,182 --> 00:13:54,391
+Der freundlichste Weg von der Grammatik zum Code heißt rekursiver
+
+216
+00:13:54,411 --> 00:13:58,970
+Abstieg. Das Geheimnis ist herrlich einfach: Jede Grammatikregel wird
+
+217
+00:13:58,990 --> 00:14:03,655
+genau eine Funktion. Unsere Funktion parse program durchläuft Anweisungen
+
+218
+00:14:03,675 --> 00:14:08,106
+bis zum Dateiende. In parse statement prüfen wir per match das aktuelle
+
+219
+00:14:08,126 --> 00:14:10,698
+Token und springen direkt zum passenden Helfer.
+
+220
+00:14:11,508 --> 00:14:12,706
+Kommt das Wort let?
+
+221
+00:14:13,517 --> 00:14:16,949
+Ruf parse let auf, verlange mit expect einen Bezeichner und ein
+
+222
+00:14:16,969 --> 00:14:19,576
+Gleichheitszeichen, und parse den Ausdruck rechts.
+
+223
+00:14:20,387 --> 00:14:24,735
+Kommt if? Ruf parse if auf, lies die Bedingung und rufe innerhalb
+
+224
+00:14:24,755 --> 00:14:27,280
+der geschweiften Klammern wieder parse statement auf.
+
+225
+00:14:28,090 --> 00:14:31,288
+Beliebig verschachtelte Blöcke klappen automatisch, weil Pythons
+
+226
+00:14:31,308 --> 00:14:32,976
+Aufrufstapel den Rückweg kennt.
+
+227
+00:14:34,833 --> 00:14:38,629
+Anweisungen sind leicht, doch Ausdrücke mit vielen Vorrangstufen erzeugen
+
+228
+00:14:38,649 --> 00:14:40,911
+schnell hohe Stapel kleiner Hüllfunktionen.
+
+229
+00:14:41,709 --> 00:14:46,535
+1973 zeigte Vaughan Pratt eine geniale Abkürzung: Pratt-Parsing.
+
+230
+00:14:47,335 --> 00:14:50,757
+Stell dir jeden Operator beim Tauziehen vor, mit einer Bindekraft.
+
+231
+00:14:51,558 --> 00:14:53,321
+Plus und minus ziehen mit zehn.
+
+232
+00:14:54,121 --> 00:14:55,733
+Mal und geteilt mit zwanzig.
+
+233
+00:14:56,534 --> 00:14:58,865
+Ein vorangestelltes Minus zieht mit dreißig.
+
+234
+00:14:59,666 --> 00:15:03,520
+Funktionsklammern zerren am stärksten mit vierzig, sodass minus greet von
+
+235
+00:15:03,540 --> 00:15:05,175
+x den ganzen Aufruf verneint.
+
+236
+00:15:05,976 --> 00:15:08,809
+In zwei plus drei mal vier steht die drei zwischen zehn und
+
+237
+00:15:08,829 --> 00:15:13,236
+zwanzig. Jeder binäre Operator hat linke und rechte Bindekraft:
+
+238
+00:15:13,376 --> 00:15:17,135
+Plus nutzt zehn und elf, mal nutzt zwanzig und einundzwanzig.
+
+239
+00:15:17,935 --> 00:15:20,973
+Zwanzig schlägt elf, also gewinnt mal die drei zuerst,
+
+240
+00:15:21,067 --> 00:15:23,526
+und ein zweites Plus bindet linksassoziativ.
+
+241
+00:15:25,376 --> 00:15:28,129
+Jetzt geben wir dem Parser echte Objekte zum Bauen.
+
+242
+00:15:28,956 --> 00:15:32,894
+Er heißt abstrakter Syntaxbaum, weil überflüssiges Gerüst wie Klammern,
+
+243
+00:15:32,982 --> 00:15:36,472
+Kommas und Semikolons verschwindet, sobald die Gruppierung im Baum
+
+244
+00:15:36,492 --> 00:15:41,059
+steckt. Spätere Stufen kümmern sich nie um Leerzeichen oder Satzzeichen.
+
+245
+00:15:41,889 --> 00:15:43,752
+Sie laufen nur über saubere Knoten.
+
+246
+00:15:44,581 --> 00:15:47,442
+Jedes SparkScript-Konzept wird eine winzige Klasse.
+
+247
+00:15:48,271 --> 00:15:51,468
+Literal hält einen Wert wie 42 oder Nova.
+
+248
+00:15:52,297 --> 00:15:55,675
+Binary verbindet linken Zweig, Operator und rechten Zweig.
+
+249
+00:15:56,504 --> 00:15:58,728
+Let-Statement speichert Name und Ausdruck.
+
+250
+00:15:59,557 --> 00:16:03,792
+Funktionsdeklaration hält Parameter und Rumpf, Call-Expression ruft sie
+
+251
+00:16:03,812 --> 00:16:07,498
+auf. Und darunter wartet schon unser Teaser für Akt drei:
+
+252
+00:16:07,634 --> 00:16:12,057
+Agent-Declaration mit Modell, Speicher, Tools, Schrittlimit und Budget.
+
+253
+00:16:15,100 --> 00:16:18,422
+Natürlich vergessen echte Programmierer ständig schließende geschweifte
+
+254
+00:16:18,442 --> 00:16:22,975
+Klammern. Ein spröder Parser stürzt sofort ab oder flutet den Bildschirm
+
+255
+00:16:22,995 --> 00:16:26,809
+mit fünfzig Folgefehlern. Wir wollen lieber einen freundlichen
+
+256
+00:16:26,829 --> 00:16:31,593
+Korrekturleser. Hier zahlen sich Zeile und Spalte unseres Lexers endlich
+
+257
+00:16:31,613 --> 00:16:36,284
+aus. Fehlt eine Klammer, meldet SparkScript klar: Zeile vier,
+
+258
+00:16:36,396 --> 00:16:39,401
+Spalte zwölf, schließende geschweifte Klammer erwartet.
+
+259
+00:16:40,231 --> 00:16:42,478
+Danach springt er in die Panic-Mode-Erholung.
+
+260
+00:16:43,307 --> 00:16:46,500
+Statt an jedem weiteren Token im kaputten Block zu ersticken,
+
+261
+00:16:46,661 --> 00:16:50,022
+überspringt er ruhig alles bis zur nächsten sicheren Grenze wie let,
+
+262
+00:16:50,110 --> 00:16:52,634
+fn, if, agent oder der nächsten Klammer.
+
+263
+00:16:53,464 --> 00:16:56,949
+So verdeckt ein ehrlicher Tippfehler nie die echten Fehler weiter unten.
+
+264
+00:17:01,272 --> 00:17:03,892
+Tritt kurz zurück und betrachte unsere Pipeline.
+
+265
+00:17:04,720 --> 00:17:08,089
+Rohe Punkt-spark-Zeichen laufen in den Lexer und kommen als saubere
+
+266
+00:17:08,109 --> 00:17:13,005
+Tokens heraus. Sie fließen durch unsere BNF-Grammatik, den rekursiven
+
+267
+00:17:13,025 --> 00:17:16,166
+Abstieg und die Pratt-Schleife und landen sicher in ordentlichen
+
+268
+00:17:16,186 --> 00:17:18,434
+AST-Knoten samt kluger Fehlererholung.
+
+269
+00:17:19,263 --> 00:17:22,857
+Noch aber ist dieser Syntaxbaum nur ein hübscher Bauplan auf Papier.
+
+270
+00:17:23,686 --> 00:17:28,189
+Nichts rechnet bisher. In Kapitel vier, Code zum Leben erwecken,
+
+271
+00:17:28,290 --> 00:17:31,827
+bauen wir einen Tree-Walking-Interpreter, der jeden Ast von unten nach
+
+272
+00:17:31,847 --> 00:17:36,106
+oben abläuft, Variablen und Closures verwaltet, aus zwei plus drei mal
+
+273
+00:17:36,126 --> 00:17:39,660
+vier die vierzehn macht und SparkScript erstmals wirklich ausführt.
+
+274
+00:17:40,489 --> 00:17:41,823
+Wecken wir diesen Baum auf.
+
+275
+00:17:48,233 --> 00:17:51,876
+Im letzten Kapitel verwandelte unser Parser unordentlichen Text in einen
+
+276
+00:17:51,896 --> 00:17:56,431
+sauberen abstrakten Syntaxbaum. Auf Papier sieht er großartig aus,
+
+277
+00:17:56,565 --> 00:17:58,023
+doch passiert ist noch nichts.
+
+278
+00:17:58,841 --> 00:18:02,267
+Ein Rezept backt sich nicht selbst, und ein Baum läuft nicht allein.
+
+279
+00:18:03,085 --> 00:18:06,716
+In Kapitel vier bauen wir den Tree-Walking-Interpreter, der SparkScript
+
+280
+00:18:06,736 --> 00:18:07,720
+zum Leben erweckt.
+
+281
+00:18:09,612 --> 00:18:12,769
+Starten wir mit einem einfachen Ausdruck: zwei plus drei,
+
+282
+00:18:12,906 --> 00:18:14,372
+in Klammern, mal vier.
+
+283
+00:18:15,199 --> 00:18:18,328
+Von links nach rechts klingt es flach, doch der Parser hat es
+
+284
+00:18:18,348 --> 00:18:19,851
+längst zu einem Baum gebogen.
+
+285
+00:18:20,680 --> 00:18:24,406
+Mal sitzt an der Wurzel, plus wartet links darunter und vier rechts.
+
+286
+00:18:25,235 --> 00:18:28,589
+Zur Auswertung nutzt unser Interpreter die Post-Order-Traversierung.
+
+287
+00:18:29,418 --> 00:18:33,084
+Wie beim Kochen: Erst schneidest du das Gemüse, dann köchelt die Suppe.
+
+288
+00:18:33,913 --> 00:18:37,851
+Unsere Funktion eval node besucht also zuerst das linke und rechte Kind,
+
+289
+00:18:38,000 --> 00:18:41,069
+holt zwei und drei, addiert sie zu fünf und reicht die fünf
+
+290
+00:18:41,089 --> 00:18:42,675
+nach oben an den Mal-Knoten.
+
+291
+00:18:43,505 --> 00:18:46,029
+Fünf mal vier, und die Wurzel liefert zwanzig.
+
+292
+00:18:46,870 --> 00:18:49,166
+Kinder sind immer vor ihren Eltern fertig.
+
+293
+00:18:52,808 --> 00:18:55,801
+Natürlich braucht eine echte Sprache mehr als nur Zahlen.
+
+294
+00:18:56,628 --> 00:19:00,130
+In unserem Interpreter bildet sich jeder SparkScript-Wert sauber auf
+
+295
+00:19:00,150 --> 00:19:02,338
+einen Wert unserer Wirtssprache Python ab.
+
+296
+00:19:03,167 --> 00:19:06,929
+Zahlen wie eins Komma null und 42 werden Fließkommazahlen.
+
+297
+00:19:07,758 --> 00:19:09,958
+Strings wie Nova werden Textobjekte.
+
+298
+00:19:10,787 --> 00:19:14,541
+Booleans bleiben true oder false, Listen werden Python-Listen, Maps
+
+299
+00:19:14,561 --> 00:19:17,494
+werden Dictionaries, und null wird direkt zu None.
+
+300
+00:19:18,323 --> 00:19:22,345
+Da SparkScript dynamisch typisiert ist, tragen Werte ihren eigenen Typ,
+
+301
+00:19:22,470 --> 00:19:24,657
+während jede Variable alles halten kann.
+
+302
+00:19:25,487 --> 00:19:29,265
+Das erlaubt auch eine scharfe Wahrheitsregel: Nur false und null gelten
+
+303
+00:19:29,285 --> 00:19:32,674
+als falsch. Null und leere Strings bleiben wahr.
+
+304
+00:19:33,503 --> 00:19:37,149
+Das verhindert fiese Fehler, bei denen fehlende Daten still als null
+
+305
+00:19:37,169 --> 00:19:37,770
+durchgehen.
+
+306
+00:19:42,412 --> 00:19:44,636
+Wo leben eigentlich unsere Variablen?
+
+307
+00:19:45,463 --> 00:19:49,349
+In einer Umgebung, also einer Hash-Map, die Namen ihren aktuellen Werten
+
+308
+00:19:49,369 --> 00:19:53,893
+zuordnet. Die echte Magie entsteht, sobald jede Umgebung auf ihre
+
+309
+00:19:53,913 --> 00:19:58,785
+Elternumgebung zeigt. Globale Variablen sitzen an der Wurzel, ganz ohne
+
+310
+00:19:58,805 --> 00:20:03,039
+Eltern. Startet eine Funktion oder ein Block, legen wir eine neue
+
+311
+00:20:03,059 --> 00:20:05,331
+Kind-Map an, die auf den Raum außen verweist.
+
+312
+00:20:06,160 --> 00:20:09,914
+Suchen wir eine Variable, prüfen wir erst hier, dann wandern wir die
+
+313
+00:20:09,934 --> 00:20:11,593
+Elternzeiger entlang nach außen.
+
+314
+00:20:12,422 --> 00:20:14,850
+Finden wir nichts, war der Name nie definiert.
+
+315
+00:20:15,680 --> 00:20:19,506
+Sonst funktioniert Überdeckung mühelos: Ein neues name gleich Guest im
+
+316
+00:20:19,526 --> 00:20:23,124
+if-Block legt einen lokalen Eintrag an, während name draußen völlig
+
+317
+00:20:23,144 --> 00:20:24,321
+unberührt Nova bleibt.
+
+318
+00:20:29,064 --> 00:20:30,927
+Jetzt rufen wir eine Funktion auf.
+
+319
+00:20:31,755 --> 00:20:35,004
+Erinnerst du dich an greet aus unserem SparkScript-Rundgang mit dem
+
+320
+00:20:35,024 --> 00:20:38,974
+Parameter who? Trifft der Interpreter auf greet von Nova,
+
+321
+00:20:39,122 --> 00:20:42,740
+pausiert er den Aufrufer und legt einen neuen Frame auf den Call-Stack.
+
+322
+00:20:43,570 --> 00:20:46,634
+Dieser bekommt eine frische Umgebung und bindet who an Nova.
+
+323
+00:20:47,464 --> 00:20:50,733
+Dann läuft der Interpreter den Funktionsrumpf Zeile für Zeile ab.
+
+324
+00:20:51,562 --> 00:20:53,509
+Achte auf das return tief im if-Block.
+
+325
+00:20:54,351 --> 00:20:57,648
+Vorzeitig zurückkehren verlässt nicht nur einen Block, sondern muss
+
+326
+00:20:57,668 --> 00:20:59,699
+sauber bis zum Aufrufer zurückspringen.
+
+327
+00:21:00,529 --> 00:21:04,403
+Deshalb wirft unser Interpreter ein leichtes Rückgabesignal, fängt es an
+
+328
+00:21:04,423 --> 00:21:07,796
+der Funktionsgrenze ab, räumt den Frame weg und liefert Hallo,
+
+329
+00:21:07,933 --> 00:21:10,709
+Nova zurück, sodass Rekursion sauber getrennt bleibt.
+
+330
+00:21:13,531 --> 00:21:17,015
+Hier schaltet lexikalischer Scope eine der coolsten Superkräfte frei:
+
+331
+00:21:17,138 --> 00:21:21,051
+Closures. Stell dir eine Fabrikfunktion make counter vor.
+
+332
+00:21:21,873 --> 00:21:25,364
+Innen legt sie count mit null an, definiert die verschachtelte Funktion
+
+333
+00:21:25,384 --> 00:21:28,431
+inc, die count um eins erhöht, und gibt inc zurück.
+
+334
+00:21:29,252 --> 00:21:32,862
+Moment: Müsste dieser lokale Frame nach Ende von make counter nicht
+
+335
+00:21:32,882 --> 00:21:36,310
+spurlos verschwinden? Nicht mit einer Closure.
+
+336
+00:21:37,131 --> 00:21:40,931
+Statt nackten Code zurückzugeben, schnürt unser Interpreter die Funktion
+
+337
+00:21:40,951 --> 00:21:43,332
+samt Link zu ihrer Geburtsumgebung zusammen.
+
+338
+00:21:44,153 --> 00:21:47,319
+Wie ein winziger Rucksack, der count überallhin mitträgt.
+
+339
+00:21:48,140 --> 00:21:51,750
+Jeder spätere Aufruf von tick öffnet den Rucksack und zählt count auf
+
+340
+00:21:51,770 --> 00:21:56,761
+eins, dann zwei. Zwei Zähler stören sich nie, perfekt für Retry-Zähler
+
+341
+00:21:56,781 --> 00:21:58,233
+und privaten Tool-Zustand.
+
+342
+00:22:00,112 --> 00:22:03,778
+Mit Werten, Scopes und Aufrufen rastet der Kontrollfluss glatt ein.
+
+343
+00:22:04,606 --> 00:22:07,975
+If prüft seine Bedingung über unsere Wahrheitsregel und läuft nur den
+
+344
+00:22:07,995 --> 00:22:12,246
+passenden Zweig. While wiederholt, solange die Bedingung wahr bleibt,
+
+345
+00:22:12,406 --> 00:22:15,819
+und for t in topics bindet t nacheinander an jedes Element.
+
+346
+00:22:16,649 --> 00:22:20,235
+Die Operatoren and und or nutzen Kurzschlussauswertung: Steht das
+
+347
+00:22:20,255 --> 00:22:23,716
+Ergebnis links schon fest, läuft die rechte Seite gar nicht erst.
+
+348
+00:22:24,545 --> 00:22:27,815
+Ein ready-Check vor dem Teilen macht Schutzregeln schnell und sicher.
+
+349
+00:22:28,656 --> 00:22:31,893
+Und bei echten Fehlern wie Teilen durch null oder unbekannten Namen
+
+350
+00:22:31,913 --> 00:22:35,331
+crasht nichts kryptisch: Unser Interpreter meldet einen freundlichen
+
+351
+00:22:35,351 --> 00:22:38,584
+Laufzeitfehler mit genauer Zeilennummer und klarem Stack-Trace.
+
+352
+00:22:46,428 --> 00:22:49,565
+Lassen wir unser erstes SparkScript-Programm komplett laufen.
+
+353
+00:22:50,393 --> 00:22:53,850
+Der Lexer macht Tokens aus Zeichen, der Parser baut einen Baum,
+
+354
+00:22:53,975 --> 00:22:56,150
+der Interpreter wandert jeden Ast entlang.
+
+355
+00:22:56,991 --> 00:23:01,154
+Kurz darauf druckt unser Terminal: Hallo, Nova, gefolgt von Lexing
+
+356
+00:23:01,174 --> 00:23:03,878
+lernen, Parsing lernen und Agenten lernen.
+
+357
+00:23:04,708 --> 00:23:06,463
+Unsere Sprache lebt offiziell.
+
+358
+00:23:07,292 --> 00:23:08,758
+Doch ein kleiner Haken bleibt.
+
+359
+00:23:09,588 --> 00:23:12,825
+Bei jedem Schleifendurchlauf springt unser Tree-Walker über verstreute
+
+360
+00:23:12,845 --> 00:23:15,801
+Baumknoten und sucht ständig Namen in Dictionaries.
+
+361
+00:23:16,631 --> 00:23:18,650
+Bei winzigen Skripten merkt man nichts.
+
+362
+00:23:19,479 --> 00:23:22,725
+In schweren Agentenschleifen bremst diese Zeigerjagd gewaltig.
+
+363
+00:23:23,554 --> 00:23:27,164
+In Kapitel fünf kompilieren wir diesen Baum deshalb zu flachem Bytecode
+
+364
+00:23:27,184 --> 00:23:29,275
+und bauen eine flotte virtuelle Maschine.
+
+365
+00:23:35,235 --> 00:23:37,497
+Im letzten Kapitel ist SparkScript erwacht.
+
+366
+00:23:38,292 --> 00:23:42,151
+Unser Tree-Walking-Interpreter führte Schleifen, Funktionen und Closures
+
+367
+00:23:42,171 --> 00:23:47,589
+aus. Es klappte! Es gibt nur einen Haken: Über einen riesigen Objektbaum
+
+368
+00:23:47,609 --> 00:23:49,260
+zu spazieren wird schnell träge.
+
+369
+00:23:50,068 --> 00:23:53,442
+In Kapitel fünf tauschen wir diesen gemütlichen Spaziergang gegen echtes
+
+370
+00:23:53,462 --> 00:23:57,006
+Tempo. Zeit für Bytecode und eine virtuelle Maschine.
+
+371
+00:23:58,871 --> 00:24:01,825
+Warum wird ein Tree-Walking-Interpreter überhaupt langsam?
+
+372
+00:24:02,642 --> 00:24:06,169
+Stell dir vor, jeder Satz einer Geschichte klebt auf einem Zettel in
+
+373
+00:24:06,189 --> 00:24:10,436
+einem anderen Zimmer. Du rennst öfter zwischen Räumen, als du liest.
+
+374
+00:24:11,254 --> 00:24:12,963
+Genau das passiert der CPU.
+
+375
+00:24:13,781 --> 00:24:17,285
+Jeder Syntaxknoten liegt verstreut im Speicher, nur über Zeiger
+
+376
+00:24:17,305 --> 00:24:21,615
+verknüpft. Ein Schritt zum Kind heißt Zeigerjagd quer durch den Speicher
+
+377
+00:24:21,635 --> 00:24:23,035
+und verpasst den schnellen Cache.
+
+378
+00:24:23,853 --> 00:24:27,641
+Dazu prüft der Interpreter für jedes kleine Plus den Knotentyp und ruft
+
+379
+00:24:27,661 --> 00:24:31,948
+sich rekursiv auf. Ein Griff in den L1-Cache dauert rund eine
+
+380
+00:24:31,968 --> 00:24:35,764
+Nanosekunde. Der Hauptspeicher RAM braucht etwa achtzig.
+
+381
+00:24:36,582 --> 00:24:40,371
+In einem flachen Byte-Array gleitet die CPU dagegen geradeaus und lädt
+
+382
+00:24:40,391 --> 00:24:41,304
+Bytes schon vorab.
+
+383
+00:24:43,172 --> 00:24:46,954
+Liegt der Code erst in einem flachen Array, folgt die klassische Weiche:
+
+384
+00:24:47,091 --> 00:24:51,336
+Stack-basiert oder Register-basiert? Stell dir einen Stack wie einen
+
+385
+00:24:51,356 --> 00:24:55,943
+gefederten Tablettstapel vor. Für zwei plus drei legen wir zwei drauf,
+
+386
+00:24:56,019 --> 00:24:57,882
+dann drei, und führen op add aus.
+
+387
+00:24:58,711 --> 00:25:01,872
+Es holt beide Werte, addiert sie und legt fünf obenauf.
+
+388
+00:25:02,702 --> 00:25:06,163
+Ohne Slotnummern bleiben Befehle winzig und der Compiler simpel.
+
+389
+00:25:06,993 --> 00:25:10,963
+Über verschiedene Chips hinweg ist das leicht portierbar, weshalb CPython
+
+390
+00:25:10,983 --> 00:25:12,329
+und Java darauf setzen.
+
+391
+00:25:13,158 --> 00:25:17,345
+Eine Register-VM wie in Lua fünf oder JavaScripts V8 Ignition benennt
+
+392
+00:25:17,365 --> 00:25:20,498
+virtuelle Slots direkt, etwa add R drei, R eins,
+
+393
+00:25:20,598 --> 00:25:24,817
+R zwei. Weniger Befehle, aber ein komplexerer Compiler.
+
+394
+00:25:25,646 --> 00:25:28,279
+Für SparkScript gewinnt die saubere Stack-Maschine.
+
+395
+00:25:31,960 --> 00:25:34,797
+Entwerfen wir nun das Bytecode-Format von SparkScript.
+
+396
+00:25:35,624 --> 00:25:39,390
+Jeder kompilierte Chunk enthält zwei Arrays: rohe Befehle und einen
+
+397
+00:25:39,410 --> 00:25:43,753
+Konstanten-Pool. Nutzt dein Programm den String Nova oder die Zahl eins
+
+398
+00:25:43,773 --> 00:25:46,358
+Komma null, speichern wir sie nur einmal im Pool.
+
+399
+00:25:47,187 --> 00:25:50,444
+Der Befehlsstrom hält bloß einen kleinen Integer-Index darauf.
+
+400
+00:25:51,273 --> 00:25:52,980
+Das macht die heiße Schleife schlank.
+
+401
+00:25:53,809 --> 00:25:56,790
+Unsere Kern-Opcodes: op const schiebt eine Konstante.
+
+402
+00:25:57,620 --> 00:25:59,843
+op load und op store bewegen Variablen.
+
+403
+00:26:00,672 --> 00:26:04,450
+op add rechnet neben Subtraktion, Multiplikation, Division und
+
+404
+00:26:04,470 --> 00:26:09,499
+Vergleichen. op jump if false steuert Zweige, op call ruft Funktionen und
+
+405
+00:26:09,519 --> 00:26:13,697
+op halt stoppt. Und gleich daneben reservieren wir op agent run,
+
+406
+00:26:13,821 --> 00:26:16,141
+op tool call und op guard check für Akt drei.
+
+407
+00:26:18,074 --> 00:26:20,861
+Wie wird aus dem abstrakten Syntaxbaum flacher Bytecode?
+
+408
+00:26:21,599 --> 00:26:24,397
+Wir durchlaufen ihn einmal und geben Befehle statt Werte aus.
+
+409
+00:26:25,137 --> 00:26:29,167
+Rechnen ist leicht. Verzweigungen und Schleifen sind der pfiffige Teil.
+
+410
+00:26:29,918 --> 00:26:31,794
+Stell dir das Kompilieren eines if vor.
+
+411
+00:26:32,533 --> 00:26:35,390
+Wir schreiben op jump if false, um den Block zu überspringen,
+
+412
+00:26:35,471 --> 00:26:36,661
+wenn die Bedingung scheitert.
+
+413
+00:26:37,390 --> 00:26:41,013
+Problem: Der Rumpf ist noch nicht kompiliert, wir kennen das Ziel nicht.
+
+414
+00:26:41,753 --> 00:26:43,114
+Die Lösung heißt Jump-Patching.
+
+415
+00:26:43,854 --> 00:26:46,748
+Wie siehe Seite frei im Notizbuch: Abschnitt fertigschreiben,
+
+416
+00:26:46,855 --> 00:26:49,107
+zurückblättern, echte Seitenzahl eintragen.
+
+417
+00:26:49,846 --> 00:26:53,041
+Wir setzen erst eine Null als Platzhalter, merken uns den Platz
+
+418
+00:26:53,202 --> 00:26:56,064
+kompilieren den Rumpf und überschreiben mit dem echten Sprungziel.
+
+419
+00:26:56,804 --> 00:26:59,173
+Else ergänzt einen Patch, while springt zurück.
+
+420
+00:27:00,968 --> 00:27:03,709
+Der Bytecode ist fertig, jetzt fehlt der Motor.
+
+421
+00:27:04,536 --> 00:27:07,930
+Das ist die Fetch-Decode-Execute-Schleife, das Herzstück unserer
+
+422
+00:27:07,950 --> 00:27:12,116
+virtuellen Maschine. Sie kennt nur drei Dinge: das Code-Array,
+
+423
+00:27:12,216 --> 00:27:16,591
+einen Wertestack und einen Befehlszeiger, kurz IP, der bei null startet.
+
+424
+00:27:17,421 --> 00:27:20,297
+In jedem Takt holt sie das Byte bei IP und erhöht IP
+
+425
+00:27:20,317 --> 00:27:23,154
+um eins. Dann dekodiert sie den Opcode.
+
+426
+00:27:23,983 --> 00:27:25,426
+Schließlich führt sie ihn aus.
+
+427
+00:27:26,255 --> 00:27:27,721
+op const holt aus dem Pool.
+
+428
+00:27:28,551 --> 00:27:31,736
+op add nimmt zwei Zahlen, addiert sie und schiebt die Summe zurück.
+
+429
+00:27:32,565 --> 00:27:36,211
+Achte bei Subtraktion auf die Reihenfolge: Erst verlässt der rechte Wert
+
+430
+00:27:36,231 --> 00:27:37,685
+den Stack, dann der linke.
+
+431
+00:27:38,515 --> 00:27:41,010
+Weil Code flach und IP eine simple Zahl ist,
+
+432
+00:27:41,123 --> 00:27:42,841
+fliegt die Ausführung bis op halt.
+
+433
+00:27:46,684 --> 00:27:50,062
+Vor echten Aufgaben bekommt SparkScript zwei Sicherheitsnetze.
+
+434
+00:27:50,901 --> 00:27:55,196
+Erstens automatische Speicherbereinigung. Programme erzeugen laufend
+
+435
+00:27:55,216 --> 00:27:57,055
+Strings, Listen und Objekte.
+
+436
+00:27:57,884 --> 00:28:01,502
+Ein Mark-and-Sweep-Garbage-Collector räumt in drei ruhigen Schritten auf.
+
+437
+00:28:02,332 --> 00:28:05,409
+Starte bei allen benötigten Wurzeln wie Stack und Globals.
+
+438
+00:28:06,238 --> 00:28:08,317
+Markiere jedes erreichbare Objekt.
+
+439
+00:28:09,146 --> 00:28:11,991
+Dann fege den Heap leer und gib alles Unmarkierte frei,
+
+440
+00:28:12,139 --> 00:28:14,050
+auch verhedderte Zyklen ohne Nutzer.
+
+441
+00:28:14,892 --> 00:28:16,863
+Zweitens leichte statische Prüfungen.
+
+442
+00:28:17,692 --> 00:28:21,254
+Erinnerst du dich an unser search-Tool, das einen String erwartet und
+
+443
+00:28:21,274 --> 00:28:25,857
+liefert? Prüfen wir Typen direkt nach dem Parsen, fallen Fehler vor dem
+
+444
+00:28:25,877 --> 00:28:29,407
+ersten Byte auf. Gibst du eine Zahl statt Text an,
+
+445
+00:28:29,531 --> 00:28:31,875
+stoppt SparkScript höflich beim Kompilieren.
+
+446
+00:28:33,864 --> 00:28:36,292
+Tritt zurück und schau auf Akt eins und zwei.
+
+447
+00:28:37,120 --> 00:28:39,031
+Rohtext wird im Lexer zu Tokens.
+
+448
+00:28:39,860 --> 00:28:42,721
+Der Parser formt daraus einen abstrakten Syntaxbaum.
+
+449
+00:28:43,550 --> 00:28:46,727
+Der Compiler plättet ihn zu schlankem Bytecode mit Jump-Patching und
+
+450
+00:28:46,747 --> 00:28:50,946
+Typprüfungen. Und unsere virtuelle Maschine rast mit automatischer
+
+451
+00:28:50,966 --> 00:28:55,389
+Speicherbereinigung hindurch. Jede Schicht greift transparent ineinander,
+
+452
+00:28:55,593 --> 00:28:57,420
+vom ersten Zeichen bis zu op halt.
+
+453
+00:28:58,250 --> 00:29:01,863
+SparkScript ist keine Tinte auf Papier mehr, sondern eine schnelle,
+
+454
+00:29:02,012 --> 00:29:04,800
+deterministische Sprache mit Agenten-Opcodes im Kern.
+
+455
+00:29:05,629 --> 00:29:08,418
+Doch allein befolgt eine Sprache nur unsere Befehle.
+
+456
+00:29:09,247 --> 00:29:13,081
+Was, wenn Software selbst denken, planen und Tools nutzen könnte?
+
+457
+00:29:13,923 --> 00:29:17,925
+Blätter um. Jetzt startet Akt drei: der KI-Agent.
+
+458
+00:29:21,543 --> 00:29:24,124
+Willkommen zu Akt drei von Ink to Intelligence.
+
+459
+00:29:24,921 --> 00:29:28,259
+In den ersten beiden Akten haben wir eine echte Programmiersprache von
+
+460
+00:29:28,279 --> 00:29:32,284
+Grund auf gebaut, mit Lexer, Parser, Interpreter und Bytecode-VM.
+
+461
+00:29:33,083 --> 00:29:34,935
+Unser Code ist schnell und verlässlich.
+
+462
+00:29:35,734 --> 00:29:38,898
+In Kapitel sechs wagen wir den Sprung von Programmen zu lebendigen
+
+463
+00:29:38,918 --> 00:29:42,506
+Workflows. Darf ich vorstellen: der KI-Agent.
+
+464
+00:29:44,364 --> 00:29:47,365
+Das Wort Agent fällt heute für fast alles mit Sprachmodell,
+
+465
+00:29:47,538 --> 00:29:50,626
+ziehen wir also eine klare Grenze zwischen drei Systemen.
+
+466
+00:29:51,454 --> 00:29:53,245
+Erstens der klassische Chatbot.
+
+467
+00:29:54,074 --> 00:29:57,540
+Du schickst einen Prompt, er liefert eine Antwort, und du entscheidest
+
+468
+00:29:57,560 --> 00:30:00,564
+den nächsten Schritt. Zweitens der Workflow.
+
+469
+00:30:01,394 --> 00:30:04,659
+Hier legt ein Entwickler den Weg fest: Schritt A führt zu B,
+
+470
+00:30:04,783 --> 00:30:07,439
+dann zu C, wie auf einer strengen Rezeptkarte.
+
+471
+00:30:08,269 --> 00:30:10,456
+Ein autonomer Agent wechselt den Fahrer.
+
+472
+00:30:11,286 --> 00:30:13,485
+Statt fester Schritte gibst du ihm ein Ziel.
+
+473
+00:30:14,314 --> 00:30:17,960
+Er prüft die Lage, wählt seinen nächsten Zug, schaut aufs Ergebnis und
+
+474
+00:30:17,980 --> 00:30:20,480
+dreht Runden, bis die Aufgabe erledigt ist.
+
+475
+00:30:21,310 --> 00:30:24,835
+Dasselbe Modell unten drunter, aber völlig anderer Kontrollfluss
+
+476
+00:30:24,855 --> 00:30:25,456
+obendrauf.
+
+477
+00:30:29,576 --> 00:30:33,387
+Was macht aus einem nackten Modellaufruf eigentlich einen echten Agenten?
+
+478
+00:30:34,214 --> 00:30:37,776
+Fast jedes Produktivsystem teilt sich sechs Schichten wie ein sauberer
+
+479
+00:30:37,796 --> 00:30:42,812
+Bauplan. Oben sitzt Wahrnehmung, die Prompts, Dateien und Ereignisse in
+
+480
+00:30:42,832 --> 00:30:47,259
+klare Signale verwandelt. Danach kommt Denken, wo das Sprachmodell
+
+481
+00:30:47,279 --> 00:30:51,946
+abwägt, was zählt. Darunter liegt Planung, die ein großes Ziel in
+
+482
+00:30:51,966 --> 00:30:56,333
+machbare Schritte zerlegt. Schicht vier ist Speicher, für das laufende
+
+483
+00:30:56,353 --> 00:30:58,132
+Gespräch wie auch frühere Lehren.
+
+484
+00:30:58,962 --> 00:31:02,992
+Schicht fünf ist Tool-Nutzung, um Funktionen aufzurufen, Code zu prüfen
+
+485
+00:31:03,012 --> 00:31:04,250
+oder Fakten zu suchen.
+
+486
+00:31:05,079 --> 00:31:08,609
+Und ganz unten trägt Aufsicht alles als Fundament: Budgets,
+
+487
+00:31:08,685 --> 00:31:11,834
+Prüfungen und harte Stoppregeln, die Nova sicher halten.
+
+488
+00:31:19,948 --> 00:31:23,306
+Das schlagende Herz der meisten Agenten ist ein verblüffend einfacher
+
+489
+00:31:23,326 --> 00:31:26,427
+Rhythmus namens ReAct-Schleife, kurz für Reason and Act.
+
+490
+00:31:27,254 --> 00:31:30,980
+Wie ein Koch, der erst die Soße kostet, bevor er nachsalzt.
+
+491
+00:31:31,810 --> 00:31:35,540
+Zuerst kommt ein Gedanke: Das Modell prüft sein Ziel und plant den
+
+492
+00:31:35,560 --> 00:31:40,263
+besten nächsten Zug. Dann folgt eine Aktion, also ein Tool-Aufruf oder
+
+493
+00:31:40,283 --> 00:31:41,641
+schon die finale Antwort.
+
+494
+00:31:42,471 --> 00:31:46,213
+Danach kommt eine Beobachtung: Die Laufzeit liefert zurück, was in der
+
+495
+00:31:46,233 --> 00:31:49,213
+echten Welt passiert ist, nicht was das Modell vermutet.
+
+496
+00:31:50,043 --> 00:31:52,991
+Mit diesem frischen Beweis dreht die Schleife zurück zum nächsten
+
+497
+00:31:53,011 --> 00:31:57,727
+Gedanken. Sie läuft weiter, bis das Ziel wirklich erreicht ist oder unser
+
+498
+00:31:57,747 --> 00:31:58,901
+Schrittzähler anschlägt.
+
+499
+00:32:01,464 --> 00:32:03,868
+Hier zerbrechen schlampige Agenten im Alltag.
+
+500
+00:32:04,696 --> 00:32:07,793
+Darf ein Modell frei plaudern, ergänzt es netten Smalltalk,
+
+501
+00:32:07,881 --> 00:32:11,102
+vergisst Feldnamen oder endet vage mit Ich bin fast fertig.
+
+502
+00:32:11,931 --> 00:32:15,020
+Regulärer Code kann nicht verlässlich nach Bauchgefühl steuern.
+
+503
+00:32:15,850 --> 00:32:18,241
+Die Rettung heißt strikt strukturierte Ausgabe.
+
+504
+00:32:19,083 --> 00:32:22,512
+Wir geben dem Modell ein enges JSON-Schema, wie einen Lieferschein mit
+
+505
+00:32:22,532 --> 00:32:27,112
+Pflichtfeldern: Gedanke, Aktionsart, Tool-Name, typisierte Argumente,
+
+506
+00:32:27,316 --> 00:32:28,951
+Schrittnummer und ein done-Flag.
+
+507
+00:32:29,792 --> 00:32:33,402
+Schleicht sich kaputtes JSON ein, fängt die Laufzeit den Fehler ab und
+
+508
+00:32:33,422 --> 00:32:37,584
+bittet um Wiederholung. Kombiniert mit einem harten Schrittlimit bleibt
+
+509
+00:32:37,604 --> 00:32:39,948
+Nova berechenbar statt endlos zu kreisen.
+
+510
+00:32:47,061 --> 00:32:50,791
+Sobald die Schleife sicher läuft, formst du das Denken über zwei klare
+
+511
+00:32:50,811 --> 00:32:55,280
+Kontext-Hälften. Der System-Prompt bleibt stabil: Er legt Rolle,
+
+512
+00:32:55,460 --> 00:32:59,070
+Sicherheitsregeln, Ton und Tool-Regeln fest, wie die Checkliste im
+
+513
+00:32:59,090 --> 00:33:03,429
+Cockpit. Den dynamischen Aufgabenstatus hältst du streng getrennt:
+
+514
+00:33:03,633 --> 00:33:07,231
+aktuelles Ziel, jüngster Verlauf und letzte Beobachtung wechseln bei
+
+515
+00:33:07,251 --> 00:33:10,785
+jeder Runde. Dazu kommen zwei handliche Regler.
+
+516
+00:33:11,614 --> 00:33:14,318
+Die Temperatur wirkt wie ein Kreativitätsregler.
+
+517
+00:33:15,148 --> 00:33:18,277
+Für Tool-Wahl und striktes JSON drehst du sie tief auf null Komma
+
+518
+00:33:18,297 --> 00:33:20,941
+eins, für scharfe, wiederholbare Treffer.
+
+519
+00:33:21,770 --> 00:33:24,487
+Beim Brainstorming darf sie hoch auf null Komma neun.
+
+520
+00:33:25,316 --> 00:33:28,950
+Ein Denkbudget dazu: billig und fix fürs Routing, tief erst bei
+
+521
+00:33:28,970 --> 00:33:30,015
+kniffliger Planung.
+
+522
+00:33:34,601 --> 00:33:38,246
+Bringen wir all das jetzt direkt nach SparkScript, die Sprache aus Akt
+
+523
+00:33:38,266 --> 00:33:42,619
+eins und zwei. Statt einen Agenten in fünfzig Zeilen Klebecode zu
+
+524
+00:33:42,639 --> 00:33:45,127
+vergraben, ist er hier erstklassiger Bürger.
+
+525
+00:33:45,957 --> 00:33:47,591
+Schau auf diese Deklaration.
+
+526
+00:33:48,421 --> 00:33:51,814
+Wir schreiben agent Researcher, öffnen die geschweifte Klammer und
+
+527
+00:33:51,834 --> 00:33:55,668
+notieren alles sauber: eine schnelle Modellstufe, episodischen Speicher,
+
+528
+00:33:55,933 --> 00:33:59,723
+Zugriff aufs Suchtool, maximal fünf Schritte und ein strenges Budget
+
+529
+00:33:59,743 --> 00:34:04,747
+von 25 Cent Darunter speichern wir die Frage und starten Researcher
+
+530
+00:34:04,767 --> 00:34:08,601
+damit. Erinnerst du dich an die VM aus Kapitel fünf?
+
+531
+00:34:09,430 --> 00:34:12,836
+Unser Compiler übersetzt dieses run automatisch in einen op agent run
+
+532
+00:34:12,856 --> 00:34:15,801
+Opcode und legt eine geschützte ReAct-Schleife drum herum.
+
+533
+00:34:19,141 --> 00:34:22,266
+Tritt kurz zurück und schau, was gerade passiert ist.
+
+534
+00:34:23,093 --> 00:34:27,059
+Nova ist kein schlauer Papagei mehr, der auf einen Glücks-Prompt wartet.
+
+535
+00:34:27,889 --> 00:34:31,655
+In SparkScript hat sie eine Architektur, eine Denkschleife, feste
+
+536
+00:34:31,675 --> 00:34:34,692
+Verträge, abgestimmte Regler und eingebaute Bremsen.
+
+537
+00:34:35,521 --> 00:34:38,950
+Noch aber gleicht Nova einer klugen Denkerin in einem verschlossenen
+
+538
+00:34:38,970 --> 00:34:43,590
+Zimmer mit Notizbuch. Sie kann genau planen, kluge Fragen stellen und
+
+539
+00:34:43,610 --> 00:34:46,839
+saubere JSON-Anfragen formen, doch sie kommt noch nicht raus,
+
+540
+00:34:46,915 --> 00:34:50,833
+um Webseiten zu laden, Datenbanken abzufragen oder Code auszuführen.
+
+541
+00:34:51,663 --> 00:34:52,865
+Das ändert sich gleich.
+
+542
+00:34:53,694 --> 00:34:56,959
+In Kapitel sieben, Hände und Augen, schließen wir Tools,
+
+543
+00:34:57,059 --> 00:35:01,651
+Schemas, Sandboxen und MCP an, damit unser Agent wirklich handeln kann.
+
+544
+00:35:06,223 --> 00:35:09,343
+In Kapitel sechs bekam Nova ein ReAct-Gehirn zum Denken,
+
+545
+00:35:09,420 --> 00:35:11,463
+Planen und Prüfen in einer Schleife.
+
+546
+00:35:12,290 --> 00:35:14,670
+Noch aber ist sie ganz Gedanke ohne Berührung.
+
+547
+00:35:15,499 --> 00:35:18,072
+Willkommen zu Kapitel sieben, Hände und Augen.
+
+548
+00:35:18,913 --> 00:35:23,076
+Zeit für echte Tools, saubere API-Verbindungen und einen Universalstecker
+
+549
+00:35:23,096 --> 00:35:25,992
+namens MCP, das Model Context Protocol.
+
+550
+00:35:29,161 --> 00:35:32,867
+Stell dir vor, du sperrst den klügsten Navigator der Welt in einen
+
+551
+00:35:32,887 --> 00:35:37,516
+fensterlosen Raum. Er kennt jeden Atlas auswendig, aber kann weder das
+
+552
+00:35:37,536 --> 00:35:40,481
+Wetter prüfen noch auf die Uhr schauen oder ans Steuer fassen.
+
+553
+00:35:41,310 --> 00:35:43,305
+Ein Sprachmodell allein ist genauso.
+
+554
+00:35:44,135 --> 00:35:46,334
+Sein Wissen ist beim Training eingefroren.
+
+555
+00:35:47,175 --> 00:35:50,569
+Es hat keine Live-Uhr, keinen verlässlichen Taschenrechner und keinen
+
+556
+00:35:50,589 --> 00:35:52,825
+Zugriff auf deine Dateien oder das Netz.
+
+557
+00:35:53,654 --> 00:35:56,971
+Fragst du nach dem nächsten Zug, kann es nur selbstbewusst raten.
+
+558
+00:35:57,800 --> 00:36:02,035
+Tools ändern alles. Sie machen aus vorhergesagten Wörtern geprüfte
+
+559
+00:36:02,055 --> 00:36:05,713
+Aktionen, geben Nova Augen für Live-Fakten und Hände für exakte
+
+560
+00:36:05,733 --> 00:36:08,077
+Rechnungen, frische Dienste und Dateien.
+
+561
+00:36:08,906 --> 00:36:11,406
+Ohne Tools rät sie; mit Tools beweist sie.
+
+562
+00:36:15,573 --> 00:36:19,327
+Das große Geheimnis beim Tool-Aufruf: Das Modell führt Code niemals
+
+563
+00:36:19,347 --> 00:36:23,796
+selbst aus. Wie ein Koch, der einen sauberen Bestellzettel durch die
+
+564
+00:36:23,816 --> 00:36:27,834
+Durchreiche schiebt. Zuerst schreibt das Modell eine strukturierte
+
+565
+00:36:27,854 --> 00:36:31,560
+JSON-Anfrage mit eindeutiger Aufruf-ID, exaktem Tool-Namen und
+
+566
+00:36:31,580 --> 00:36:35,378
+typisierten Argumenten, etwa fürs Wetter in Tokio in Celsius.
+
+567
+00:36:36,208 --> 00:36:39,505
+Dann fängt deine Laufzeit den Zettel ab, ruft die echte Funktion
+
+568
+00:36:39,525 --> 00:36:43,203
+außerhalb des Modells auf und holt das reale Ergebnis vom Live-Dienst.
+
+569
+00:36:44,032 --> 00:36:47,642
+Zuletzt schiebt sie eine Beobachtungsnachricht mit derselben ID zurück in
+
+570
+00:36:47,662 --> 00:36:50,150
+den Verlauf, damit nichts durcheinandergerät.
+
+571
+00:36:50,979 --> 00:36:54,397
+Nun liest das Modell echte Fakten statt zu raten und arbeitet sauber
+
+572
+00:36:54,417 --> 00:36:55,523
+zur Antwort weiter.
+
+573
+00:37:01,409 --> 00:37:05,211
+Natürlich klappt das Zettelspiel nur, wenn beide Seiten denselben Vertrag
+
+574
+00:37:05,231 --> 00:37:09,219
+achten. Das beginnt mit strenger Prüfung und gutem Tool-Design.
+
+575
+00:37:10,048 --> 00:37:13,875
+Statt eines riesigen Alles-Hebels, der Unfälle provoziert, baust du
+
+576
+00:37:13,895 --> 00:37:17,416
+kleine, fokussierte Tools mit klaren Verben und Beschreibungen.
+
+577
+00:37:18,246 --> 00:37:21,895
+Definiere jeden Parameter über ein strenges Schema mit festen Typen,
+
+578
+00:37:22,032 --> 00:37:25,914
+erlaubten Werten und sinnvollen Grenzen, und weise unbekannte Felder ab.
+
+579
+00:37:26,743 --> 00:37:31,759
+Fantasiert das Modell beim Wetter 999 Vorhersagetage herbei, steht dein
+
+580
+00:37:31,779 --> 00:37:35,545
+Validator wie ein Türsteher davor, fängt den Fehler ab und schickt eine
+
+581
+00:37:35,565 --> 00:37:38,738
+klare Korrektur, noch bevor eine Zeile Tool-Code läuft.
+
+582
+00:37:39,568 --> 00:37:43,358
+Klare Verträge halten deinen Agenten scharf, verlässlich und leicht zu
+
+583
+00:37:43,378 --> 00:37:43,978
+debuggen.
+
+584
+00:37:50,365 --> 00:37:53,958
+Verbindest du mehr als ein paar Tools, droht das nächste Problem.
+
+585
+00:37:54,786 --> 00:37:58,371
+Drei KI-Apps an fünf eigene Dienste ergeben schnell fünfzehn spröde
+
+586
+00:37:58,391 --> 00:38:02,510
+Adapter zur Pflege. Hier hilft das Model Context Protocol,
+
+587
+00:38:02,598 --> 00:38:06,312
+kurz MCP, oft der USB-C-Anschluss für KI-Agenten genannt.
+
+588
+00:38:07,141 --> 00:38:10,651
+Ein Standardstecker, und jede kompatible App dockt sofort an.
+
+589
+00:38:11,480 --> 00:38:13,367
+MCP trennt drei klare Rollen.
+
+590
+00:38:14,197 --> 00:38:17,598
+Der Host ist deine Haupt-App, etwa ein Editor oder Assistent.
+
+591
+00:38:18,428 --> 00:38:22,033
+Darin lebt der Client mit einer sauberen Verbindung über JSON-RPC.
+
+592
+00:38:22,875 --> 00:38:25,996
+Auf der Gegenseite sitzt der Server mit drei Grundbausteinen:
+
+593
+00:38:26,144 --> 00:38:29,573
+Tools für Aktionen, Ressourcen für Live-Daten und Prompts für
+
+594
+00:38:29,593 --> 00:38:31,072
+wiederverwendbare Abläufe.
+
+595
+00:38:36,489 --> 00:38:38,748
+In der echten Welt geht ständig etwas schief.
+
+596
+00:38:39,576 --> 00:38:43,638
+Netze haken, Server drosseln Anfragen und APIs schicken mürrische Fehler.
+
+597
+00:38:44,468 --> 00:38:48,041
+Der schlimmste Patzer ist, Fehler still zu verschlucken oder den Agenten
+
+598
+00:38:48,061 --> 00:38:49,648
+komplett abstürzen zu lassen.
+
+599
+00:38:50,477 --> 00:38:53,931
+Mach stattdessen jeden Fehler zu einem hilfreichen Hinweis direkt zurück
+
+600
+00:38:53,951 --> 00:38:56,306
+in die Schleife, damit Nova umschalten kann.
+
+601
+00:38:57,136 --> 00:39:00,914
+Bei wackligen Leitungen hilft exponentielles Backoff: klopf erst nach
+
+602
+00:39:00,934 --> 00:39:03,766
+einer Sekunde wieder an, dann nach zwei, dann vier,
+
+603
+00:39:03,867 --> 00:39:05,297
+statt die Tür einzuschlagen.
+
+604
+00:39:06,126 --> 00:39:09,480
+Fällt ein Haupttool aus, wechsle auf ein sicheres Ersatztool.
+
+605
+00:39:10,309 --> 00:39:14,003
+Und Aktionen mit echten Folgen wie Abrechnung oder E-Mails bekommen einen
+
+606
+00:39:14,023 --> 00:39:17,136
+Idempotenzschlüssel, damit kein Retry sie doppelt ausführt.
+
+607
+00:39:23,645 --> 00:39:26,758
+Wer einem Agenten Hände gibt, braucht klare Grenzen.
+
+608
+00:39:27,585 --> 00:39:30,762
+Sandboxing heißt: Du gibst dem Lehrling den Schlüssel für eine
+
+609
+00:39:30,782 --> 00:39:33,390
+Übungs-Werkbank, niemals fürs ganze Gebäude.
+
+610
+00:39:34,220 --> 00:39:37,950
+Jeder fremde Code läuft in einem isolierten Container oder einer VM mit
+
+611
+00:39:37,970 --> 00:39:41,483
+klaren Erlaubnislisten für Befehle und Hosts, standardmäßig
+
+612
+00:39:41,503 --> 00:39:44,472
+schreibgeschützt, mit festen Zeit- und Speicherlimits.
+
+613
+00:39:45,301 --> 00:39:47,837
+Hängt ein Skript, stoppt der Timer es sauber.
+
+614
+00:39:48,667 --> 00:39:51,868
+Passwörter und Tokens bleiben in der Laufzeit verschlossen, nie im
+
+615
+00:39:51,888 --> 00:39:55,806
+Prompt. SparkScript verankert das direkt in der Syntax.
+
+616
+00:39:56,648 --> 00:40:00,305
+Mit nativen tool-Deklarationen definierst du etwa search oder run code
+
+617
+00:40:00,325 --> 00:40:03,018
+und übergibst die Arbeit an eine geschützte Sandbox.
+
+618
+00:40:03,847 --> 00:40:06,684
+So bekommt Nova echte Kraft mit minimalen Rechten.
+
+619
+00:40:13,729 --> 00:40:15,868
+Schau mal, wie weit Nova gekommen ist.
+
+620
+00:40:16,708 --> 00:40:19,724
+In Kapitel sechs weckten wir ihr Denken mit einer ReAct-Schleife.
+
+621
+00:40:20,554 --> 00:40:24,251
+Heute, in Kapitel sieben, gaben wir ihr echte Hände und Augen:
+
+622
+00:40:24,388 --> 00:40:28,430
+strukturierte JSON-Tool-Aufrufe, strenge Schema-Prüfung, das universelle
+
+623
+00:40:28,450 --> 00:40:32,248
+MCP, kluge Retries und sicher abgeriegelte SparkScript-Tools.
+
+624
+00:40:33,078 --> 00:40:36,507
+Jetzt kann sie Live-Daten prüfen, sicher experimentieren und bei
+
+625
+00:40:36,527 --> 00:40:40,578
+Gegenwind sauber reagieren. Doch ein riesiges Teil fehlt noch.
+
+626
+00:40:41,407 --> 00:40:44,965
+Wird ein Gespräch lang oder startet neu, ist Novas Notizblock leer.
+
+627
+00:40:45,794 --> 00:40:49,176
+Wie merken sich Agenten frühere Spuren und durchsuchen riesige
+
+628
+00:40:49,196 --> 00:40:54,067
+Bibliotheken? Bis gleich in Kapitel acht, alles behalten, wo wir Speicher
+
+629
+00:40:54,087 --> 00:40:55,277
+und RAG freischalten.
+
+630
+00:41:02,227 --> 00:41:06,221
+In Kapitel sieben gaben Tools und MCP unserer Agentin Nova Hände zum
+
+631
+00:41:06,241 --> 00:41:07,888
+Handeln und Augen für die Welt.
+
+632
+00:41:08,715 --> 00:41:12,433
+Doch nach jedem Neustart ist ihr Notizblock leer, wie bei einer genialen
+
+633
+00:41:12,453 --> 00:41:14,136
+Detektivin ganz ohne Hefte.
+
+634
+00:41:14,965 --> 00:41:17,357
+Willkommen zu Kapitel acht, alles behalten.
+
+635
+00:41:18,186 --> 00:41:21,131
+Zeit für dauerhaften Speicher, Notizbücher und RAG.
+
+636
+00:41:24,493 --> 00:41:28,283
+Moment, können wir nicht einfach jede Nachricht und Datei in ein riesiges
+
+637
+00:41:28,303 --> 00:41:31,738
+Kontextfenster kippen? Verlockend, oder?
+
+638
+00:41:32,568 --> 00:41:34,371
+Doch das knallt gegen drei Wände.
+
+639
+00:41:35,200 --> 00:41:38,978
+Erstens droht beim Sitzungsende totaler Gedächtnisverlust, alles zurück
+
+640
+00:41:38,998 --> 00:41:43,677
+auf null. Zweitens explodiert deine Token-Rechnung, weil jede neue Runde
+
+641
+00:41:43,697 --> 00:41:45,693
+den ganzen Verlauf erneut mitsendet.
+
+642
+00:41:46,522 --> 00:41:50,204
+In Runde zwanzig zahlst du Runde eins zwanzigmal, und die Wartezeit
+
+643
+00:41:50,224 --> 00:41:54,683
+steigt mit. Drittens leiden Sprachmodelle am Effekt Lost in the Middle.
+
+644
+00:41:55,512 --> 00:41:58,581
+Am Anfang und ganz am Ende eines langen Prompts erinnern sie sich
+
+645
+00:41:58,601 --> 00:42:01,786
+scharf, doch mitten drin bricht die Treffsicherheit stark ein.
+
+646
+00:42:02,616 --> 00:42:06,226
+Den Schreibtisch vollzustopfen macht Agenten nicht klüger, sondern bloß
+
+647
+00:42:06,246 --> 00:42:06,955
+unordentlich.
+
+648
+00:42:10,905 --> 00:42:14,875
+Menschen stopfen nie jede Lebenserfahrung ins Kurzzeitgedächtnis, gute
+
+649
+00:42:14,895 --> 00:42:18,623
+Agenten auch nicht. Stattdessen nutzen wir eine dreistufige
+
+650
+00:42:18,643 --> 00:42:23,635
+Speicherarchitektur. Stufe eins ist der Arbeitsspeicher, also das aktive
+
+651
+00:42:23,655 --> 00:42:28,106
+Kontextfenster vor Nova. Wie ein kleiner Holztisch nur für die Notizen
+
+652
+00:42:28,126 --> 00:42:31,888
+dieses einen Schritts: schnell, fokussiert und am Ende leer geräumt.
+
+653
+00:42:32,718 --> 00:42:36,712
+Stufe zwei ist der episodische Speicher, wie ein Detektiv-Tagebuch über
+
+654
+00:42:36,732 --> 00:42:40,674
+jüngste Läufe, Tool-Ergebnisse, Fehler und was letzten Dienstag half.
+
+655
+00:42:41,504 --> 00:42:45,005
+Stufe drei ist der semantische Speicher, eine feste Bibliothek
+
+656
+00:42:45,025 --> 00:42:47,213
+verdichteter Fakten, Regeln und Doku.
+
+657
+00:42:48,042 --> 00:42:50,530
+Mit der Zeit wandern Tagebuch-Lehren ins Regal.
+
+658
+00:42:51,359 --> 00:42:55,146
+So bleibt Nova flink und behält trotzdem Monate Erfahrung griffbereit.
+
+659
+00:43:01,324 --> 00:43:02,858
+Jetzt kommt ein Zaubertrick.
+
+660
+00:43:03,683 --> 00:43:07,630
+Sucht Nova etwas in dieser Bibliothek, verfehlt einfache Stichwortsuche
+
+661
+00:43:07,650 --> 00:43:09,327
+Synonyme wie Bug und Defekt.
+
+662
+00:43:10,154 --> 00:43:13,933
+Deshalb verwandeln wir Text in Embeddings, also Zahlenlisten aus einem
+
+663
+00:43:13,953 --> 00:43:17,983
+Embedding-Modell. Stell dir jedes Wort auf einer riesigen Karte der
+
+664
+00:43:18,003 --> 00:43:22,661
+Bedeutung vor. Echte Modelle nutzen hunderte oder tausende Koordinaten,
+
+665
+00:43:22,725 --> 00:43:25,709
+doch schon eine winzige Zweizahlen-Karte zeigt das Prinzip.
+
+666
+00:43:26,536 --> 00:43:30,278
+Dort landen Parser und Tokens direkt neben Grammatik und zeigen in fast
+
+667
+00:43:30,298 --> 00:43:33,354
+dieselbe Richtung, während Sandwich weit abseits liegt.
+
+668
+00:43:34,193 --> 00:43:37,540
+Nähe messen wir per Kosinus-Ähnlichkeit über den Winkel zwischen zwei
+
+669
+00:43:37,560 --> 00:43:42,202
+Pfeilen. Kleiner Winkel heißt ähnliche Bedeutung: Parser und Grammatik
+
+670
+00:43:42,222 --> 00:43:45,953
+erreichen null Komma neun fünf, Grammatik und Sandwich kaum null Komma
+
+671
+00:43:45,973 --> 00:43:46,573
+null neun.
+
+672
+00:43:48,433 --> 00:43:52,207
+Mit Embeddings bauen wir RAG, kurz für Retrieval-Augmented Generation.
+
+673
+00:43:53,034 --> 00:43:56,307
+Wie eine Open-Book-Prüfung, bei der Nova erst in der Bibliothek
+
+674
+00:43:56,327 --> 00:44:00,602
+nachschlägt. Erstens schneiden wir lange Dokumente in kleine Chunks,
+
+675
+00:44:00,702 --> 00:44:04,180
+mit zehn bis zwanzig Prozent Überlappung, damit kein Schlüsselsatz
+
+676
+00:44:04,200 --> 00:44:08,395
+mittendrin reißt. Zweitens betten wir jeden Chunk in Vektoren ein.
+
+677
+00:44:09,224 --> 00:44:12,533
+Drittens legen wir diese Vektoren in einen schnellen Vektorindex für
+
+678
+00:44:12,553 --> 00:44:16,836
+Nachbarschaftssuche. Viertens betten wir bei jeder Frage auch die Frage
+
+679
+00:44:16,856 --> 00:44:18,888
+ein und holen die Top-K-nächsten Chunks.
+
+680
+00:44:19,729 --> 00:44:22,906
+Zuletzt fügen wir nur diese Treffer in den Prompt ein und lassen
+
+681
+00:44:22,926 --> 00:44:25,113
+Nova genaue Datei und Zeile zitieren.
+
+682
+00:44:25,943 --> 00:44:29,645
+Weniger Raten, kaum Halluzinationen und belegbare Antworten.
+
+683
+00:44:34,365 --> 00:44:37,490
+Ein Geheimnis trennt Spielzeug-Demos von echten Systemen.
+
+684
+00:44:38,317 --> 00:44:40,973
+Reine Vektorsuche hat einen lustigen blinden Fleck.
+
+685
+00:44:41,803 --> 00:44:45,629
+Sie fängt vage Bedeutung super ein, patzt aber gern bei exakten Strings
+
+686
+00:44:45,649 --> 00:44:49,439
+wie Variablennamen, SparkScript-Opcodes oder Fehlercodes wie error parse
+
+687
+00:44:49,459 --> 00:44:52,908
+42. Hier glänzt hybride Suche.
+
+688
+00:44:53,738 --> 00:44:55,288
+Zwei Sucher laufen parallel.
+
+689
+00:44:56,130 --> 00:45:00,821
+Klassische Stichwortsuche mit BM25 trifft exakte Bezeichner, während
+
+690
+00:45:00,841 --> 00:45:03,365
+Vektorsuche Konzepte und Formulierungen erfasst.
+
+691
+00:45:04,194 --> 00:45:07,852
+Beide Ranglisten verschmelzen wir per Reciprocal Rank Fusion und geben
+
+692
+00:45:07,872 --> 00:45:11,687
+die besten Kandidaten an einen Reranker, der jeden Chunk direkt gegen die
+
+693
+00:45:11,707 --> 00:45:16,158
+Frage prüft. Bei gemischten Technikfragen schlägt hybride Suche plus
+
+694
+00:45:16,178 --> 00:45:17,848
+Reranking jede Einzelmethode.
+
+695
+00:45:20,921 --> 00:45:24,278
+Natürlich wird eine Bibliothek, die nur wächst, irgendwann zur
+
+696
+00:45:24,298 --> 00:45:28,928
+Rumpelkammer. Starke Speichersysteme können auch verdichten, reflektieren
+
+697
+00:45:28,948 --> 00:45:32,954
+und vergessen. Nach langen Aufgaben fasst ein leichter Schritt alte
+
+698
+00:45:32,974 --> 00:45:35,606
+Runden knapp zusammen statt jedes Wort aufzuheben.
+
+699
+00:45:36,436 --> 00:45:40,214
+Ein Reflexionsschritt zieht dauerhafte Lehren, etwa dass ein Parser-Test
+
+700
+00:45:40,234 --> 00:45:42,085
+am Ende einen Zeilenumbruch verlangt.
+
+701
+00:45:42,914 --> 00:45:46,476
+Deduplizierung verschmilzt doppelte Fakten, und Ablaufregeln räumen
+
+702
+00:45:46,496 --> 00:45:49,705
+veraltete Notizen fort, bevor alte Bugs morgen stören.
+
+703
+00:45:50,534 --> 00:45:54,008
+Aufräumen schützt auch private Daten, die nicht ewig liegen dürfen.
+
+704
+00:45:54,837 --> 00:45:58,783
+In SparkScript reicht eine lesbare Zeile pro Agent: Researcher führt
+
+705
+00:45:58,803 --> 00:46:02,337
+episodische Logs, Coder nutzt semantischen Speicher für Repo-Wissen.
+
+706
+00:46:12,637 --> 00:46:15,401
+Schau kurz, wie weit wir in Akt drei gekommen sind.
+
+707
+00:46:16,229 --> 00:46:19,426
+In Kapitel sechs bekam Nova ein Gehirn mit ReAct-Schleife.
+
+708
+00:46:20,255 --> 00:46:23,865
+In Kapitel sieben lieferten Tools und MCP Hände und Augen für die
+
+709
+00:46:23,885 --> 00:46:27,547
+echte Welt. Und jetzt in Kapitel acht lassen Arbeits-,
+
+710
+00:46:27,599 --> 00:46:31,148
+episodischer und semantischer Speicher sie aus Erfahrung lernen und mit
+
+711
+00:46:31,168 --> 00:46:35,459
+Quellen antworten. Ein einzelner Agent kann schon erstaunlich viel.
+
+712
+00:46:36,289 --> 00:46:39,582
+Doch große Software entsteht selten durch ein einsames Genie.
+
+713
+00:46:40,411 --> 00:46:43,777
+In Akt vier, Kapitel neun, holen wir eine ganze Crew dazu.
+
+714
+00:46:44,606 --> 00:46:48,504
+Wir entwerfen spezialisierte Agenten-Teams, verbinden Researcher und
+
+715
+00:46:48,524 --> 00:46:52,302
+Coder zu einer Pipeline und bauen agent, tool, team und guard fest
+
+716
+00:46:52,322 --> 00:46:53,464
+in SparkScript ein.
+
+717
+00:46:58,657 --> 00:47:02,579
+Willkommen zu Akt vier, wo beide Hälften unserer Reise endlich einrasten.
+
+718
+00:47:03,362 --> 00:47:06,500
+In den letzten drei Kapiteln bekam ein einzelner Agent Gehirn,
+
+719
+00:47:06,522 --> 00:47:09,512
+Tools und Speicher. Zoomen wir jetzt raus.
+
+720
+00:47:10,297 --> 00:47:14,074
+Was passiert, wenn wir ganze Agenten-Teams bauen und fest in SparkScript
+
+721
+00:47:14,094 --> 00:47:17,811
+verankern? Das ist Kapitel neun: Teams aus Agenten.
+
+722
+00:47:19,657 --> 00:47:22,669
+Bevor du eine ganze Crew anheuerst, gilt Regel eins:
+
+723
+00:47:22,782 --> 00:47:24,476
+Fang mit einem guten Agenten an.
+
+724
+00:47:25,304 --> 00:47:28,613
+Ein fokussierter Agent mit klaren Regeln und sauberen Tools ist
+
+725
+00:47:28,633 --> 00:47:31,217
+günstiger, schneller und viel leichter zu debuggen.
+
+726
+00:47:32,047 --> 00:47:35,705
+Eine simple Aufgabe auf drei Agenten zu verteilen ist wie drei Köche
+
+727
+00:47:35,725 --> 00:47:36,830
+für einen Topf Wasser.
+
+728
+00:47:37,660 --> 00:47:41,001
+Es gibt vor allem extra Dampf, späteres Essen und Gedränge.
+
+729
+00:47:41,830 --> 00:47:43,922
+Teams lohnen sich erst an echten Grenzen.
+
+730
+00:47:44,751 --> 00:47:47,616
+Vielleicht brauchen zwei Aufgaben unterschiedliche Tools und
+
+731
+00:47:47,636 --> 00:47:51,534
+Zugriffsrechte. Vielleicht schadet ein volles Kontextfenster der
+
+732
+00:47:51,554 --> 00:47:54,547
+Qualität, sodass getrennte Rollen die Schärfe halten.
+
+733
+00:47:55,376 --> 00:47:59,310
+Oder Teilaufgaben laufen parallel für Tempo, oder ein Kritiker findet
+
+734
+00:47:59,330 --> 00:48:03,080
+feine Bugs. Teile für echte Klarheit, nie aus Hype.
+
+735
+00:48:06,621 --> 00:48:10,315
+Hilft ein Team wirklich, greifen fast alle Systeme zu fünf bewährten
+
+736
+00:48:10,335 --> 00:48:15,024
+Mustern. Erstens die Prompt-Kette: ein festes Fließband, auf dem A
+
+737
+00:48:15,044 --> 00:48:18,350
+entwirft, B prüft und C in fester Reihenfolge feilt.
+
+738
+00:48:19,179 --> 00:48:23,466
+Zweitens der Router, wie eine kluge Rezeption, die jede Anfrage an Doku-,
+
+739
+00:48:23,626 --> 00:48:25,693
+Code- oder Mathe-Spezialisten leitet.
+
+740
+00:48:26,523 --> 00:48:30,517
+Drittens paralleles Fan-out, das eine große Frage in unabhängige Stücke
+
+741
+00:48:30,537 --> 00:48:33,482
+zerlegt, gleichzeitig läuft und Ergebnisse bündelt.
+
+742
+00:48:34,311 --> 00:48:38,342
+Viertens Orchestrator-Worker: Ein Planer teilt offene Ziele dynamisch auf
+
+743
+00:48:38,362 --> 00:48:40,693
+Spezialisten auf und führt alles zusammen.
+
+744
+00:48:41,523 --> 00:48:45,349
+Fünftens Evaluator-Optimizer: Ein Ersteller entwirft, ein Prüfer
+
+745
+00:48:45,369 --> 00:48:48,217
+kritisiert in einer engen Schleife bis zur Topqualität.
+
+746
+00:48:49,047 --> 00:48:51,715
+Fünf schlichte Muster für fast jedes harte Problem.
+
+747
+00:49:00,137 --> 00:49:02,541
+Ein Team ist nur so scharf wie seine Übergaben.
+
+748
+00:49:03,368 --> 00:49:07,074
+Schicken Agenten sich lange, vage Absätze zu, baust du schnell das
+
+749
+00:49:07,094 --> 00:49:08,620
+Kinderspiel Stille Post nach.
+
+750
+00:49:09,450 --> 00:49:13,144
+Beim vierten Schritt fehlen exakte Zahlen, Anforderungen verwischen, und
+
+751
+00:49:13,164 --> 00:49:14,546
+der Coder baut das Falsche.
+
+752
+00:49:15,375 --> 00:49:18,432
+Die Lösung kommt direkt aus der Softwaretechnik: typisierte
+
+753
+00:49:18,452 --> 00:49:20,880
+Übergabeverträge und gemeinsamer Zustand.
+
+754
+00:49:21,709 --> 00:49:25,283
+Statt Prosa zu flüstern, schickt unser Researcher ein strukturiertes
+
+755
+00:49:25,303 --> 00:49:29,911
+Paket mit Absender, Zielagent, Auftrag, geprüften Fakten, Quellen und
+
+756
+00:49:29,931 --> 00:49:34,478
+verbrauchten Tokens. Die Pakete laufen durch eine geordnete Warteschlange
+
+757
+00:49:34,498 --> 00:49:35,952
+auf ein gemeinsames Board.
+
+758
+00:49:36,781 --> 00:49:40,247
+Alle lesen dieselbe Wahrheit, jede Übergabe bleibt geprüft und
+
+759
+00:49:40,267 --> 00:49:42,899
+protokolliert, und das Team driftet nicht mehr ab.
+
+760
+00:49:46,957 --> 00:49:49,901
+Jetzt kommt die große Zusammenführung aus Kapitel eins.
+
+761
+00:49:50,729 --> 00:49:54,519
+Statt Agenten in Klebecode zu verstecken, heben wir vier Wörter direkt in
+
+762
+00:49:54,539 --> 00:49:57,748
+SparkScript hinein: tool, agent, team und guard.
+
+763
+00:49:58,577 --> 00:50:01,823
+Jetzt leuchtet unsere gesamte Compiler-Pipeline zusammen auf.
+
+764
+00:50:02,652 --> 00:50:06,310
+Erst scannt unser Lexer aus Kapitel zwei den Text und markiert agent
+
+765
+00:50:06,330 --> 00:50:10,513
+samt Researcher, geschweiften Klammern, model und fast als klare Tokens.
+
+766
+00:50:11,342 --> 00:50:14,916
+Dann baut der Parser aus Kapitel drei daraus einen echten AST-Knoten
+
+767
+00:50:14,936 --> 00:50:19,395
+namens Agent-Declaration. Sauber daran hängen Name, Modellwahl,
+
+768
+00:50:19,539 --> 00:50:23,421
+Speicherstufe, erlaubte Tools sowie harte Schritt- und Budgetgrenzen.
+
+769
+00:50:24,251 --> 00:50:28,221
+Weil diese Regeln im Syntaxbaum stecken, fällt ein fehlendes Feld schon
+
+770
+00:50:28,241 --> 00:50:29,575
+beim Kompilieren laut auf.
+
+771
+00:50:38,337 --> 00:50:42,079
+Steht der Syntaxbaum, übernimmt unsere virtuelle Maschine aus Kapitel
+
+772
+00:50:42,099 --> 00:50:46,752
+fünf. Statt eine spröde Extra-Laufzeit zu erfinden, kompilieren wir
+
+773
+00:50:46,772 --> 00:50:50,254
+Agenten-Bausteine direkt zu drei neuen Opcodes: op guard check,
+
+774
+00:50:50,354 --> 00:50:52,073
+op tool call und op agent run.
+
+775
+00:50:52,902 --> 00:50:56,640
+Genau dieselbe Fetch-Decode-Execute-Schleife läuft den Bytecode entlang.
+
+776
+00:50:57,469 --> 00:51:00,827
+Erst schiebt sie Prompt, Researcher-Referenz, Schrittlimit und
+
+777
+00:51:00,847 --> 00:51:02,530
+Dollar-Budget auf den Wertestack.
+
+778
+00:51:03,359 --> 00:51:06,620
+Noch vor dem ersten Modellaufruf prüft op guard check diese Grenzen
+
+779
+00:51:06,640 --> 00:51:09,412
+direkt in der VM und stoppt bei Regelbruch sicher,
+
+780
+00:51:09,561 --> 00:51:11,063
+ohne einen Cent zu verbrennen.
+
+781
+00:51:11,893 --> 00:51:14,509
+Erst danach laufen op tool call und op agent run,
+
+782
+00:51:14,681 --> 00:51:17,674
+legen das Ergebnis auf den Stack und speichern es sauber.
+
+783
+00:51:18,503 --> 00:51:21,484
+Denken bleibt flexibel, Ablauf bleibt deterministisch.
+
+784
+00:51:27,605 --> 00:51:30,694
+Schau mal, wie sauber ein echtes SparkScript-Team aussieht.
+
+785
+00:51:31,521 --> 00:51:34,927
+In nur elf lesbaren Zeilen legen wir einen Researcher mit schnellem
+
+786
+00:51:34,947 --> 00:51:39,013
+Modell, episodischem Speicher und typisierter Suche an, plus einen Coder
+
+787
+00:51:39,033 --> 00:51:42,411
+mit starkem Modell, semantischem Speicher und Sandbox-Ausführung.
+
+788
+00:51:43,240 --> 00:51:46,946
+Darunter begrenzt eine einzige guard-Zeile Schritte auf sechs und Budget
+
+789
+00:51:46,966 --> 00:51:51,693
+auf einen Dollar. Dann das Herzstück: let demo gleich team Researcher und
+
+790
+00:51:51,713 --> 00:51:54,670
+Coder, Pfeil pipeline, Bau einen winzigen Lexer.
+
+791
+00:51:55,499 --> 00:51:59,121
+Researcher sammelt klare Fakten, guard prüft das Budget, das
+
+792
+00:51:59,141 --> 00:52:02,859
+strukturierte Paket erreicht den Coder, und am Ende steht ein getesteter
+
+793
+00:52:02,879 --> 00:52:05,860
+Mini-Lexer. Willst du pures Tempo?
+
+794
+00:52:06,689 --> 00:52:10,504
+Tausche einfach pipeline gegen parallel, und unabhängige Worker laufen
+
+795
+00:52:10,524 --> 00:52:11,124
+zugleich.
+
+796
+00:52:13,177 --> 00:52:15,941
+Atme kurz durch und blick über diese ganze Leinwand.
+
+797
+00:52:16,769 --> 00:52:20,226
+Wir starteten mit einem leeren Blatt und machten aus Zeichen Tokens,
+
+798
+00:52:20,350 --> 00:52:22,286
+Syntaxbäume und schnellen Bytecode.
+
+799
+00:52:23,115 --> 00:52:26,316
+Dann brachten wir dem System bei zu denken, Tools zu nutzen,
+
+800
+00:52:26,336 --> 00:52:29,585
+sich zu erinnern und ganze Teams in einer einheitlichen Sprache zu
+
+801
+00:52:29,605 --> 00:52:33,596
+lenken. Beide Welten bilden jetzt einen lebendigen Bauplan.
+
+802
+00:52:34,425 --> 00:52:37,033
+Doch gute Technik stoppt nicht bei der laufenden Demo.
+
+803
+00:52:37,862 --> 00:52:42,073
+Was, wenn ein Agent endlos kreist, versteckte Befehle aus fremdem Text
+
+804
+00:52:42,093 --> 00:52:44,317
+befolgt oder über Nacht dein Budget leert?
+
+805
+00:52:45,146 --> 00:52:49,389
+Das führt direkt ins große Finale, Kapitel zehn: Vertrauen und Start.
+
+806
+00:52:50,218 --> 00:52:54,477
+Dort zähmen wir Ausfälle, bauen echte Evals, prüfen jede Trace und gehen
+
+807
+00:52:54,497 --> 00:52:55,158
+sicher live.
+
+808
+00:52:58,243 --> 00:52:59,890
+Wir sind beim letzten Kapitel.
+
+809
+00:53:00,717 --> 00:53:04,423
+In Kapitel neun hat SparkScript gelernt, ganze Agenten-Teams als
+
+810
+00:53:04,443 --> 00:53:06,029
+erstklassigen Code zu steuern.
+
+811
+00:53:06,859 --> 00:53:10,024
+Jetzt kommt der Unterschied zwischen einer schlauen Wochenend-Demo und
+
+812
+00:53:10,044 --> 00:53:13,974
+einem verlässlichen System. Willkommen zu Vertrauen und Start:
+
+813
+00:53:14,166 --> 00:53:17,796
+Guardrails, Traces, Evals und der Abschluss unserer Reise.
+
+814
+00:53:20,221 --> 00:53:23,774
+Bevor wir feiern, setzen wir die Skeptiker-Brille auf und prüfen,
+
+815
+00:53:23,851 --> 00:53:25,750
+wie echte Agenten im Betrieb scheitern.
+
+816
+00:53:26,577 --> 00:53:27,851
+Es gibt vier Klassiker.
+
+817
+00:53:28,681 --> 00:53:32,471
+Erstens die stille Endlosschleife, in der ein Agent vierzigmal dasselbe
+
+818
+00:53:32,491 --> 00:53:34,402
+Tool aufruft und auf Wunder hofft.
+
+819
+00:53:35,231 --> 00:53:38,949
+Zweitens Prompt Injection, bei der fremder Webtext versteckte Befehle
+
+820
+00:53:38,969 --> 00:53:40,832
+einschleust und das Ziel kapern will.
+
+821
+00:53:41,661 --> 00:53:45,175
+Drittens Tool-Missbrauch, etwa falsche Parameter, ein gelöschter
+
+822
+00:53:45,195 --> 00:53:47,346
+Datensatz oder eine ungeprüfte E-Mail.
+
+823
+00:53:48,176 --> 00:53:51,449
+Und viertens die explodierende Token-Rechnung, wenn eine einzige
+
+824
+00:53:51,469 --> 00:53:55,207
+neugierige Aufgabe still vierzig Dollar in neunzig Sekunden verbrennt.
+
+825
+00:53:56,036 --> 00:54:00,091
+Wer annimmt, jeder Aufruf läuft perfekt, wird von der Realität schnell
+
+826
+00:54:00,111 --> 00:54:01,229
+auf den Boden geholt.
+
+827
+00:54:05,697 --> 00:54:08,365
+Darum reichen höfliche Bitten im Prompt niemals aus.
+
+828
+00:54:09,193 --> 00:54:12,802
+Ein Prompt bittet nur nett; deterministischer Code setzt das Gesetz
+
+829
+00:54:12,822 --> 00:54:16,032
+durch. Denk an die Stahlschienen einer Achterbahn.
+
+830
+00:54:16,861 --> 00:54:20,447
+Der volle Nervenkitzel bleibt, weil die Schiene ein Abfliegen unmöglich
+
+831
+00:54:20,467 --> 00:54:24,774
+macht. In SparkScript schreiben wir guard max steps kleiner gleich sechs
+
+832
+00:54:24,794 --> 00:54:26,620
+und budget kleiner gleich ein Dollar.
+
+833
+00:54:27,450 --> 00:54:30,639
+Die virtuelle Maschine prüft genau diese Regel vor jedem einzelnen
+
+834
+00:54:30,659 --> 00:54:35,050
+Schritt. Darüber legen wir Schutzschalter, die nach drei Fehlern in Folge
+
+835
+00:54:35,070 --> 00:54:38,656
+stoppen, strenge Schema-Prüfer gegen kaputte Ausgaben und menschliche
+
+836
+00:54:38,676 --> 00:54:42,221
+Freigaben vor riskanten Aktionen wie Deployments oder Zahlungen.
+
+837
+00:54:43,051 --> 00:54:45,827
+Prompts schlagen vor, deine Laufzeit garantiert.
+
+838
+00:54:52,349 --> 00:54:56,091
+Selbst mit starken Guardrails passiert irgendwann etwas Seltsames, und
+
+839
+00:54:56,111 --> 00:54:58,106
+Raten kostet dann den halben Nachmittag.
+
+840
+00:54:58,934 --> 00:55:01,458
+Du brauchst Röntgenblick in jeden einzelnen Lauf.
+
+841
+00:55:02,287 --> 00:55:04,655
+Das sind Observability und Trace-Debugging.
+
+842
+00:55:05,484 --> 00:55:07,263
+Wie ein Flugschreiber im Flugzeug.
+
+843
+00:55:08,092 --> 00:55:11,810
+Bei jedem Durchlauf speichert unsere Laufzeit einen abspielbaren Baum aus
+
+844
+00:55:11,830 --> 00:55:16,309
+Spans: jeden Gedanken, jeden Tool-Aufruf, exakte Ein- und Ausgaben,
+
+845
+00:55:16,434 --> 00:55:19,559
+Millisekunden, Tokens und Kosten in Cent-Bruchteilen.
+
+846
+00:55:20,388 --> 00:55:23,557
+So spielst du einen Lauf Schritt für Schritt nach und siehst sofort,
+
+847
+00:55:23,693 --> 00:55:27,183
+dass die Suche neun Zehntel Sekunden dauerte, der Guard-Check aber nur
+
+848
+00:55:27,203 --> 00:55:31,522
+acht Millisekunden. Was du nicht nachverfolgen kannst, dem kannst du
+
+849
+00:55:31,542 --> 00:55:32,323
+nicht vertrauen.
+
+850
+00:55:34,897 --> 00:55:38,282
+Kommen wir zur einen Gewohnheit, die Bastler von Profis trennt:
+
+851
+00:55:38,382 --> 00:55:42,555
+Eval-Suites. Drei hübsche Beispielchats anschauen und nach Gefühl
+
+852
+00:55:42,575 --> 00:55:44,486
+abnicken ist keine Ingenieurskunst.
+
+853
+00:55:45,316 --> 00:55:47,263
+Echte Systeme ändern sich ständig.
+
+854
+00:55:48,092 --> 00:55:51,486
+Ein geänderter Satz im Prompt rettet einen Fall und bricht still fünf
+
+855
+00:55:51,506 --> 00:55:55,712
+andere. Also bauen wir eine goldene Testsuite echter Aufgaben.
+
+856
+00:55:56,542 --> 00:56:00,316
+Bei klaren Ergebnissen laufen schnelle, deterministische Code-Prüfungen.
+
+857
+00:56:01,145 --> 00:56:04,731
+Bei offenem Text oder Codequalität bewertet ein zweites Modell als
+
+858
+00:56:04,751 --> 00:56:06,626
+Richter nach fester Bewertungsliste.
+
+859
+00:56:07,455 --> 00:56:12,099
+Dann verfolgen wir die Erfolgsquote über jedes Release: von 54 Prozent
+
+860
+00:56:12,119 --> 00:56:16,598
+mit nacktem Prompt auf 94 Prozent mit Tools, Speicher und Guardrails,
+
+861
+00:56:16,698 --> 00:56:18,597
+als hartes Tor vor jedem Deploy.
+
+862
+00:56:21,285 --> 00:56:24,462
+Tritt zurück und sieh die ganze Maschine gemeinsam von Tinte bis
+
+863
+00:56:24,482 --> 00:56:28,883
+Intelligenz laufen. Alles beginnt mit einer schlichten Textdatei namens
+
+864
+00:56:28,903 --> 00:56:33,262
+launch Punkt spark. Erst scannt der Lexer rohe Zeichen in saubere,
+
+865
+00:56:33,338 --> 00:56:37,898
+typisierte Tokens. Dann formt unser Pratt-Parser daraus einen abstrakten
+
+866
+00:56:37,918 --> 00:56:40,237
+Syntaxbaum samt exakter Vorrangregeln.
+
+867
+00:56:41,067 --> 00:56:44,292
+Danach schreibt der Compiler kompakten Bytecode für unsere virtuelle
+
+868
+00:56:44,312 --> 00:56:48,907
+Maschine. Trifft sie auf die Team-Pipeline, startet op agent run unseren
+
+869
+00:56:48,927 --> 00:56:51,439
+Researcher und Coder in fester Reihenfolge.
+
+870
+00:56:52,269 --> 00:56:55,446
+Vor jedem Tool-Aufruf und Modellschritt prüft op guard check das
+
+871
+00:56:55,466 --> 00:56:57,629
+Sechs-Schritte-Limit und das Ein-Dollar-Budget.
+
+872
+00:56:58,458 --> 00:57:02,297
+Hinten kommt ein funktionierender, getesteter Mini-Lexer heraus, mit
+
+873
+00:57:02,317 --> 00:57:05,430
+voller Trace, automatischen Checks und echtem Vertrauen.
+
+874
+00:57:11,221 --> 00:57:14,863
+Jetzt kennst du jedes Zahnrad unter der Haube von Programmiersprachen und
+
+875
+00:57:14,883 --> 00:57:18,393
+KI-Agenten. Es gibt keine magische Blackbox mehr.
+
+876
+00:57:19,190 --> 00:57:21,593
+Was solltest du also dieses Wochenende bauen?
+
+877
+00:57:22,390 --> 00:57:26,066
+Fang winzig an, denn zwanzig laufende Zeilen schlagen null ehrgeizige
+
+878
+00:57:26,086 --> 00:57:30,845
+Seiten. Tag eins: bau einen Taschenrechner-Interpreter in fünfzig Zeilen,
+
+879
+00:57:30,938 --> 00:57:32,659
+der Text in Antworten verwandelt.
+
+880
+00:57:33,456 --> 00:57:37,696
+Tag zwei: ergänze Variablen, Bedingungen und Funktionen mit echtem Scope.
+
+881
+00:57:38,493 --> 00:57:41,523
+Tag drei: pack ein Modell in eine saubere ReAct-Schleife mit
+
+882
+00:57:41,543 --> 00:57:46,363
+Schrittlimit. Tag vier: mach das Tool über MCP für jeden passenden Client
+
+883
+00:57:46,383 --> 00:57:50,718
+nutzbar. Und Tag fünf: erfinde deine eigene kleine Sprache für ein
+
+884
+00:57:50,738 --> 00:57:52,875
+Problem, das dir wirklich wichtig ist.
+
+885
+00:57:54,733 --> 00:57:58,062
+Atme ruhig durch und schau, wie weit wir zusammen gekommen sind.
+
+886
+00:57:58,890 --> 00:58:02,095
+Vor zehn Kapiteln lag hier nur ein leeres cremefarbenes Blatt,
+
+887
+00:58:02,219 --> 00:58:04,106
+ein Stift und ein Funke Neugier.
+
+888
+00:58:04,935 --> 00:58:09,198
+Von einzelnen Zeichen über Tokens, Bäume, virtuelle Maschinen, Speicher,
+
+889
+00:58:09,310 --> 00:58:12,896
+Tools, Teams und Guardrails gingen Sketch und Nova jeden Schritt an
+
+890
+00:58:12,916 --> 00:58:17,375
+deiner Seite. Software ist kein verschlossenes Schloss ferner Zauberer.
+
+891
+00:58:18,205 --> 00:58:22,596
+Sie ist bloß Tinte, Logik und sorgfältiges Handwerk, eine klare Idee nach
+
+892
+00:58:22,616 --> 00:58:26,422
+der anderen. Wenn dich eine neue Technik je einschüchtert,
+
+893
+00:58:26,498 --> 00:58:29,815
+nimm ein frisches Blatt, zeichne die Kästchen und fang klein an.
+
+894
+00:58:30,644 --> 00:58:33,108
+Danke fürs Zuschauen bei Ink to Intelligence.
+
+895
+00:58:33,938 --> 00:58:37,315
+Jedes große Werkzeug begann als Skizze auf einem leeren Blatt.

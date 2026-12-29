@@ -1,0 +1,1602 @@
+{
+  "chapter": 9,
+  "title": "Teams of Agents",
+  "subtitle": "Orchestration & Native SparkScript",
+  "act": 4,
+  "mood": "inspiring",
+  "scenes": [
+    {
+      "id": "ch09_s01",
+      "title": "Act IV: Putting Both Worlds Together",
+      "theme": "sunset_paper",
+      "transition_in": "page_turn",
+      "camera": "zoom_in",
+      "narration": "Welcome to Act Four, where both halves of our journey finally lock together. Over the last three chapters, we gave a single agent a brain, tools, and memory. Now let us zoom out. What happens when we build teams of agents, and bake them straight into SparkScript itself? This is Chapter Nine: Teams of Agents.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "rise",
+          "at_frac": 0.22
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.62
+        }
+      ],
+      "elements": [
+        {
+          "type": "title_card",
+          "kicker": "CHAPTER 09  •  ACT IV",
+          "title": "Teams of Agents",
+          "subtitle": "Orchestration & Native SparkScript",
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "wave",
+          "x": 0.13,
+          "y": 0.61,
+          "scale": 0.82,
+          "speech": "Act Four begins!",
+          "at_frac": 0.18,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "celebrate",
+          "x": 0.87,
+          "y": 0.61,
+          "scale": 0.82,
+          "speech": "Team assembled!",
+          "at_frac": 0.3,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "LANGUAGE  +  AGENTS  =  ONE SYSTEM",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "teal",
+          "at_frac": 0.58,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch09_s02",
+      "title": "One Agent vs. A Team",
+      "theme": "chalkboard",
+      "transition_in": "whoosh",
+      "camera": "static",
+      "narration": "Before hiring a whole crew of agents, remember rule number one: start with one good agent. A single focused agent with clear instructions and clean tools is cheaper, faster, and far easier to debug. Splitting a simple task across three agents is like asking three chefs to boil one pot of water. You mostly get extra steam, slower dinner, and awkward bumps in the kitchen. Teams only earn their keep when you hit real boundaries. Maybe two jobs require different tools and security permissions. Maybe a noisy context window hurts accuracy, so isolating each role sharpens focus. Maybe independent subtasks run in parallel for speed, or a second critic agent catches subtle bugs the writer missed. Split for real clarity, never just for hype.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "tick",
+          "at_frac": 0.18
+        },
+        {
+          "type": "error",
+          "at_frac": 0.38
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.74
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Start With One Good Agent",
+          "sub": "Teams Add Power — and Coordination Cost",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "bars",
+          "title": "Where Multi-Agent Wins",
+          "items": [
+            {
+              "label": "Simple (1 Agent)",
+              "value": 0.88,
+              "val_text": "Fast",
+              "color": "teal"
+            },
+            {
+              "label": "Simple (Team)",
+              "value": 0.34,
+              "val_text": "Slow",
+              "color": "coral"
+            },
+            {
+              "label": "Complex (1 Agent)",
+              "value": 0.44,
+              "val_text": "Noisy",
+              "color": "amber"
+            },
+            {
+              "label": "Complex (Team)",
+              "value": 0.9,
+              "val_text": "Sharp",
+              "color": "green"
+            }
+          ],
+          "x": 0.05,
+          "y": 0.23,
+          "w": 0.44,
+          "h": 0.42,
+          "at_frac": 0.12,
+          "effect": "draw"
+        },
+        {
+          "type": "bullets",
+          "title": "Good Reasons to Split",
+          "items": [
+            "Distinct tools & permissions",
+            "Clean, isolated context windows",
+            "Parallel speed on subtasks",
+            "Independent critic catches bugs"
+          ],
+          "x": 0.52,
+          "y": 0.23,
+          "w": 0.42,
+          "color": "teal",
+          "at_frac": 0.42,
+          "effect": "slide_right"
+        },
+        {
+          "type": "note",
+          "text": "Extra hops = extra cost, latency & failure points!",
+          "x": 0.52,
+          "y": 0.555,
+          "w": 0.25,
+          "color": "yellow",
+          "angle": -2,
+          "at_frac": 0.6,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "warn",
+          "x": 0.88,
+          "y": 0.62,
+          "scale": 0.8,
+          "speech": "Earn every agent!",
+          "at_frac": 0.68,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "RULE #1: SPLIT ONLY FOR REAL BOUNDARIES",
+          "x": 0.42,
+          "y": 0.745,
+          "color": "coral",
+          "at_frac": 0.78,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch09_s03",
+      "title": "Five Canonical Multi-Agent Patterns",
+      "theme": "blueprint",
+      "transition_in": "eraser",
+      "camera": "pan_right",
+      "narration": "When a team truly helps, most systems rely on five proven patterns. First is the prompt chain: a predictable assembly line where agent A drafts, agent B checks, and agent C polishes in strict order. Second is the router, like a smart receptionist who reads each request and directs it to docs, code, or math specialists. Third is parallel fan-out, splitting one big question into independent chunks that run side by side, then merging the results for speed. Fourth is orchestrator-workers, where a central planner breaks an open-ended goal into dynamic subtasks, delegates them to specialists, and blends every output together. Fifth is evaluator-optimizer, a tight feedback loop where a generator drafts and an evaluator critiques until quality clears the bar. Five simple shapes, remarkable flexibility across almost any hard problem.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.14
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.28
+        },
+        {
+          "type": "zap",
+          "at_frac": 0.42
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.74
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Five Canonical Multi-Agent Patterns",
+          "sub": "Proven Shapes for Coordinated Work",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "1. Prompt Chain",
+          "x": 0.05,
+          "y": 0.21,
+          "w": 0.27,
+          "h": 0.052,
+          "fill": "blue_soft",
+          "color": "blue",
+          "at_frac": 0.07,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "A",
+          "sub": "Draft",
+          "x": 0.05,
+          "y": 0.3,
+          "w": 0.074,
+          "h": 0.095,
+          "fill": "none",
+          "color": "blue",
+          "at_frac": 0.09,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.124,
+          "y1": 0.348,
+          "x2": 0.148,
+          "y2": 0.348,
+          "color": "blue",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.11
+        },
+        {
+          "type": "box",
+          "label": "B",
+          "sub": "Check",
+          "x": 0.148,
+          "y": 0.3,
+          "w": 0.074,
+          "h": 0.095,
+          "fill": "none",
+          "color": "blue",
+          "at_frac": 0.13,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.222,
+          "y1": 0.348,
+          "x2": 0.246,
+          "y2": 0.348,
+          "color": "blue",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.15
+        },
+        {
+          "type": "box",
+          "label": "C",
+          "sub": "Polish",
+          "x": 0.246,
+          "y": 0.3,
+          "w": 0.074,
+          "h": 0.095,
+          "fill": "none",
+          "color": "blue",
+          "at_frac": 0.17,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "2. Router",
+          "x": 0.365,
+          "y": 0.21,
+          "w": 0.27,
+          "h": 0.052,
+          "fill": "amber_soft",
+          "color": "amber",
+          "at_frac": 0.21,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Route",
+          "sub": "Classify",
+          "x": 0.365,
+          "y": 0.305,
+          "w": 0.095,
+          "h": 0.09,
+          "fill": "none",
+          "color": "amber",
+          "at_frac": 0.23,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.46,
+          "y1": 0.33,
+          "x2": 0.525,
+          "y2": 0.303,
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.25
+        },
+        {
+          "type": "arrow",
+          "x1": 0.46,
+          "y1": 0.35,
+          "x2": 0.525,
+          "y2": 0.356,
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.26
+        },
+        {
+          "type": "arrow",
+          "x1": 0.46,
+          "y1": 0.37,
+          "x2": 0.525,
+          "y2": 0.409,
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.27
+        },
+        {
+          "type": "box",
+          "label": "Docs",
+          "x": 0.525,
+          "y": 0.28,
+          "w": 0.11,
+          "h": 0.046,
+          "fill": "none",
+          "color": "amber",
+          "at_frac": 0.28,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Code",
+          "x": 0.525,
+          "y": 0.333,
+          "w": 0.11,
+          "h": 0.046,
+          "fill": "none",
+          "color": "amber",
+          "at_frac": 0.29,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Math",
+          "x": 0.525,
+          "y": 0.386,
+          "w": 0.11,
+          "h": 0.046,
+          "fill": "none",
+          "color": "amber",
+          "at_frac": 0.3,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "3. Parallel Fan-Out",
+          "x": 0.68,
+          "y": 0.21,
+          "w": 0.27,
+          "h": 0.052,
+          "fill": "teal_soft",
+          "color": "teal",
+          "at_frac": 0.35,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "In",
+          "x": 0.68,
+          "y": 0.31,
+          "w": 0.064,
+          "h": 0.086,
+          "fill": "none",
+          "color": "teal",
+          "at_frac": 0.37,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.744,
+          "y1": 0.335,
+          "x2": 0.778,
+          "y2": 0.303,
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.39
+        },
+        {
+          "type": "arrow",
+          "x1": 0.744,
+          "y1": 0.353,
+          "x2": 0.778,
+          "y2": 0.356,
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.4
+        },
+        {
+          "type": "arrow",
+          "x1": 0.744,
+          "y1": 0.371,
+          "x2": 0.778,
+          "y2": 0.409,
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.41
+        },
+        {
+          "type": "box",
+          "label": "W1",
+          "x": 0.778,
+          "y": 0.28,
+          "w": 0.072,
+          "h": 0.046,
+          "fill": "none",
+          "color": "teal",
+          "at_frac": 0.42,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "W2",
+          "x": 0.778,
+          "y": 0.333,
+          "w": 0.072,
+          "h": 0.046,
+          "fill": "none",
+          "color": "teal",
+          "at_frac": 0.43,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "W3",
+          "x": 0.778,
+          "y": 0.386,
+          "w": 0.072,
+          "h": 0.046,
+          "fill": "none",
+          "color": "teal",
+          "at_frac": 0.44,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.85,
+          "y1": 0.303,
+          "x2": 0.884,
+          "y2": 0.335,
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.45
+        },
+        {
+          "type": "arrow",
+          "x1": 0.85,
+          "y1": 0.356,
+          "x2": 0.884,
+          "y2": 0.353,
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.46
+        },
+        {
+          "type": "arrow",
+          "x1": 0.85,
+          "y1": 0.409,
+          "x2": 0.884,
+          "y2": 0.371,
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.47
+        },
+        {
+          "type": "box",
+          "label": "Sum",
+          "x": 0.884,
+          "y": 0.31,
+          "w": 0.066,
+          "h": 0.086,
+          "fill": "teal_soft",
+          "color": "teal",
+          "at_frac": 0.48,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "4. Orchestrator-Workers",
+          "x": 0.06,
+          "y": 0.47,
+          "w": 0.41,
+          "h": 0.052,
+          "fill": "violet_soft",
+          "color": "violet",
+          "at_frac": 0.51,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Planner",
+          "sub": "Splits goal",
+          "x": 0.06,
+          "y": 0.562,
+          "w": 0.115,
+          "h": 0.098,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "brain",
+          "at_frac": 0.53,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.175,
+          "y1": 0.59,
+          "x2": 0.218,
+          "y2": 0.559,
+          "color": "violet",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.55
+        },
+        {
+          "type": "arrow",
+          "x1": 0.175,
+          "y1": 0.611,
+          "x2": 0.218,
+          "y2": 0.614,
+          "color": "violet",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.56
+        },
+        {
+          "type": "arrow",
+          "x1": 0.175,
+          "y1": 0.632,
+          "x2": 0.218,
+          "y2": 0.669,
+          "color": "violet",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.57
+        },
+        {
+          "type": "box",
+          "label": "Search",
+          "x": 0.218,
+          "y": 0.535,
+          "w": 0.1,
+          "h": 0.048,
+          "fill": "none",
+          "color": "violet",
+          "at_frac": 0.58,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Draft",
+          "x": 0.218,
+          "y": 0.59,
+          "w": 0.1,
+          "h": 0.048,
+          "fill": "none",
+          "color": "violet",
+          "at_frac": 0.59,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Test",
+          "x": 0.218,
+          "y": 0.645,
+          "w": 0.1,
+          "h": 0.048,
+          "fill": "none",
+          "color": "violet",
+          "at_frac": 0.6,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.318,
+          "y1": 0.559,
+          "x2": 0.36,
+          "y2": 0.59,
+          "color": "violet",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.61
+        },
+        {
+          "type": "arrow",
+          "x1": 0.318,
+          "y1": 0.614,
+          "x2": 0.36,
+          "y2": 0.611,
+          "color": "violet",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.62
+        },
+        {
+          "type": "arrow",
+          "x1": 0.318,
+          "y1": 0.669,
+          "x2": 0.36,
+          "y2": 0.632,
+          "color": "violet",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.63
+        },
+        {
+          "type": "box",
+          "label": "Merge",
+          "sub": "Output",
+          "x": 0.36,
+          "y": 0.562,
+          "w": 0.11,
+          "h": 0.098,
+          "fill": "none",
+          "color": "violet",
+          "icon": "check",
+          "at_frac": 0.64,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "5. Evaluator-Optimizer",
+          "x": 0.52,
+          "y": 0.47,
+          "w": 0.42,
+          "h": 0.052,
+          "fill": "green_soft",
+          "color": "green",
+          "at_frac": 0.66,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Generator",
+          "sub": "Draft v1..vN",
+          "x": 0.525,
+          "y": 0.562,
+          "w": 0.132,
+          "h": 0.098,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "spark",
+          "at_frac": 0.68,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.657,
+          "y1": 0.588,
+          "x2": 0.728,
+          "y2": 0.588,
+          "label": "draft",
+          "color": "green",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.7
+        },
+        {
+          "type": "box",
+          "label": "Evaluator",
+          "sub": "Score & guide",
+          "x": 0.728,
+          "y": 0.562,
+          "w": 0.132,
+          "h": 0.098,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "eye",
+          "at_frac": 0.72,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.728,
+          "y1": 0.638,
+          "x2": 0.657,
+          "y2": 0.638,
+          "label": "fix",
+          "color": "amber",
+          "style": "dashed",
+          "pulse": true,
+          "at_frac": 0.74
+        },
+        {
+          "type": "arrow",
+          "x1": 0.86,
+          "y1": 0.611,
+          "x2": 0.945,
+          "y2": 0.611,
+          "label": "pass",
+          "color": "green",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.76
+        },
+        {
+          "type": "badge",
+          "text": "PICK THE SIMPLEST SHAPE THAT SOLVES THE JOB",
+          "x": 0.5,
+          "y": 0.745,
+          "color": "amber",
+          "at_frac": 0.82,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch09_s04",
+      "title": "Handoff Contracts & Shared State",
+      "theme": "sunset_paper",
+      "transition_in": "whoosh",
+      "camera": "static",
+      "narration": "A team is only as sharp as how its teammates communicate. If agents pass around vague, rambling paragraphs, you quickly recreate the classic childhood game of telephone. By the fourth hop, exact numbers vanish, requirements drift, and the coder builds the wrong thing. The fix comes straight from software engineering: typed handoff contracts and shared state. Instead of whispering free-form stories, our Researcher emits a structured packet naming the sender, target, exact goal, verified facts, sources, and tokens spent. Those packets flow through an ordered message queue into one shared state board. Every agent reads from a single source of truth, every handoff stays validated and logged for debugging, and your whole team stops drifting off course.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.24
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.56
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.78
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Clean Handoffs Beat Free-Form Chat",
+          "sub": "Stop the Telephone Game With Contracts",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "coral",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            {
+              "label": "Researcher",
+              "sub": "Gathers facts",
+              "color": "blue"
+            },
+            {
+              "label": "Contract",
+              "sub": "Typed packet",
+              "color": "teal"
+            },
+            {
+              "label": "State Board",
+              "sub": "Shared truth",
+              "color": "amber"
+            },
+            {
+              "label": "Coder",
+              "sub": "Writes code",
+              "color": "violet"
+            }
+          ],
+          "x": 0.06,
+          "y": 0.22,
+          "w": 0.88,
+          "at_frac": 0.1,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "handoff.json",
+          "lines": [
+            "{",
+            "  \"from\": \"Researcher\",",
+            "  \"to\": \"Coder\",",
+            "  \"goal\": \"Build tiny lexer\",",
+            "  \"facts\": [\"single-char ops\",",
+            "            \"greedy == and !=\"],",
+            "  \"sources\": [\"ch02_notes\"],",
+            "  \"tokens_used\": 412,",
+            "  \"done\": true",
+            "}"
+          ],
+          "x": 0.06,
+          "y": 0.39,
+          "w": 0.42,
+          "h": 0.3,
+          "highlight_lines": [
+            2,
+            3,
+            4
+          ],
+          "at_frac": 0.24,
+          "effect": "typewriter"
+        },
+        {
+          "type": "box",
+          "label": "Message Queue",
+          "sub": "Ordered & logged",
+          "x": 0.52,
+          "y": 0.39,
+          "w": 0.19,
+          "h": 0.12,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "stack",
+          "at_frac": 0.46,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.71,
+          "y1": 0.45,
+          "x2": 0.755,
+          "y2": 0.45,
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.54
+        },
+        {
+          "type": "box",
+          "label": "Shared State",
+          "sub": "Single truth",
+          "x": 0.755,
+          "y": 0.39,
+          "w": 0.185,
+          "h": 0.12,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "db",
+          "at_frac": 0.58,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Vague prose drifts fast. Typed fields keep facts intact!",
+          "x": 0.52,
+          "y": 0.545,
+          "w": 0.25,
+          "color": "pink",
+          "angle": -2,
+          "at_frac": 0.65,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "point",
+          "x": 0.87,
+          "y": 0.63,
+          "scale": 0.76,
+          "speech": "Schema first!",
+          "at_frac": 0.7,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "CONTRACTS + SHARED STATE = RELIABLE TEAMS",
+          "x": 0.44,
+          "y": 0.745,
+          "color": "teal",
+          "at_frac": 0.78,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch09_s05",
+      "title": "The Grand Merge: Native SparkScript Syntax",
+      "theme": "blueprint",
+      "transition_in": "iris",
+      "camera": "zoom_in",
+      "narration": "Now comes the grand merge we promised back in Chapter One. Instead of burying agents inside messy glue code, we promote four new words right into SparkScript itself: tool, agent, team, and guard. Watch our entire compiler pipeline light up together. First, our Chapter Two lexer scans the source text and emits crisp tokens, flagging agent as a keyword alongside Researcher, curly braces, model, and fast. Next, our Chapter Three parser turns those tokens into a real abstract syntax tree node called an Agent Declaration. Hanging cleanly off that tree sit the agent name, model choice, memory tier, allowed tools, and hard step and budget limits. Because those rules live inside the syntax tree, a missing field fails loudly at compile time before anything ever runs.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "tick",
+          "at_frac": 0.2
+        },
+        {
+          "type": "pencil",
+          "at_frac": 0.46
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.76
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "The Grand Merge: Native AI Keywords",
+          "sub": "Lexer + Parser + AST Meet Agents",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "tokens",
+          "items": [
+            {
+              "kind": "AGENT",
+              "val": "agent",
+              "color": "violet"
+            },
+            {
+              "kind": "ID",
+              "val": "Researcher",
+              "color": "blue"
+            },
+            {
+              "kind": "LBRACE",
+              "val": "{",
+              "color": "gray"
+            },
+            {
+              "kind": "ID",
+              "val": "model",
+              "color": "teal"
+            },
+            {
+              "kind": "COLON",
+              "val": ":",
+              "color": "gray"
+            },
+            {
+              "kind": "STR",
+              "val": "\"fast\"",
+              "color": "amber"
+            },
+            {
+              "kind": "RBRACE",
+              "val": "}",
+              "color": "gray"
+            }
+          ],
+          "x": 0.06,
+          "y": 0.215,
+          "w": 0.88,
+          "at_frac": 0.14,
+          "effect": "slide_left"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.63,
+          "y1": 0.312,
+          "x2": 0.63,
+          "y2": 0.368,
+          "label": "Parser",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.34
+        },
+        {
+          "type": "bullets",
+          "title": "4 New Keywords",
+          "items": [
+            "tool: typed action",
+            "agent: brain & limits",
+            "team: orchestration",
+            "guard: hard rules"
+          ],
+          "x": 0.04,
+          "y": 0.315,
+          "w": 0.24,
+          "color": "amber",
+          "at_frac": 0.24,
+          "effect": "slide_left"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "celebrate",
+          "x": 0.15,
+          "y": 0.65,
+          "scale": 0.74,
+          "speech": "Native syntax!",
+          "at_frac": 0.66,
+          "effect": "pop"
+        },
+        {
+          "type": "tree",
+          "nodes": [
+            {
+              "id": "decl",
+              "label": "AgentDecl",
+              "x": 0.63,
+              "y": 0.405,
+              "color": "violet"
+            },
+            {
+              "id": "name",
+              "label": "Researcher",
+              "x": 0.41,
+              "y": 0.525,
+              "color": "blue"
+            },
+            {
+              "id": "spec",
+              "label": "Spec",
+              "x": 0.62,
+              "y": 0.525,
+              "color": "amber"
+            },
+            {
+              "id": "lim",
+              "label": "Limits",
+              "x": 0.85,
+              "y": 0.525,
+              "color": "coral"
+            },
+            {
+              "id": "mod",
+              "label": "fast",
+              "x": 0.48,
+              "y": 0.645,
+              "color": "amber"
+            },
+            {
+              "id": "mem",
+              "label": "episodic",
+              "x": 0.59,
+              "y": 0.645,
+              "color": "amber"
+            },
+            {
+              "id": "tls",
+              "label": "[search]",
+              "x": 0.7,
+              "y": 0.645,
+              "color": "teal"
+            },
+            {
+              "id": "stp",
+              "label": "steps: 5",
+              "x": 0.81,
+              "y": 0.645,
+              "color": "coral"
+            },
+            {
+              "id": "bgt",
+              "label": "$0.25",
+              "x": 0.91,
+              "y": 0.645,
+              "color": "coral"
+            }
+          ],
+          "edges": [
+            [
+              "decl",
+              "name"
+            ],
+            [
+              "decl",
+              "spec"
+            ],
+            [
+              "decl",
+              "lim"
+            ],
+            [
+              "spec",
+              "mod"
+            ],
+            [
+              "spec",
+              "mem"
+            ],
+            [
+              "spec",
+              "tls"
+            ],
+            [
+              "lim",
+              "stp"
+            ],
+            [
+              "lim",
+              "bgt"
+            ]
+          ],
+          "at_frac": 0.42,
+          "effect": "draw"
+        },
+        {
+          "type": "badge",
+          "text": "AGENTS ARE NOW FIRST-CLASS AST NODES",
+          "x": 0.56,
+          "y": 0.745,
+          "color": "teal",
+          "at_frac": 0.78,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch09_s06",
+      "title": "Compiling Agent Primitives to Bytecode",
+      "theme": "chalkboard",
+      "transition_in": "whoosh",
+      "camera": "static",
+      "narration": "Once our parser builds that tree, our Chapter Five virtual machine takes over. Instead of inventing a fragile separate runtime, we compile agent primitives straight into three new bytecode opcodes: op guard check, op tool call, and op agent run. Picture the exact same fetch-decode-execute loop stepping down the bytecode stream. First, it pushes the prompt, the Researcher handle, the step cap, and the dollar budget onto the value stack. Before a single model call fires, op guard check verifies those limits right inside the virtual machine, halting safely before wasting a single cent if rules break. Only after passing do op tool call and op agent run execute, pushing results onto the stack and saving them cleanly. Intelligence stays flexible, while control flow stays deterministic.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.16
+        },
+        {
+          "type": "zap",
+          "at_frac": 0.52
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.78
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Compiling Agent Primitives to Bytecode",
+          "sub": "New Opcodes Inside Our Chapter 5 VM",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "bytecode.dis",
+          "lines": [
+            "00 OP_CONST       \"Build lexer\"",
+            "01 OP_LOAD        Researcher",
+            "02 OP_CONST       5",
+            "03 OP_CONST       0.25",
+            "04 OP_GUARD_CHECK max_steps, budget",
+            "05 OP_TOOL_CALL   search",
+            "06 OP_AGENT_RUN   Researcher",
+            "07 OP_STORE       demo",
+            "08 OP_PRINT       demo",
+            "09 OP_HALT"
+          ],
+          "x": 0.05,
+          "y": 0.23,
+          "w": 0.45,
+          "h": 0.42,
+          "highlight_lines": [
+            5,
+            6,
+            7
+          ],
+          "at_frac": 0.14,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.505,
+          "y1": 0.44,
+          "x2": 0.555,
+          "y2": 0.44,
+          "label": "exec",
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.34
+        },
+        {
+          "type": "stack",
+          "title": "VM Value Stack",
+          "items": [
+            "\"Build lexer\"",
+            "Researcher",
+            "guard: OK",
+            "tool: search()",
+            "result: demo"
+          ],
+          "x": 0.56,
+          "y": 0.23,
+          "w": 0.21,
+          "h": 0.42,
+          "color": "teal",
+          "at_frac": 0.42,
+          "effect": "draw"
+        },
+        {
+          "type": "note",
+          "text": "Guard checks run BEFORE any model call!",
+          "x": 0.79,
+          "y": 0.25,
+          "w": 0.165,
+          "color": "yellow",
+          "angle": 2,
+          "at_frac": 0.58,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "explain",
+          "x": 0.88,
+          "y": 0.59,
+          "scale": 0.78,
+          "speech": "Same VM loop!",
+          "at_frac": 0.66,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "NO BLACK BOX: DETERMINISTIC VM GUARDRAILS",
+          "x": 0.42,
+          "y": 0.745,
+          "color": "amber",
+          "at_frac": 0.78,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch09_s07",
+      "title": "A Real SparkScript Team in Action",
+      "theme": "sunset_paper",
+      "transition_in": "page_turn",
+      "camera": "pan_left",
+      "narration": "Step back and admire how clean a real SparkScript team looks. In just eleven readable lines, we declare a Researcher on a fast model with episodic memory and typed search, plus a Coder on a smart model with semantic memory and sandboxed execution. Beneath them sits one guard line capping steps at six and total budget at one dollar. Then comes the centerpiece: let demo equal team Researcher and Coder, arrow pipeline, Build a tiny lexer. The Researcher gathers crisp facts, the guard verifies the budget, the structured handoff reaches the Coder, and a tested tiny lexer emerges on the other side. Want pure speed instead? Simply swap pipeline for parallel, and independent workers run side by side all at once.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.16
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.54
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.78
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "A Real SparkScript Team",
+          "sub": "Researcher + Coder, Guarded by Design",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "blue",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "lexer_team.spark",
+          "lines": [
+            "agent Researcher {",
+            "  model: \"fast\", memory: episodic,",
+            "  tools: [search], max_steps: 5",
+            "}",
+            "agent Coder {",
+            "  model: \"smart\", memory: semantic,",
+            "  tools: [run_code], max_steps: 6",
+            "}",
+            "guard max_steps <= 6 and budget <= 1.00",
+            "let demo = team [Researcher, Coder]",
+            "  -> pipeline(\"Build a tiny lexer\")"
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.49,
+          "h": 0.45,
+          "highlight_lines": [
+            9,
+            10,
+            11
+          ],
+          "at_frac": 0.12,
+          "effect": "typewriter"
+        },
+        {
+          "type": "box",
+          "label": "Researcher",
+          "sub": "fast + search",
+          "x": 0.58,
+          "y": 0.23,
+          "w": 0.16,
+          "h": 0.12,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "search",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.74,
+          "y1": 0.29,
+          "x2": 0.78,
+          "y2": 0.29,
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.42
+        },
+        {
+          "type": "box",
+          "label": "Guard",
+          "sub": "budget <= $1",
+          "x": 0.78,
+          "y": 0.23,
+          "w": 0.16,
+          "h": 0.12,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "shield",
+          "at_frac": 0.46,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.86,
+          "y1": 0.35,
+          "x2": 0.86,
+          "y2": 0.42,
+          "label": "handoff",
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.52
+        },
+        {
+          "type": "box",
+          "label": "Coder",
+          "sub": "smart + exec",
+          "x": 0.78,
+          "y": 0.42,
+          "w": 0.16,
+          "h": 0.12,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "code",
+          "at_frac": 0.56,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.78,
+          "y1": 0.48,
+          "x2": 0.74,
+          "y2": 0.48,
+          "color": "green",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.62
+        },
+        {
+          "type": "box",
+          "label": "Tiny Lexer",
+          "sub": "tested output",
+          "x": 0.58,
+          "y": 0.42,
+          "w": 0.16,
+          "h": 0.12,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "check",
+          "at_frac": 0.66,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Swap pipeline for parallel to fan out!",
+          "x": 0.58,
+          "y": 0.57,
+          "w": 0.21,
+          "color": "green",
+          "angle": -2,
+          "at_frac": 0.72,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "point",
+          "x": 0.88,
+          "y": 0.63,
+          "scale": 0.74,
+          "speech": "So clean!",
+          "at_frac": 0.76,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "ONE LINE TO ORCHESTRATE, GUARDED BY DESIGN",
+          "x": 0.43,
+          "y": 0.745,
+          "color": "blue",
+          "at_frac": 0.8,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch09_s08",
+      "title": "The Whole Vision & Next: Chapter 10",
+      "theme": "blueprint",
+      "transition_in": "fade",
+      "camera": "zoom_out",
+      "narration": "Take a breath and look across this entire canvas. We began with a blank page and turned raw characters into tokens, syntax trees, and fast bytecode. Then we taught our system to reason, call tools, remember across sessions, and coordinate full teams inside one unified language. Both worlds are now one living blueprint. Yet great engineering never stops the moment a demo works. What happens when an agent loops forever, ignores instructions from untrusted input, or drains your budget overnight? That leads straight into our grand finale, Chapter Ten: Trust and Launch, where we tame failure modes, build real eval suites, inspect every execution trace, and ship SparkScript with real confidence.",
+      "sfx": [
+        {
+          "type": "rise",
+          "at_frac": 0.08
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.36
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.76
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Look How Far We Have Come",
+          "sub": "One Unified Architecture — One Chapter Left",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            {
+              "label": "Ch 1-2",
+              "sub": "Text & Lexer",
+              "color": "gray"
+            },
+            {
+              "label": "Ch 3-4",
+              "sub": "AST & Eval",
+              "color": "blue"
+            },
+            {
+              "label": "Ch 5",
+              "sub": "Bytecode VM",
+              "color": "teal"
+            },
+            {
+              "label": "Ch 6-8",
+              "sub": "Tools & Memory",
+              "color": "violet"
+            },
+            {
+              "label": "Ch 9",
+              "sub": "Native Teams",
+              "color": "amber"
+            },
+            {
+              "label": "Ch 10",
+              "sub": "Trust & Launch",
+              "color": "green"
+            }
+          ],
+          "x": 0.05,
+          "y": 0.23,
+          "w": 0.9,
+          "at_frac": 0.12,
+          "effect": "draw"
+        },
+        {
+          "type": "bullets",
+          "title": "Next: Chapter 10 — Trust & Launch",
+          "items": [
+            "Failure modes: loops, injection & cost",
+            "Hard budgets & human checkpoints",
+            "Eval suites & trace debugging",
+            "Grand finale SparkScript showcase"
+          ],
+          "x": 0.27,
+          "y": 0.41,
+          "w": 0.46,
+          "color": "green",
+          "at_frac": 0.36,
+          "effect": "draw"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "celebrate",
+          "x": 0.13,
+          "y": 0.59,
+          "scale": 0.82,
+          "speech": "Almost there!",
+          "at_frac": 0.52,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "wave",
+          "x": 0.87,
+          "y": 0.59,
+          "scale": 0.82,
+          "speech": "Ready for Ch 10!",
+          "at_frac": 0.6,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "NEXT  ->  CHAPTER 10: TRUST & LAUNCH",
+          "x": 0.5,
+          "y": 0.745,
+          "color": "green",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    }
+  ]
+}

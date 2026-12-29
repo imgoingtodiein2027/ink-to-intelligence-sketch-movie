@@ -1,0 +1,909 @@
+{
+  "chapter": 2,
+  "title": "The Lexer",
+  "subtitle": "Turning Raw Text into Tokens",
+  "act": 1,
+  "mood": "curious",
+  "scenes": [
+    {
+      "id": "ch02_s01",
+      "title": "The Lexer",
+      "theme": "paper",
+      "transition_in": "page_turn",
+      "camera": "zoom_in",
+      "narration": "In Chapter One, we designed SparkScript on paper, a clean little language with guardrails for AI agents. Now it is time to turn ink into working code. Every language begins with one humble first step: reading plain text. Welcome to Chapter Two, The Lexer, where we turn raw characters into crisp, meaningful tokens.",
+      "sfx": [
+        { "type": "page_turn", "at_frac": 0.0 },
+        { "type": "pencil", "at_frac": 0.14 },
+        { "type": "pop", "at_frac": 0.36 },
+        { "type": "aha", "at_frac": 0.66 }
+      ],
+      "elements": [
+        {
+          "type": "title_card",
+          "kicker": "CHAPTER 02  •  ACT I",
+          "title": "The Lexer",
+          "subtitle": "Turning Raw Text into Tokens",
+          "color": "blue",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "wave",
+          "x": 0.10,
+          "y": 0.61,
+          "scale": 0.80,
+          "speech": "Let's lex!",
+          "at_frac": 0.20,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "explain",
+          "x": 0.90,
+          "y": 0.61,
+          "scale": 0.80,
+          "speech": "Tokens next!",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "FROM BLANK PAGE TO TOKEN STREAM",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "teal",
+          "at_frac": 0.65,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s02",
+      "title": "From Raw Characters to Tokens",
+      "theme": "paper",
+      "transition_in": "whoosh",
+      "camera": "pan_right",
+      "narration": "Open any SparkScript file and what does the computer actually see? Not variables. Not agents. Just one long, flat parade of individual characters. Spaces, quotes, digits, letters, and punctuation all jammed together in a single string. Imagine trying to read a novel one isolated letter at a time, memorizing each l, e, and t before noticing the word let. You would lose the plot immediately! Your brain skips straight to whole words, and a lexer does the exact same job for code. Take the line let budget equal zero point five zero. Our lexer sweeps across those characters and bundles them into four tidy, labeled pills: a keyword token for let, an identifier for budget, an equals sign, and a number holding zero point five zero.",
+      "sfx": [
+        { "type": "whoosh", "at_frac": 0.0 },
+        { "type": "pencil", "at_frac": 0.12 },
+        { "type": "zap", "at_frac": 0.28 },
+        { "type": "pop", "at_frac": 0.38 },
+        { "type": "chime", "at_frac": 0.76 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Raw Text Is Just Characters",
+          "sub": "Group letters into meaningful words",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "blue",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Raw Source String",
+          "sub": "l e t   b u d g e t   =   0 . 5 0",
+          "x": 0.06,
+          "y": 0.23,
+          "w": 0.60,
+          "h": 0.12,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "doc",
+          "at_frac": 0.10,
+          "effect": "slide_left"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.36,
+          "y1": 0.35,
+          "x2": 0.36,
+          "y2": 0.45,
+          "label": "lexer groups",
+          "color": "blue",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.26,
+          "effect": "draw"
+        },
+        {
+          "type": "tokens",
+          "items": [
+            { "kind": "LET", "val": "let", "color": "violet" },
+            { "kind": "ID", "val": "budget", "color": "blue" },
+            { "kind": "EQ", "val": "=", "color": "gray" },
+            { "kind": "NUM", "val": "0.50", "color": "teal" }
+          ],
+          "x": 0.06,
+          "y": 0.46,
+          "w": 0.62,
+          "at_frac": 0.37,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Read whole words, not one isolated letter at a time!",
+          "x": 0.71,
+          "y": 0.23,
+          "w": 0.24,
+          "color": "yellow",
+          "angle": 2,
+          "at_frac": 0.48,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "point",
+          "x": 0.86,
+          "y": 0.60,
+          "scale": 0.82,
+          "speech": "Much clearer!",
+          "at_frac": 0.62,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "FIRST STAGE: RAW TEXT -> TOKENS",
+          "x": 0.37,
+          "y": 0.73,
+          "color": "amber",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s03",
+      "title": "Anatomy of a Token",
+      "theme": "blueprint",
+      "transition_in": "iris",
+      "camera": "static",
+      "narration": "So what actually lives inside one of those token pills? In Python, our Token class only needs five compact fields. First is the kind, a clear label like number or identifier. Second is the lexeme, the exact slice of text copied from your source file, such as the characters zero point five zero. Third is the literal, the real value ready for math, like the floating point number zero point five. Fourth and fifth are the line and column numbers where the token began. We will guard those two carefully for error messages later. Along the bottom, notice six signature SparkScript keywords: let, f n, tool, agent, guard, and team. Whenever our lexer spots one of our twenty two reserved keywords, it tags it with its own special kind.",
+      "sfx": [
+        { "type": "whoosh", "at_frac": 0.0 },
+        { "type": "type", "at_frac": 0.12 },
+        { "type": "tick", "at_frac": 0.32 },
+        { "type": "pop", "at_frac": 0.54 },
+        { "type": "aha", "at_frac": 0.74 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Anatomy of a Token",
+          "sub": "Five fields + SparkScript keywords",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "token.py",
+          "lines": [
+            "class Token:",
+            "    kind: str        # e.g. NUMBER",
+            "    lexeme: str      # e.g. \"0.50\"",
+            "    literal: object  # e.g. 0.5",
+            "    line: int        # 1-based row",
+            "    column: int      # 1-based col"
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.43,
+          "h": 0.31,
+          "highlight_lines": [2, 3, 4, 5, 6],
+          "at_frac": 0.08,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.48,
+          "y1": 0.295,
+          "x2": 0.54,
+          "y2": 0.295,
+          "label": "data",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.26,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Sample Token",
+          "sub": "NUMBER | '0.50' | val 0.5",
+          "x": 0.54,
+          "y": 0.23,
+          "w": 0.40,
+          "h": 0.12,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "chip",
+          "at_frac": 0.31,
+          "effect": "slide_right"
+        },
+        {
+          "type": "box",
+          "label": "Source Coordinates",
+          "sub": "line 1, column 14",
+          "x": 0.54,
+          "y": 0.38,
+          "w": 0.40,
+          "h": 0.11,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "search",
+          "at_frac": 0.42,
+          "effect": "slide_right"
+        },
+        {
+          "type": "tokens",
+          "items": [
+            { "kind": "KW", "val": "let", "color": "violet" },
+            { "kind": "KW", "val": "fn", "color": "violet" },
+            { "kind": "KW", "val": "tool", "color": "teal" },
+            { "kind": "KW", "val": "agent", "color": "blue" },
+            { "kind": "KW", "val": "guard", "color": "coral" },
+            { "kind": "KW", "val": "team", "color": "amber" }
+          ],
+          "x": 0.05,
+          "y": 0.57,
+          "w": 0.72,
+          "at_frac": 0.54,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "point",
+          "x": 0.88,
+          "y": 0.64,
+          "scale": 0.74,
+          "speech": "22 total!",
+          "at_frac": 0.64,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "RESERVED KEYWORDS GET UNIQUE TOKEN KINDS",
+          "x": 0.41,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s04",
+      "title": "The Scanning Cursor Loop",
+      "theme": "blueprint",
+      "transition_in": "page_turn",
+      "camera": "pan_left",
+      "narration": "How does our lexer actually walk across the file without getting lost? Picture two little bookmarks sliding across a tape of characters. One bookmark called start marks the beginning of the token we are building right now. The second bookmark called current points to the very next character waiting to be read. Inside our main loop, while we have not reached the end of the file, we snap start up to current and call scan token. Three tiny helper methods power everything. Advance returns the current character and steps forward by one. Peek lets us glance at the current character without consuming it. And peek next looks one extra step ahead. Because current only ever marches forward, our entire lexer finishes in one brisk linear pass.",
+      "sfx": [
+        { "type": "page_turn", "at_frac": 0.0 },
+        { "type": "type", "at_frac": 0.12 },
+        { "type": "tick", "at_frac": 0.28 },
+        { "type": "pop", "at_frac": 0.56 },
+        { "type": "chime", "at_frac": 0.74 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "The Scanning Cursor Loop",
+          "sub": "Two bookmarks march across the source",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "blue",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "lexer.py",
+          "lines": [
+            "while not at_end():",
+            "    start = current",
+            "    scan_token()",
+            "def advance():",
+            "    current += 1",
+            "    return src[current - 1]",
+            "def peek():",
+            "    return src[current] if ok(0) else \"\\0\"",
+            "def peek_next():",
+            "    return src[current+1] if ok(1) else \"\\0\""
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.45,
+          "h": 0.45,
+          "highlight_lines": [2, 4, 7, 9],
+          "at_frac": 0.09,
+          "effect": "typewriter"
+        },
+        {
+          "type": "tokens",
+          "items": [
+            { "kind": "idx 6", "val": "x", "color": "gray" },
+            { "kind": "start", "val": "=", "color": "amber" },
+            { "kind": "curr", "val": "=", "color": "teal" },
+            { "kind": "next", "val": "1", "color": "blue" },
+            { "kind": "idx 10", "val": "0", "color": "gray" }
+          ],
+          "x": 0.53,
+          "y": 0.24,
+          "w": 0.42,
+          "at_frac": 0.26,
+          "effect": "slide_right"
+        },
+        {
+          "type": "box",
+          "label": "start = 7",
+          "sub": "Token begins here",
+          "x": 0.53,
+          "y": 0.39,
+          "w": 0.18,
+          "h": 0.12,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "clock",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.71,
+          "y1": 0.45,
+          "x2": 0.77,
+          "y2": 0.45,
+          "label": "scan",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.41,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "current = 8",
+          "sub": "Next char to read",
+          "x": 0.77,
+          "y": 0.39,
+          "w": 0.18,
+          "h": 0.12,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "eye",
+          "at_frac": 0.45,
+          "effect": "pop"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            { "label": "advance()", "sub": "consume", "color": "blue" },
+            { "label": "peek()", "sub": "look 0", "color": "teal" },
+            { "label": "peek_next()", "sub": "look +1", "color": "violet" }
+          ],
+          "x": 0.53,
+          "y": 0.54,
+          "w": 0.42,
+          "at_frac": 0.56,
+          "effect": "draw"
+        },
+        {
+          "type": "badge",
+          "text": "SINGLE FORWARD PASS: O(N) LINEAR TIME",
+          "x": 0.50,
+          "y": 0.745,
+          "color": "green",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s05",
+      "title": "Maximal Munch: Greedy Matching",
+      "theme": "chalkboard",
+      "transition_in": "eraser",
+      "camera": "zoom_in",
+      "narration": "Here is a classic trap that bites first time language builders. Suppose your lexer sees an equals sign. Should it emit a single equals token, or is another equals sign hiding right next to it? Emit too early, and you split one comparison into two broken tokens! The rule that saves us is maximal munch, or greedy matching. Always grab the longest valid token first. So before settling for single equals, bang, less than, or minus, we call a helper named match. It checks the next character, consumes it only when it matches, and returns true. One extra peek cleanly turns equals equals, bang equals, less than or equal, and arrow into single atomic tokens.",
+      "sfx": [
+        { "type": "whoosh", "at_frac": 0.0 },
+        { "type": "type", "at_frac": 0.12 },
+        { "type": "error", "at_frac": 0.28 },
+        { "type": "aha", "at_frac": 0.42 },
+        { "type": "pop", "at_frac": 0.56 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Maximal Munch: Greedy Matching",
+          "sub": "Always grab the longest valid operator",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "operators.py",
+          "lines": [
+            "def match(expected):",
+            "    if at_end(): return False",
+            "    if src[current] != expected:",
+            "        return False",
+            "    current += 1",
+            "    return True",
+            "",
+            "# When current char is '='",
+            "if match('='): emit(EQUAL_EQUAL)",
+            "else:          emit(EQUAL)"
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.43,
+          "h": 0.45,
+          "highlight_lines": [1, 9, 10],
+          "at_frac": 0.09,
+          "effect": "typewriter"
+        },
+        {
+          "type": "box",
+          "label": "Trap: Check Short First",
+          "sub": "'==' splits into two '=' tokens",
+          "x": 0.55,
+          "y": 0.22,
+          "w": 0.40,
+          "h": 0.12,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "warn",
+          "at_frac": 0.27,
+          "effect": "shake"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.75,
+          "y1": 0.34,
+          "x2": 0.75,
+          "y2": 0.37,
+          "label": "",
+          "color": "green",
+          "style": "solid",
+          "pulse": false,
+          "at_frac": 0.38,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Fix: Check Long First",
+          "sub": "==  !=  <=  ->  before  =  !  <  -",
+          "x": 0.55,
+          "y": 0.37,
+          "w": 0.40,
+          "h": 0.12,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "check",
+          "at_frac": 0.42,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.48,
+          "y1": 0.43,
+          "x2": 0.55,
+          "y2": 0.43,
+          "label": "greedy",
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.48,
+          "effect": "draw"
+        },
+        {
+          "type": "tokens",
+          "items": [
+            { "kind": "EQ_EQ", "val": "==", "color": "teal" },
+            { "kind": "NEQ", "val": "!=", "color": "coral" },
+            { "kind": "LTE", "val": "<=", "color": "amber" },
+            { "kind": "ARROW", "val": "->", "color": "violet" }
+          ],
+          "x": 0.55,
+          "y": 0.53,
+          "w": 0.40,
+          "at_frac": 0.56,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "MAXIMAL MUNCH: ALWAYS MATCH LONGEST FIRST",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s06",
+      "title": "Strings, Numbers, Identifiers & Comments",
+      "theme": "paper",
+      "transition_in": "whoosh",
+      "camera": "pan_right",
+      "narration": "With operators tamed, let us handle everyday literals and comments. Spaces, tabs, and carriage returns carry no meaning in SparkScript, so our lexer skips them. When it spots two slashes in a row, it glides to the newline and ignores the comment. For strings, it reads past the opening quote until the closing quote, stripping both to keep the inner text. For numbers, it gathers digits, and when peek next confirms a digit after a dot, it collects the decimal fraction too, turning zero point two five into a real float. For words, it reads the identifier and checks our keyword dictionary. Guard becomes a guard keyword, while budget stays an identifier.",
+      "sfx": [
+        { "type": "whoosh", "at_frac": 0.0 },
+        { "type": "pop", "at_frac": 0.14 },
+        { "type": "type", "at_frac": 0.30 },
+        { "type": "tick", "at_frac": 0.52 },
+        { "type": "chime", "at_frac": 0.68 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Literals, Identifiers & Comments",
+          "sub": "Skipping noise and tagging real values",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Spaces & //",
+          "sub": "Skip blanks & comments",
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.21,
+          "h": 0.15,
+          "fill": "slate_soft",
+          "color": "gray",
+          "icon": "loop",
+          "at_frac": 0.10,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Strings",
+          "sub": "Read until closing \"",
+          "x": 0.28,
+          "y": 0.22,
+          "w": 0.21,
+          "h": 0.15,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "chat",
+          "at_frac": 0.22,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Numbers",
+          "sub": "Digits + optional '.' digits",
+          "x": 0.51,
+          "y": 0.22,
+          "w": 0.21,
+          "h": 0.15,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "chip",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Identifiers",
+          "sub": "Lookup in KEYWORDS dict",
+          "x": 0.74,
+          "y": 0.22,
+          "w": 0.21,
+          "h": 0.15,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "book",
+          "at_frac": 0.48,
+          "effect": "pop"
+        },
+        {
+          "type": "code",
+          "title": "literals.py",
+          "lines": [
+            "# // line comment -> skip",
+            "if ch == '/' and match('/'):",
+            "    skip_until('\\n')",
+            "# Float 0.25 -> check peek_next()",
+            "while is_digit(peek()): advance()",
+            "if peek() == '.' and is_digit(peek_next()):",
+            "    advance()",
+            "    while is_digit(peek()): advance()",
+            "kind = KEYWORDS.get(text, IDENT)"
+          ],
+          "x": 0.05,
+          "y": 0.40,
+          "w": 0.56,
+          "h": 0.35,
+          "highlight_lines": [2, 6, 9],
+          "at_frac": 0.28,
+          "effect": "typewriter"
+        },
+        {
+          "type": "tokens",
+          "items": [
+            { "kind": "NUM", "val": "0.25", "color": "teal" },
+            { "kind": "STR", "val": "Nova", "color": "green" },
+            { "kind": "GUARD", "val": "guard", "color": "violet" }
+          ],
+          "x": 0.64,
+          "y": 0.42,
+          "w": 0.31,
+          "at_frac": 0.54,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Keyword table turns 'guard' into GUARD, while 'budget' stays IDENT!",
+          "x": 0.64,
+          "y": 0.57,
+          "w": 0.30,
+          "color": "yellow",
+          "angle": 2,
+          "at_frac": 0.66,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s07",
+      "title": "Edge Cases & Friendly Lexer Errors",
+      "theme": "chalkboard",
+      "transition_in": "fade",
+      "camera": "zoom_in",
+      "narration": "Real programmers make typos, so a great lexer stays calm when source text breaks. Consider two sneaky edge cases. First, suppose someone types let name equals quote Nova and forgets the closing quote. Our string loop walks straight into the end of the file, so instead of crashing mysteriously, the lexer flags an unterminated string literal. Second, what if a stray at symbol sneaks into let cost equals at zero point five zero? SparkScript does not use at signs, so our default branch reports an unexpected character. Here is where tracking line and column shines. Every time we cross a newline character, we add one to line and reset column back to one. That lets us draw a sharp caret pointing straight under the mistake, and keep scanning to catch any remaining errors in one pass.",
+      "sfx": [
+        { "type": "pencil", "at_frac": 0.08 },
+        { "type": "error", "at_frac": 0.24 },
+        { "type": "error", "at_frac": 0.42 },
+        { "type": "aha", "at_frac": 0.60 },
+        { "type": "pop", "at_frac": 0.74 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Edge Cases & Friendly Errors",
+          "sub": "Point straight at the exact typo",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "coral",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "broken.spark",
+          "lines": [
+            "1 | let name = \"Nova",
+            "2 | let cost = @0.50",
+            "",
+            "LexerError [line 1, col 12]:",
+            "  Unterminated string literal.",
+            "LexerError [line 2, col 12]:",
+            "  Unexpected character '@'",
+            "  let cost = @0.50",
+            "             ^"
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.48,
+          "h": 0.44,
+          "highlight_lines": [1, 2, 7, 9],
+          "at_frac": 0.09,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.53,
+          "y1": 0.35,
+          "x2": 0.59,
+          "y2": 0.35,
+          "label": "why",
+          "color": "coral",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.25,
+          "effect": "draw"
+        },
+        {
+          "type": "bullets",
+          "title": "Lexer Edge Cases",
+          "items": [
+            "Unterminated string hits EOF",
+            "Unexpected symbols like @",
+            "Reset column = 1 on newline",
+            "Keep scanning for more typos"
+          ],
+          "x": 0.59,
+          "y": 0.22,
+          "w": 0.36,
+          "color": "coral",
+          "at_frac": 0.29,
+          "effect": "slide_right"
+        },
+        {
+          "type": "note",
+          "text": "On '\\n':\nline += 1\ncolumn = 1",
+          "x": 0.59,
+          "y": 0.53,
+          "w": 0.20,
+          "color": "pink",
+          "angle": -2,
+          "at_frac": 0.49,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "warn",
+          "x": 0.89,
+          "y": 0.62,
+          "scale": 0.74,
+          "speech": "Gotcha!",
+          "at_frac": 0.60,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "GOOD ERRORS SAVE HOURS OF DEBUGGING",
+          "x": 0.42,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch02_s08",
+      "title": "Next Stop: The Parser & AST",
+      "theme": "blueprint",
+      "transition_in": "page_turn",
+      "camera": "zoom_out",
+      "narration": "Take a step back and admire what we just built. Give our SparkScript lexer any dot spark file, and in a single fast pass it filters away whitespace and comments, catches typos with crisp coordinates, and hands back a spotless flat stream of tokens ending in end of file. Take the safety rule guard budget less than or equal to one point zero zero. The lexer turns that into five crystal clear pills: guard, budget, less than or equal, one point zero zero, and end. Yet a flat line of tokens still does not know which pieces nest together or which math runs first. Next, in Chapter Three, The Parser and A S T, we will weave those flat tokens into rich, living syntax trees.",
+      "sfx": [
+        { "type": "page_turn", "at_frac": 0.0 },
+        { "type": "rise", "at_frac": 0.14 },
+        { "type": "pop", "at_frac": 0.30 },
+        { "type": "chime", "at_frac": 0.48 },
+        { "type": "aha", "at_frac": 0.76 }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "SparkScript Lexer: Complete!",
+          "sub": "Raw text is now a clean token stream",
+          "x": 0.50,
+          "y": 0.11,
+          "color": "green",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            { "label": "Source", "sub": ".spark text", "color": "gray" },
+            { "label": "Lexer", "sub": "Ch 02 Done!", "color": "green" },
+            { "label": "Tokens", "sub": "Flat stream", "color": "teal" },
+            { "label": "Parser", "sub": "Ch 03 Next!", "color": "amber" },
+            { "label": "AST", "sub": "Code tree", "color": "violet" }
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.90,
+          "at_frac": 0.10,
+          "effect": "draw"
+        },
+        {
+          "type": "tokens",
+          "items": [
+            { "kind": "GUARD", "val": "guard", "color": "coral" },
+            { "kind": "ID", "val": "budget", "color": "blue" },
+            { "kind": "LTE", "val": "<=", "color": "amber" },
+            { "kind": "NUM", "val": "1.00", "color": "teal" },
+            { "kind": "EOF", "val": "end", "color": "gray" }
+          ],
+          "x": 0.05,
+          "y": 0.41,
+          "w": 0.62,
+          "at_frac": 0.28,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Next: Chapter 3",
+          "sub": "Parser builds meaning trees",
+          "x": 0.05,
+          "y": 0.56,
+          "w": 0.30,
+          "h": 0.12,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "tree",
+          "at_frac": 0.48,
+          "effect": "slide_left"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.35,
+          "y1": 0.62,
+          "x2": 0.41,
+          "y2": 0.62,
+          "label": "next",
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.56,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Flat -> Tree",
+          "sub": "Order, nesting & precedence",
+          "x": 0.41,
+          "y": 0.56,
+          "w": 0.26,
+          "h": 0.12,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "layers",
+          "at_frac": 0.60,
+          "effect": "slide_right"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "celebrate",
+          "x": 0.76,
+          "y": 0.59,
+          "scale": 0.72,
+          "speech": "Lexer done!",
+          "at_frac": 0.42,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "wave",
+          "x": 0.91,
+          "y": 0.59,
+          "scale": 0.72,
+          "speech": "Ch 3!",
+          "at_frac": 0.66,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "UP NEXT: CHAPTER 03 — THE PARSER & AST",
+          "x": 0.50,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.78,
+          "effect": "pop"
+        }
+      ]
+    }
+  ]
+}

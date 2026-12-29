@@ -1,0 +1,1166 @@
+{
+  "chapter": 5,
+  "title": "Speed & Bytecode",
+  "subtitle": "Building a Virtual Machine",
+  "act": 2,
+  "mood": "focused",
+  "scenes": [
+    {
+      "id": "ch05_s01",
+      "title": "Speed & Bytecode",
+      "theme": "blueprint",
+      "transition_in": "page_turn",
+      "camera": "zoom_in",
+      "narration": "In the last chapter, SparkScript came alive. Our tree-walking interpreter ran loops, functions, and closures. It worked! There is just one catch. Walking a giant tree of objects gets slow fast. In Chapter Five, we trade that cozy stroll for real engineering speed. It is time to compile SparkScript into bytecode and build a virtual machine.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.14
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.42
+        },
+        {
+          "type": "rise",
+          "at_frac": 0.72
+        }
+      ],
+      "elements": [
+        {
+          "type": "title_card",
+          "kicker": "CHAPTER 05  •  ACT II",
+          "title": "Speed & Bytecode",
+          "subtitle": "Building a Virtual Machine",
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "explain",
+          "x": 0.11,
+          "y": 0.61,
+          "scale": 0.8,
+          "speech": "Time to go fast!",
+          "at_frac": 0.28,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "point",
+          "x": 0.89,
+          "y": 0.61,
+          "scale": 0.8,
+          "speech": "VM online!",
+          "at_frac": 0.45,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "ACT II FINALE: FROM AST TO MACHINE",
+          "x": 0.5,
+          "y": 0.73,
+          "color": "amber",
+          "at_frac": 0.68,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s02",
+      "title": "Why Tree-Walking Hits a Wall",
+      "theme": "chalkboard",
+      "transition_in": "whoosh",
+      "camera": "pan_right",
+      "narration": "So why does a tree-walking interpreter slow down? Picture reading a story where every sentence sits on a sticky note hidden in a different room of your house. You spend more time running between rooms than reading. That is what tree-walking does to your CPU. Each syntax node lives wherever the allocator dropped it, linked by pointers. Stepping to a child node means chasing pointers across scattered memory and missing the fast cache. Plus, the interpreter checks node types and recurses for every tiny plus sign. Reading L1 cache takes about one nanosecond. Waiting on main RAM takes roughly eighty. Packing instructions into one flat byte array lets the CPU glide straight ahead, prefetching bytes before we even ask.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "tick",
+          "at_frac": 0.24
+        },
+        {
+          "type": "error",
+          "at_frac": 0.5
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.74
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Why Tree-Walking Hits a Wall",
+          "sub": "Pointer Chasing vs Flat Byte Arrays",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "coral",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Heap AST Nodes",
+          "sub": "Scattered pointers",
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.21,
+          "h": 0.13,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "tree",
+          "at_frac": 0.1,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.155,
+          "y1": 0.35,
+          "x2": 0.155,
+          "y2": 0.4,
+          "label": "miss",
+          "color": "coral",
+          "style": "dashed",
+          "pulse": true,
+          "at_frac": 0.2,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Cache Stall",
+          "sub": "Waits on main RAM",
+          "x": 0.05,
+          "y": 0.4,
+          "w": 0.21,
+          "h": 0.13,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "clock",
+          "at_frac": 0.28,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Flat Byte Array",
+          "sub": "Contiguous memory",
+          "x": 0.05,
+          "y": 0.57,
+          "w": 0.21,
+          "h": 0.13,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "layers",
+          "at_frac": 0.54,
+          "effect": "slide_left"
+        },
+        {
+          "type": "bars",
+          "title": "Typical Memory Latency",
+          "items": [
+            {
+              "label": "L1 Cache",
+              "value": 0.1,
+              "val_text": "~1 ns",
+              "color": "green"
+            },
+            {
+              "label": "L2 Cache",
+              "value": 0.2,
+              "val_text": "~4 ns",
+              "color": "teal"
+            },
+            {
+              "label": "L3 Cache",
+              "value": 0.36,
+              "val_text": "~15 ns",
+              "color": "amber"
+            },
+            {
+              "label": "Main RAM",
+              "value": 0.92,
+              "val_text": "~80 ns",
+              "color": "coral"
+            }
+          ],
+          "x": 0.3,
+          "y": 0.22,
+          "w": 0.44,
+          "h": 0.45,
+          "at_frac": 0.24,
+          "effect": "draw"
+        },
+        {
+          "type": "note",
+          "text": "CPUs love straight lines: prefetching beats pointer chasing!",
+          "x": 0.76,
+          "y": 0.24,
+          "w": 0.19,
+          "color": "yellow",
+          "angle": -3,
+          "at_frac": 0.62,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "warn",
+          "x": 0.86,
+          "y": 0.58,
+          "scale": 0.78,
+          "speech": "Cache miss!",
+          "at_frac": 0.44,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "KEY IDEA: DATA LAYOUT DRIVES SPEED",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "teal",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s03",
+      "title": "Stack VM vs Register VM",
+      "theme": "blueprint",
+      "transition_in": "eraser",
+      "camera": "static",
+      "narration": "Once code sits in a flat array, we face a classic fork. Should our virtual machine be stack-based or register-based? Picture a stack like a spring-loaded pile of trays. To compute two plus three, we push two, push three, and run op add. It pops both values, adds them, and pushes five on top. No slot numbers needed, so instructions stay compact and the compiler stays simple. Portability stays effortless across different chips, which is why C Python and Java favor this design. A register machine, used by Lua five and JavaScript's V eight Ignition engine, names virtual slots directly, like add R three, R one, R two. Fewer instructions run, though the compiler works harder. For SparkScript, a clean stack machine wins.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.14
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.28
+        },
+        {
+          "type": "type",
+          "at_frac": 0.46
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.72
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Stack VM vs Register VM",
+          "sub": "Two Ways to Hold Math in Flight",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "Stack VM (2 + 3)",
+          "lines": [
+            "OP_CONST 2   ; push 2",
+            "OP_CONST 3   ; push 3",
+            "OP_ADD       ; pop, add, push",
+            "             ; top is now 5"
+          ],
+          "x": 0.04,
+          "y": 0.22,
+          "w": 0.29,
+          "h": 0.27,
+          "highlight_lines": [
+            3
+          ],
+          "at_frac": 0.12,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.33,
+          "y1": 0.35,
+          "x2": 0.4,
+          "y2": 0.35,
+          "label": "push",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.26,
+          "effect": "draw"
+        },
+        {
+          "type": "stack",
+          "title": "Value Stack",
+          "items": [
+            "2",
+            "3",
+            "OP_ADD -> 5"
+          ],
+          "x": 0.4,
+          "y": 0.22,
+          "w": 0.2,
+          "h": 0.44,
+          "color": "teal",
+          "at_frac": 0.22,
+          "effect": "pop"
+        },
+        {
+          "type": "code",
+          "title": "Register VM (2 + 3)",
+          "lines": [
+            "LOAD R1, 2",
+            "LOAD R2, 3",
+            "ADD  R3, R1, R2",
+            "; 1 op, 3 operands"
+          ],
+          "x": 0.65,
+          "y": 0.22,
+          "w": 0.31,
+          "h": 0.27,
+          "highlight_lines": [
+            3
+          ],
+          "at_frac": 0.44,
+          "effect": "typewriter"
+        },
+        {
+          "type": "box",
+          "label": "Stack: Simple",
+          "sub": "CPython • JVM • SparkScript",
+          "x": 0.04,
+          "y": 0.53,
+          "w": 0.29,
+          "h": 0.13,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "stack",
+          "at_frac": 0.34,
+          "effect": "slide_left"
+        },
+        {
+          "type": "box",
+          "label": "Register: Fewer Ops",
+          "sub": "Lua 5+ • V8 Ignition",
+          "x": 0.65,
+          "y": 0.53,
+          "w": 0.31,
+          "h": 0.13,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "chip",
+          "at_frac": 0.58,
+          "effect": "slide_right"
+        },
+        {
+          "type": "badge",
+          "text": "SPARKSCRIPT CHOOSES STACK: TINY & CRYSTAL CLEAR",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.72,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s04",
+      "title": "SparkScript Bytecode Format",
+      "theme": "chalkboard",
+      "transition_in": "page_turn",
+      "camera": "zoom_in",
+      "narration": "Now let us design SparkScript's bytecode format. Each compiled chunk carries two arrays: raw instructions and a constant pool. Whenever your program uses a string like Nova, or a number like one point zero, we store it once inside that pool. The instruction stream only keeps a small integer index pointing back. That keeps our hot loop lean and compact. Meet our core opcodes. Op const pushes a constant. Op load and op store move variables. Op add handles math beside subtract, multiply, divide, and comparisons. Op jump if false steers branches, op call invokes functions, and op halt stops the machine. Best of all, we reserve op agent run, op tool call, and op guard check right beside them for Act Three.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.14
+        },
+        {
+          "type": "type",
+          "at_frac": 0.38
+        },
+        {
+          "type": "zap",
+          "at_frac": 0.6
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.74
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "SparkScript Bytecode Format",
+          "sub": "Opcodes + Constant Pool = Compact Chunk",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "tokens",
+          "items": [
+            {
+              "kind": "0x01",
+              "val": "OP_CONST 0",
+              "color": "amber"
+            },
+            {
+              "kind": "0x03",
+              "val": "OP_STORE 1",
+              "color": "blue"
+            },
+            {
+              "kind": "0x02",
+              "val": "OP_LOAD 1",
+              "color": "teal"
+            },
+            {
+              "kind": "0x04",
+              "val": "OP_ADD",
+              "color": "green"
+            },
+            {
+              "kind": "0x12",
+              "val": "OP_HALT",
+              "color": "coral"
+            }
+          ],
+          "x": 0.05,
+          "y": 0.19,
+          "w": 0.9,
+          "at_frac": 0.12,
+          "effect": "pop"
+        },
+        {
+          "type": "bullets",
+          "title": "Core Opcodes",
+          "items": [
+            "OP_CONST -> push literal",
+            "OP_LOAD / OP_STORE -> vars",
+            "OP_ADD -> pop two, push sum",
+            "OP_JUMP_IF_FALSE -> branch",
+            "OP_CALL -> invoke function",
+            "OP_AGENT_RUN & OP_HALT"
+          ],
+          "x": 0.05,
+          "y": 0.36,
+          "w": 0.37,
+          "color": "blue",
+          "at_frac": 0.24,
+          "effect": "slide_left"
+        },
+        {
+          "type": "code",
+          "title": "Constant Pool (pool[])",
+          "lines": [
+            "0: \"Nova\"         // string",
+            "1: 1.0            // version",
+            "2: \"Researcher\"   // agent",
+            "3: \"Pratt notes\"  // prompt",
+            "4: 6              // max_steps"
+          ],
+          "x": 0.45,
+          "y": 0.36,
+          "w": 0.35,
+          "h": 0.29,
+          "highlight_lines": [
+            1,
+            3
+          ],
+          "at_frac": 0.38,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.48,
+          "y1": 0.355,
+          "x2": 0.18,
+          "y2": 0.305,
+          "label": "pool[0]",
+          "color": "amber",
+          "style": "dashed",
+          "pulse": true,
+          "at_frac": 0.48,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Chunk",
+          "sub": "pool[] + code[]",
+          "x": 0.82,
+          "y": 0.36,
+          "w": 0.14,
+          "h": 0.12,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "doc",
+          "at_frac": 0.54,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "explain",
+          "x": 0.89,
+          "y": 0.6,
+          "scale": 0.76,
+          "speech": "My opcode!",
+          "at_frac": 0.62,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "ONLY TINY INDEXES INSIDE THE HOT LOOP",
+          "x": 0.46,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.72,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s05",
+      "title": "Compiling AST & Jump Patching",
+      "theme": "blueprint",
+      "transition_in": "whoosh",
+      "camera": "pan_left",
+      "narration": "How do we turn an abstract syntax tree into these flat bytes? We walk the tree once and emit instructions instead of values. Math is easy. Branches and loops are the clever twist. Imagine compiling an if statement. We emit op jump if false to skip the block when the condition fails. One problem: we have not compiled the body yet, so we do not know the target address. The trick is called jump patching. It is like writing see page blank in a notebook, finishing the section, then flipping back to fill in the real page. We emit a placeholder zero, save its slot, compile the body, and overwrite it with the real offset. An else block adds one more patch, and while loops jump backward.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.14
+        },
+        {
+          "type": "pencil",
+          "at_frac": 0.36
+        },
+        {
+          "type": "tick",
+          "at_frac": 0.52
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.74
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Compiling AST & Jump Patching",
+          "sub": "Emit Placeholder, Compile Body, Backpatch",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "blue",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "if ready { print(\"Go!\") }",
+          "lines": [
+            "00: OP_LOAD 0       ; ready",
+            "01: OP_JUMP_IF_FALSE ??",
+            "02: OP_CONST 1      ; \"Go!\"",
+            "03: OP_PRINT",
+            "04: ; <-- patch target = 04",
+            "05: OP_HALT"
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.43,
+          "h": 0.31,
+          "highlight_lines": [
+            2,
+            5
+          ],
+          "at_frac": 0.12,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.48,
+          "y1": 0.35,
+          "x2": 0.56,
+          "y2": 0.35,
+          "label": "compile",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.28,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "patch_jump(slot)",
+          "lines": [
+            "slot = emit(JUMP_IF_FALSE, 0)",
+            "compile(then_branch)",
+            "target = len(code)",
+            "code[slot + 1] = target",
+            "; ?? becomes 04!"
+          ],
+          "x": 0.56,
+          "y": 0.22,
+          "w": 0.39,
+          "h": 0.28,
+          "highlight_lines": [
+            1,
+            4
+          ],
+          "at_frac": 0.36,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.75,
+          "y1": 0.5,
+          "x2": 0.75,
+          "y2": 0.56,
+          "label": "",
+          "color": "amber",
+          "style": "dashed",
+          "pulse": true,
+          "at_frac": 0.5,
+          "effect": "draw"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            {
+              "label": "1. Reserve",
+              "sub": "emit ??",
+              "color": "amber"
+            },
+            {
+              "label": "2. Compile",
+              "sub": "body bytes",
+              "color": "blue"
+            },
+            {
+              "label": "3. Backpatch",
+              "sub": "write 04",
+              "color": "green"
+            },
+            {
+              "label": "4. Loop Back",
+              "sub": "while jump",
+              "color": "violet"
+            }
+          ],
+          "x": 0.05,
+          "y": 0.56,
+          "w": 0.71,
+          "at_frac": 0.44,
+          "effect": "draw"
+        },
+        {
+          "type": "note",
+          "text": "Like writing 'see page ___' and filling it in later!",
+          "x": 0.78,
+          "y": 0.54,
+          "w": 0.18,
+          "color": "green",
+          "angle": -2,
+          "at_frac": 0.62,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "TWO LINES UNLOCK IF, ELSE & WHILE",
+          "x": 0.44,
+          "y": 0.74,
+          "color": "teal",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s06",
+      "title": "Fetch • Decode • Execute",
+      "theme": "chalkboard",
+      "transition_in": "iris",
+      "camera": "zoom_in",
+      "narration": "With bytecode ready, we need the engine that drives it. Meet the fetch, decode, execute loop, the heartbeat of our virtual machine. It holds just three pieces of state: the code array, a value stack, and an instruction pointer, or I P, starting at zero. Each cycle, it fetches the byte at I P and bumps it forward by one. Next, it decodes which opcode arrived. Finally, it executes the rule. Op const pushes from the pool. Op add pops two numbers, adds them, and pushes the sum. Watch your pop order on subtraction, though. The right value leaves first, then the left. Because the code is flat and the pointer is a plain integer, execution flies until op halt returns the top answer.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.18
+        },
+        {
+          "type": "tick",
+          "at_frac": 0.38
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.56
+        },
+        {
+          "type": "zap",
+          "at_frac": 0.72
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Fetch • Decode • Execute",
+          "sub": "The Heartbeat of SparkScript's VM",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "IP = 0",
+          "sub": "Next bytecode index",
+          "x": 0.05,
+          "y": 0.21,
+          "w": 0.17,
+          "h": 0.12,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "terminal",
+          "at_frac": 0.1,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.22,
+          "y1": 0.27,
+          "x2": 0.26,
+          "y2": 0.27,
+          "label": "",
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.16,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "vm_run(code, pool)",
+          "lines": [
+            "ip = 0; stack = []",
+            "while true:",
+            "  op = code[ip]; ip += 1",
+            "  match op:",
+            "    OP_CONST: push(pool[arg])",
+            "    OP_ADD:   b=pop(); a=pop()",
+            "              push(a + b)",
+            "    OP_JUMP_IF_FALSE: if !pop()",
+            "              ip = target",
+            "    OP_HALT:  return pop()"
+          ],
+          "x": 0.26,
+          "y": 0.21,
+          "w": 0.44,
+          "h": 0.46,
+          "highlight_lines": [
+            3,
+            6,
+            10
+          ],
+          "at_frac": 0.18,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.7,
+          "y1": 0.43,
+          "x2": 0.74,
+          "y2": 0.43,
+          "label": "",
+          "color": "green",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.42,
+          "effect": "draw"
+        },
+        {
+          "type": "stack",
+          "title": "VM Stack",
+          "items": [
+            "10 (a)",
+            "5 (b)",
+            "OP_ADD -> 15",
+            "OP_HALT"
+          ],
+          "x": 0.74,
+          "y": 0.21,
+          "w": 0.21,
+          "h": 0.45,
+          "color": "green",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Pop order matters: b first, then a for a - b!",
+          "x": 0.05,
+          "y": 0.39,
+          "w": 0.19,
+          "color": "pink",
+          "angle": -3,
+          "at_frac": 0.56,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "ONE TIGHT LOOP RUNS ANY SPARKSCRIPT PROGRAM",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "green",
+          "at_frac": 0.72,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s07",
+      "title": "Garbage Collection & Type Checks",
+      "theme": "blueprint",
+      "transition_in": "eraser",
+      "camera": "pan_right",
+      "narration": "Before SparkScript powers real workloads, let us add two safety nets. First, automatic memory cleanup. Programs create strings, lists, and objects nonstop. A mark and sweep garbage collector cleans up in three calm steps. Begin at roots you still need, like the stack and globals. Mark every object reachable from them. Then sweep the heap and free everything unmarked, even tangled cycles nobody uses anymore. Second, lightweight static checks. Remember our tool signature where query expects a string and returns a string? Checking those types right after parsing catches silly mistakes before the virtual machine runs a single byte. Hand a number where a search query belongs, and SparkScript stops politely at compile time instead of crashing mid-run.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "tick",
+          "at_frac": 0.26
+        },
+        {
+          "type": "error",
+          "at_frac": 0.44
+        },
+        {
+          "type": "type",
+          "at_frac": 0.56
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.74
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Garbage Collection & Type Checks",
+          "sub": "Clean Memory + Early Safety Before Run",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "violet",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            {
+              "label": "1. Roots",
+              "sub": "stack & globals",
+              "color": "blue"
+            },
+            {
+              "label": "2. Mark",
+              "sub": "trace reachable",
+              "color": "teal"
+            },
+            {
+              "label": "3. Sweep",
+              "sub": "free unmarked",
+              "color": "coral"
+            }
+          ],
+          "x": 0.05,
+          "y": 0.21,
+          "w": 0.56,
+          "at_frac": 0.1,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Live Object",
+          "sub": "marked alive",
+          "x": 0.05,
+          "y": 0.44,
+          "w": 0.16,
+          "h": 0.13,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "check",
+          "at_frac": 0.24,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.21,
+          "y1": 0.505,
+          "x2": 0.25,
+          "y2": 0.505,
+          "label": "",
+          "color": "green",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.3,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Child Data",
+          "sub": "marked alive",
+          "x": 0.25,
+          "y": 0.44,
+          "w": 0.16,
+          "h": 0.13,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "check",
+          "at_frac": 0.35,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Orphan Junk",
+          "sub": "swept & freed",
+          "x": 0.45,
+          "y": 0.44,
+          "w": 0.16,
+          "h": 0.13,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "warn",
+          "at_frac": 0.44,
+          "effect": "shake"
+        },
+        {
+          "type": "code",
+          "title": "Static Check Before Run",
+          "lines": [
+            "tool search(query: string)",
+            "  -> string {",
+            "  return web_lookup(query)",
+            "}",
+            "// search(42) -> TYPE ERROR",
+            "// Caught before VM starts!"
+          ],
+          "x": 0.64,
+          "y": 0.21,
+          "w": 0.32,
+          "h": 0.31,
+          "highlight_lines": [
+            1,
+            5
+          ],
+          "at_frac": 0.52,
+          "effect": "typewriter"
+        },
+        {
+          "type": "note",
+          "text": "Type checks run once before bytecode executes!",
+          "x": 0.65,
+          "y": 0.56,
+          "w": 0.3,
+          "color": "yellow",
+          "angle": 1,
+          "at_frac": 0.64,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "NO LEAKS • NO SURPRISE TYPE CRASHES",
+          "x": 0.34,
+          "y": 0.72,
+          "color": "violet",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch05_s08",
+      "title": "Act II Complete: SparkScript Lives",
+      "theme": "sunset_paper",
+      "transition_in": "page_turn",
+      "camera": "zoom_out",
+      "narration": "Step back and admire what you built across Acts One and Two. Raw text enters our lexer and becomes tokens. Our parser shapes them into an abstract syntax tree. Our compiler flattens that tree into lean bytecode with jump patching and type checks. And our virtual machine races through it with automatic garbage collection. Every layer works together in harmony, transparent from the very first character all the way to op halt. SparkScript is no longer ink on paper. It is a fast, deterministic coding language with agent opcodes baked into its bones. Still, a language alone only follows instructions we write. What if software could reason, plan, and call tools itself? Turn the page. Act Three opens next: Meet the AI Agent.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.14
+        },
+        {
+          "type": "rise",
+          "at_frac": 0.46
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.62
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.76
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Act II Complete: SparkScript Lives!",
+          "sub": "From Blank Page to Fast Virtual Machine",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            {
+              "label": "Source",
+              "sub": ".spark",
+              "color": "gray"
+            },
+            {
+              "label": "Lexer",
+              "sub": "Tokens",
+              "color": "blue"
+            },
+            {
+              "label": "Parser",
+              "sub": "AST",
+              "color": "teal"
+            },
+            {
+              "label": "Compiler",
+              "sub": "Bytecode",
+              "color": "amber"
+            },
+            {
+              "label": "VM + GC",
+              "sub": "Fast Run",
+              "color": "green"
+            }
+          ],
+          "x": 0.05,
+          "y": 0.23,
+          "w": 0.9,
+          "at_frac": 0.1,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Deterministic Core",
+          "sub": "Fast • Typed • Safe",
+          "x": 0.22,
+          "y": 0.44,
+          "w": 0.23,
+          "h": 0.14,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "shield",
+          "at_frac": 0.3,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.45,
+          "y1": 0.51,
+          "x2": 0.55,
+          "y2": 0.51,
+          "label": "Act III",
+          "color": "amber",
+          "style": "curved",
+          "pulse": true,
+          "at_frac": 0.46,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Next: Ch 06",
+          "sub": "Meet the AI Agent",
+          "x": 0.55,
+          "y": 0.44,
+          "w": 0.23,
+          "h": 0.14,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "bot",
+          "at_frac": 0.54,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "celebrate",
+          "x": 0.11,
+          "y": 0.6,
+          "scale": 0.8,
+          "speech": "We built a VM!",
+          "at_frac": 0.38,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "wave",
+          "x": 0.89,
+          "y": 0.6,
+          "scale": 0.8,
+          "speech": "Ready to think!",
+          "at_frac": 0.62,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "UP NEXT: ACT III — CHAPTER 06: MEET THE AI AGENT",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    }
+  ]
+}

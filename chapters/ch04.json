@@ -1,0 +1,1118 @@
+{
+  "chapter": 4,
+  "title": "Bringing Code to Life",
+  "subtitle": "The Tree-Walking Interpreter",
+  "act": 2,
+  "mood": "focused",
+  "scenes": [
+    {
+      "id": "ch04_s01",
+      "title": "From Silent Tree to Live Code",
+      "theme": "sunset_paper",
+      "transition_in": "page_turn",
+      "camera": "zoom_in",
+      "narration": "In the last chapter, our parser turned messy source text into a neat abstract syntax tree. On paper, it looks gorgeous, yet nothing has actually happened yet. A recipe cannot bake itself, and a tree cannot run on its own. Now, in Chapter Four, we build the tree-walking interpreter that brings SparkScript to life.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pencil",
+          "at_frac": 0.16
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.72
+        }
+      ],
+      "elements": [
+        {
+          "type": "title_card",
+          "kicker": "CHAPTER 04  •  ACT II",
+          "title": "Bringing Code to Life",
+          "subtitle": "The Tree-Walking Interpreter",
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "wave",
+          "x": 0.13,
+          "y": 0.59,
+          "scale": 0.88,
+          "speech": "Let's run it!",
+          "at_frac": 0.24,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "explain",
+          "x": 0.87,
+          "y": 0.59,
+          "scale": 0.86,
+          "speech": "AST ready!",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "FROM SILENT TREE TO LIVE EXECUTION",
+          "x": 0.5,
+          "y": 0.73,
+          "color": "teal",
+          "at_frac": 0.64,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s02",
+      "title": "Walking the Tree Bottom-Up",
+      "theme": "paper",
+      "transition_in": "whoosh",
+      "camera": "pan_left",
+      "narration": "Start with a simple expression: two plus three, all times four. When you read it left to right, it feels flat, yet the parser already bent it into a tree. Multiplication sits at the root, the plus sign waits on the left branch, and four sits on the right. To evaluate this tree, our interpreter uses a strategy called post-order traversal. Think of it like cooking: you chop the vegetables before you simmer the soup. So our eval node function visits the left child and the right child first, grabbing two and three, adding them to get five, and only then handing five up to the multiply node. Multiply five by four, and the root hands back twenty. Children always finish before their parent.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pencil",
+          "at_frac": 0.14
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.42
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.72
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Post-Order Evaluation",
+          "sub": "(2 + 3) * 4  ->  Children Before Parent",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "blue",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "tree",
+          "nodes": [
+            {
+              "id": "mul",
+              "label": "*",
+              "x": 0.28,
+              "y": 0.27,
+              "color": "coral"
+            },
+            {
+              "id": "add",
+              "label": "+",
+              "x": 0.19,
+              "y": 0.43,
+              "color": "amber"
+            },
+            {
+              "id": "n4",
+              "label": "4",
+              "x": 0.37,
+              "y": 0.43,
+              "color": "teal"
+            },
+            {
+              "id": "n2",
+              "label": "2",
+              "x": 0.12,
+              "y": 0.59,
+              "color": "blue"
+            },
+            {
+              "id": "n3",
+              "label": "3",
+              "x": 0.26,
+              "y": 0.59,
+              "color": "blue"
+            }
+          ],
+          "edges": [
+            [
+              "mul",
+              "add"
+            ],
+            [
+              "mul",
+              "n4"
+            ],
+            [
+              "add",
+              "n2"
+            ],
+            [
+              "add",
+              "n3"
+            ]
+          ],
+          "at_frac": 0.1,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "interpreter.py",
+          "lines": [
+            "def eval_node(node, env):",
+            "  if node.kind == \"NUM\":",
+            "    return node.value",
+            "  if node.kind == \"BINOP\":",
+            "    left = eval_node(node.left, env)",
+            "    right = eval_node(node.right, env)",
+            "    return apply_op(node.op, left, right)"
+          ],
+          "x": 0.53,
+          "y": 0.21,
+          "w": 0.42,
+          "h": 0.32,
+          "highlight_lines": [
+            5,
+            6,
+            7
+          ],
+          "at_frac": 0.18,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.08,
+          "y1": 0.56,
+          "x2": 0.14,
+          "y2": 0.43,
+          "label": "1. 2+3=5",
+          "color": "amber",
+          "style": "curved",
+          "pulse": true,
+          "at_frac": 0.32
+        },
+        {
+          "type": "arrow",
+          "x1": 0.19,
+          "y1": 0.38,
+          "x2": 0.24,
+          "y2": 0.29,
+          "label": "2. 5*4",
+          "color": "coral",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.46
+        },
+        {
+          "type": "box",
+          "label": "= 20",
+          "sub": "Returned!",
+          "x": 0.37,
+          "y": 0.21,
+          "w": 0.13,
+          "h": 0.12,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "check",
+          "at_frac": 0.56,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Post-order: left child, right child, THEN combine!",
+          "x": 0.53,
+          "y": 0.58,
+          "w": 0.25,
+          "color": "yellow",
+          "angle": -2,
+          "at_frac": 0.64,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "point",
+          "x": 0.89,
+          "y": 0.64,
+          "scale": 0.72,
+          "speech": "Bottom up!",
+          "at_frac": 0.38,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "POST-ORDER = BOTTOM-UP",
+          "x": 0.28,
+          "y": 0.73,
+          "color": "amber",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s03",
+      "title": "Representing Runtime Values",
+      "theme": "chalkboard",
+      "transition_in": "fade",
+      "camera": "pan_right",
+      "narration": "Of course, a real coding language needs far more than plain numbers. Inside our interpreter, every SparkScript value maps cleanly to a value inside our host language, Python. Numbers like one point zero and forty two become floating-point numbers. Strings like Nova become text objects. Booleans stay true or false, lists become Python lists, maps become dictionaries, and null maps straight to None. Because SparkScript is dynamically typed, values carry their own type tags, while any variable name can hold any kind of value. That design also unlocks a crisp truthiness rule. In SparkScript, only false and null count as falsy. Zero and empty strings stay truthy, sparing us sneaky bugs where missing data silently masquerades as zero or an empty answer.",
+      "sfx": [
+        {
+          "type": "pencil",
+          "at_frac": 0.08
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.26
+        },
+        {
+          "type": "type",
+          "at_frac": 0.56
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.76
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "SparkScript Runtime Values",
+          "sub": "Dynamic Types & Predictable Truthiness",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Numbers & Strings",
+          "sub": "42 -> float | \"Nova\" -> str",
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.28,
+          "h": 0.16,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "chip",
+          "at_frac": 0.12,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Booleans & Null",
+          "sub": "true / false | null -> None",
+          "x": 0.36,
+          "y": 0.22,
+          "w": 0.28,
+          "h": 0.16,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "check",
+          "at_frac": 0.24,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Lists & Maps",
+          "sub": "[\"lex\"] -> list | {k: v} -> dict",
+          "x": 0.67,
+          "y": 0.22,
+          "w": 0.28,
+          "h": 0.16,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "layers",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "code",
+          "title": "values.py",
+          "lines": [
+            "def is_truthy(val):",
+            "  if val is None or val is False:",
+            "    return False",
+            "  return True"
+          ],
+          "x": 0.05,
+          "y": 0.43,
+          "w": 0.44,
+          "h": 0.24,
+          "highlight_lines": [
+            2
+          ],
+          "at_frac": 0.48,
+          "effect": "typewriter"
+        },
+        {
+          "type": "bullets",
+          "title": "Truthiness Rule",
+          "items": [
+            "Only false is falsy",
+            "Only null is falsy",
+            "0 and \"\" are truthy",
+            "No sneaky coercions"
+          ],
+          "x": 0.52,
+          "y": 0.43,
+          "w": 0.28,
+          "color": "coral",
+          "at_frac": 0.58,
+          "effect": "slide_right"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "think",
+          "x": 0.89,
+          "y": 0.57,
+          "scale": 0.78,
+          "speech": "Zero is truthy!",
+          "at_frac": 0.68,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "VALUES CARRY THEIR OWN TYPE TAG",
+          "x": 0.5,
+          "y": 0.73,
+          "color": "amber",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s04",
+      "title": "Environments & Lexical Scope",
+      "theme": "paper",
+      "transition_in": "eraser",
+      "camera": "static",
+      "narration": "Next, where do variables actually live? Inside an environment, which is simply a hash map pairing variable names with their current values. The real magic appears when we give every environment a pointer to its parent. Global variables rest at the root, with no parent above them. Whenever a function or block starts, we create a brand new child map that links right back to the room outside it. Looking up a variable means checking the current map first, then walking outward along parent pointers until we spot a match. If that walk ends empty-handed, the name was never defined. Otherwise, shadowing stays effortless: declaring name equals Guest inside an if block adds a fresh local entry, so printing name outside still reveals Nova, completely untouched.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pencil",
+          "at_frac": 0.16
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.36
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.68
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Environments & Lexical Scope",
+          "sub": "A Chain of Hash Maps with Parent Pointers",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "violet",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Global Env",
+          "sub": "name=\"Nova\" | parent: null",
+          "x": 0.05,
+          "y": 0.24,
+          "w": 0.23,
+          "h": 0.17,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "db",
+          "at_frac": 0.12,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Function Env",
+          "sub": "who=\"Nova\"",
+          "x": 0.38,
+          "y": 0.24,
+          "w": 0.22,
+          "h": 0.17,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "layers",
+          "at_frac": 0.24,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Block Env",
+          "sub": "name=\"Guest\" (shadow)",
+          "x": 0.7,
+          "y": 0.24,
+          "w": 0.24,
+          "h": 0.17,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "lock",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.7,
+          "y1": 0.325,
+          "x2": 0.6,
+          "y2": 0.325,
+          "label": "parent",
+          "color": "coral",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.42
+        },
+        {
+          "type": "arrow",
+          "x1": 0.38,
+          "y1": 0.325,
+          "x2": 0.28,
+          "y2": 0.325,
+          "label": "parent",
+          "color": "coral",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.48
+        },
+        {
+          "type": "code",
+          "title": "scope.spark",
+          "lines": [
+            "let name = \"Nova\"",
+            "if true {",
+            "  let name = \"Guest\"  // shadow",
+            "  print(name)         // Guest",
+            "}",
+            "print(name)           // Nova!"
+          ],
+          "x": 0.05,
+          "y": 0.47,
+          "w": 0.43,
+          "h": 0.25,
+          "highlight_lines": [
+            3,
+            6
+          ],
+          "at_frac": 0.52,
+          "effect": "typewriter"
+        },
+        {
+          "type": "note",
+          "text": "Shadowing hides outer vars without erasing them!",
+          "x": 0.53,
+          "y": 0.52,
+          "w": 0.25,
+          "color": "green",
+          "angle": 2,
+          "at_frac": 0.62,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "explain",
+          "x": 0.88,
+          "y": 0.59,
+          "scale": 0.8,
+          "speech": "Walk outward!",
+          "at_frac": 0.3,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s05",
+      "title": "Functions & the Call Stack",
+      "theme": "chalkboard",
+      "transition_in": "whoosh",
+      "camera": "zoom_out",
+      "narration": "Now let's call a function. Remember greet from our SparkScript tour, which takes a parameter called who? When the interpreter hits greet of Nova, it pauses the caller and pushes a brand new frame onto the call stack. That frame gets its own fresh environment, binding the parameter who to the string Nova. Then the interpreter walks the function body statement by statement. Notice that return statement tucked inside the if check. Returning early cannot just slip out of one block. It has to unwind cleanly all the way back to the caller. So our interpreter raises a lightweight return signal object, catches it at the function boundary, pops the frame, and hands Hello, Nova! straight back, keeping recursive calls neatly separated.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.14
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.34
+        },
+        {
+          "type": "zap",
+          "at_frac": 0.62
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Functions & the Call Stack",
+          "sub": "Fresh Frame Per Call, Unwind on Return",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "greet.spark",
+          "lines": [
+            "fn greet(who) {",
+            "  if who == \"\" {",
+            "    return \"Hello, stranger!\"",
+            "  }",
+            "  return \"Hello, \" + who + \"!\"",
+            "}",
+            "let msg = greet(\"Nova\")",
+            "print(msg)"
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.42,
+          "h": 0.36,
+          "highlight_lines": [
+            1,
+            5,
+            7
+          ],
+          "at_frac": 0.1,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.47,
+          "y1": 0.43,
+          "x2": 0.56,
+          "y2": 0.43,
+          "label": "push",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.28
+        },
+        {
+          "type": "stack",
+          "title": "Call Stack",
+          "items": [
+            "Global: msg = ?",
+            "greet(who=\"Nova\")",
+            "return \"Hello, Nova!\""
+          ],
+          "x": 0.57,
+          "y": 0.22,
+          "w": 0.24,
+          "h": 0.42,
+          "color": "teal",
+          "at_frac": 0.24,
+          "effect": "slide_right"
+        },
+        {
+          "type": "box",
+          "label": "ReturnSignal",
+          "sub": "Unwinds nested blocks",
+          "x": 0.05,
+          "y": 0.61,
+          "w": 0.24,
+          "h": 0.13,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "rocket",
+          "at_frac": 0.54,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Early return pops out of any if or loop cleanly!",
+          "x": 0.31,
+          "y": 0.59,
+          "w": 0.21,
+          "color": "pink",
+          "angle": -2,
+          "at_frac": 0.64,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "explain",
+          "x": 0.89,
+          "y": 0.58,
+          "scale": 0.76,
+          "speech": "Pop!",
+          "at_frac": 0.44,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "ONE CALL = ONE FRAME",
+          "x": 0.73,
+          "y": 0.73,
+          "color": "amber",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s06",
+      "title": "Closures: Memory Inside Functions",
+      "theme": "sunset_paper",
+      "transition_in": "iris",
+      "camera": "zoom_in",
+      "narration": "Here is where lexical scope unlocks one of programming's coolest superpowers: closures. Imagine a factory function called make counter. Inside, it declares count starting at zero, defines a small nested function called inc that adds one to count, and returns inc. Hold on. Once make counter finishes, shouldn't its local frame vanish into thin air? Not when we capture a closure. Instead of returning bare code, our interpreter bundles the function together with a link to the exact environment where it was born. Picture a tiny backpack carrying count around wherever it goes. Later, each call to tick opens that backpack, bumps count to one, then two. Two separate counters never collide, powering retry trackers and private tool state with zero global clutter.",
+      "sfx": [
+        {
+          "type": "pop",
+          "at_frac": 0.08
+        },
+        {
+          "type": "type",
+          "at_frac": 0.16
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.5
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.74
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Closures: Functions With Memory",
+          "sub": "A Function + The Room Where It Was Born",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "coral",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "closure.spark",
+          "lines": [
+            "fn make_counter() {",
+            "  let count = 0",
+            "  fn inc() {",
+            "    count = count + 1",
+            "    return count",
+            "  }",
+            "  return inc",
+            "}",
+            "let tick = make_counter()",
+            "print(tick())  // 1, then 2"
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.43,
+          "h": 0.42,
+          "highlight_lines": [
+            2,
+            3,
+            7,
+            10
+          ],
+          "at_frac": 0.1,
+          "effect": "typewriter"
+        },
+        {
+          "type": "box",
+          "label": "tick (fn)",
+          "sub": "body: inc()",
+          "x": 0.52,
+          "y": 0.23,
+          "w": 0.17,
+          "h": 0.16,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "code",
+          "at_frac": 0.3,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.69,
+          "y1": 0.31,
+          "x2": 0.77,
+          "y2": 0.31,
+          "label": "saves",
+          "color": "coral",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.38
+        },
+        {
+          "type": "box",
+          "label": "Saved Env",
+          "sub": "count = 0 -> 1 -> 2",
+          "x": 0.77,
+          "y": 0.23,
+          "w": 0.18,
+          "h": 0.16,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "lock",
+          "at_frac": 0.44,
+          "effect": "pop"
+        },
+        {
+          "type": "bullets",
+          "title": "Why It Matters",
+          "items": [
+            "Survives outer return",
+            "Counters stay isolated",
+            "No global variable mess",
+            "Private state for tools"
+          ],
+          "x": 0.52,
+          "y": 0.44,
+          "w": 0.29,
+          "color": "teal",
+          "at_frac": 0.54,
+          "effect": "slide_right"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "celebrate",
+          "x": 0.89,
+          "y": 0.58,
+          "scale": 0.8,
+          "speech": "It remembers!",
+          "at_frac": 0.64,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "CLOSURE = FUNCTION + CAPTURED ENV",
+          "x": 0.5,
+          "y": 0.73,
+          "color": "coral",
+          "at_frac": 0.72,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s07",
+      "title": "Control Flow & Friendly Errors",
+      "theme": "chalkboard",
+      "transition_in": "page_turn",
+      "camera": "pan_right",
+      "narration": "With values, scopes, and calls in place, control flow snaps together smoothly. An if statement tests its condition using our truthiness check and runs only the winning branch. While repeats its body as long as the condition stays truthy, and for t in topics binds t to each item in turn. The logical operators and, as well as or, use short-circuit evaluation, so once the left side settles the result, the right side never even runs. Checking ready before dividing keeps guard expressions both fast and safe. Finally, real programs hit bugs like dividing by zero or undefined variables. Instead of crashing cryptically, our interpreter throws a friendly runtime error with the exact line number and a clear stack trace showing every call.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.14
+        },
+        {
+          "type": "error",
+          "at_frac": 0.52
+        },
+        {
+          "type": "tick",
+          "at_frac": 0.68
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Control Flow & Safe Errors",
+          "sub": "Loops, Short-Circuit Logic & Stack Traces",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "coral",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "control.spark",
+          "lines": [
+            "let topics = [\"lex\", \"parse\", \"ai\"]",
+            "for t in topics {",
+            "  print(\"Learning: \" + t)",
+            "}",
+            "if ready and count > 0 {",
+            "  print(total / count)",
+            "}"
+          ],
+          "x": 0.05,
+          "y": 0.21,
+          "w": 0.44,
+          "h": 0.24,
+          "highlight_lines": [
+            2,
+            5,
+            6
+          ],
+          "at_frac": 0.1,
+          "effect": "typewriter"
+        },
+        {
+          "type": "bullets",
+          "title": "How Control Evaluates",
+          "items": [
+            "if / else picks one branch",
+            "while loops until falsy",
+            "for t in topics binds each",
+            "and / or short-circuit early"
+          ],
+          "x": 0.05,
+          "y": 0.465,
+          "w": 0.44,
+          "color": "teal",
+          "at_frac": 0.28,
+          "effect": "slide_left"
+        },
+        {
+          "type": "box",
+          "label": "Runtime Error Caught!",
+          "sub": "Division by zero at line 6",
+          "x": 0.54,
+          "y": 0.21,
+          "w": 0.4,
+          "h": 0.16,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "warn",
+          "at_frac": 0.5,
+          "effect": "shake"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.67,
+          "y1": 0.37,
+          "x2": 0.67,
+          "y2": 0.44,
+          "label": "trace",
+          "color": "coral",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.55
+        },
+        {
+          "type": "stack",
+          "title": "Stack Trace",
+          "items": [
+            "line 6: total / count",
+            "in report() line 4",
+            "in <main> line 12"
+          ],
+          "x": 0.54,
+          "y": 0.44,
+          "w": 0.26,
+          "h": 0.25,
+          "color": "amber",
+          "at_frac": 0.59,
+          "effect": "slide_right"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "warn",
+          "x": 0.89,
+          "y": 0.57,
+          "scale": 0.78,
+          "speech": "Caught it!",
+          "at_frac": 0.66,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "FAIL LOUDLY WITH LINE NUMBERS",
+          "x": 0.5,
+          "y": 0.745,
+          "color": "amber",
+          "at_frac": 0.74,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch04_s08",
+      "title": "First Live Run — And Next, Speed",
+      "theme": "sunset_paper",
+      "transition_in": "whoosh",
+      "camera": "zoom_in",
+      "narration": "Let's run our very first SparkScript program end to end. The lexer scans characters into tokens, the parser shapes them into a tree, and the interpreter walks every single branch. Moments later, our terminal prints Hello, Nova! followed by Learning lexing, Learning parsing, and Learning agents. Our language is officially alive. Yet there is a sneaky catch. Every time a loop runs, our tree-walker hops across scattered tree nodes and searches dictionary names again and again. On tiny scripts, it feels instant. Inside heavy agent loops, all that pointer chasing slows to a crawl. So in Chapter Five, we will compile this tree into flat bytecode instructions and build a sleek virtual machine that keeps every SparkScript feature intact while running way faster.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.14
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.3
+        },
+        {
+          "type": "rise",
+          "at_frac": 0.7
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "It Runs! First Live Output",
+          "sub": "Next Up: Making It Fly in Chapter 05",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "green",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "terminal — spark demo.spark",
+          "lines": [
+            "$ spark demo.spark",
+            "Hello, Nova!",
+            "Learning: lexing",
+            "Learning: parsing",
+            "Learning: agents"
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.42,
+          "h": 0.29,
+          "highlight_lines": [
+            2
+          ],
+          "at_frac": 0.12,
+          "effect": "typewriter"
+        },
+        {
+          "type": "bars",
+          "title": "Relative Execution Speed",
+          "items": [
+            {
+              "label": "Tree-Walk",
+              "value": 0.22,
+              "val_text": "1x",
+              "color": "coral"
+            },
+            {
+              "label": "Bytecode VM",
+              "value": 0.85,
+              "val_text": "12x+",
+              "color": "teal"
+            }
+          ],
+          "x": 0.52,
+          "y": 0.22,
+          "w": 0.42,
+          "h": 0.29,
+          "at_frac": 0.46,
+          "effect": "draw"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "celebrate",
+          "x": 0.1,
+          "y": 0.6,
+          "scale": 0.82,
+          "speech": "Hello, Nova!",
+          "at_frac": 0.26,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Tree-Walker",
+          "sub": "Simple & clear",
+          "x": 0.23,
+          "y": 0.55,
+          "w": 0.2,
+          "h": 0.13,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "tree",
+          "at_frac": 0.54,
+          "effect": "pop"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.43,
+          "y1": 0.615,
+          "x2": 0.57,
+          "y2": 0.615,
+          "label": "Ch 05",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.6
+        },
+        {
+          "type": "box",
+          "label": "Bytecode VM",
+          "sub": "Flat & fast",
+          "x": 0.57,
+          "y": 0.55,
+          "w": 0.2,
+          "h": 0.13,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "bolt",
+          "at_frac": 0.64,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "celebrate",
+          "x": 0.9,
+          "y": 0.6,
+          "scale": 0.82,
+          "speech": "Next: speed!",
+          "at_frac": 0.68,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "NEXT: CHAPTER 05 — SPEED & BYTECODE",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "teal",
+          "at_frac": 0.76,
+          "effect": "pop"
+        }
+      ]
+    }
+  ]
+}

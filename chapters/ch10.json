@@ -1,0 +1,1134 @@
+{
+  "chapter": 10,
+  "title": "Trust & Launch",
+  "subtitle": "Guardrails, Evals & Grand Finale",
+  "act": 4,
+  "mood": "inspiring",
+  "scenes": [
+    {
+      "id": "ch10_s01",
+      "title": "Trust & Launch",
+      "theme": "sunset_paper",
+      "transition_in": "page_turn",
+      "camera": "zoom_in",
+      "narration": "We made it to the final chapter. In chapter nine, we taught SparkScript to coordinate whole teams of agents as first-class code. Now comes the difference between a clever weekend demo and a system people actually rely on. Welcome to Trust and Launch, where we add guardrails, traces, evaluations, and bring our entire journey home.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "rise",
+          "at_frac": 0.14
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.58
+        }
+      ],
+      "elements": [
+        {
+          "type": "title_card",
+          "kicker": "CHAPTER 10  •  ACT IV",
+          "title": "Trust & Launch",
+          "subtitle": "Guardrails, Evals & Grand Finale",
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "wave",
+          "x": 0.11,
+          "y": 0.62,
+          "scale": 0.9,
+          "speech": "Final chapter!",
+          "at_frac": 0.22,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "celebrate",
+          "x": 0.89,
+          "y": 0.62,
+          "scale": 0.9,
+          "speech": "Ready to ship!",
+          "at_frac": 0.38,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "ACT IV  •  FROM PROTOTYPE TO PRODUCTION",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "teal",
+          "at_frac": 0.64,
+          "effect": "pop"
+        }
+      ]
+    },
+    {
+      "id": "ch10_s02",
+      "title": "The Four Failure Modes",
+      "theme": "chalkboard",
+      "transition_in": "whoosh",
+      "camera": "static",
+      "narration": "Before we celebrate, let us put on our skeptic glasses and look at how real agents break in production. There are four classic failure modes. First, the silent infinite loop, where an agent keeps calling the same tool forty times hoping for a different answer. Second, prompt injection, where untrusted text from a web page sneaks hidden instructions into your agent and tries to hijack its goals. Third, tool misuse, like passing wrong parameters, deleting the wrong record, or firing an email before checking the facts. And fourth, the runaway token bill, where a single curious task quietly burns forty dollars in ninety seconds while nobody is watching. If your design assumes every call behaves perfectly, the real world will humble it fast.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "error",
+          "at_frac": 0.24
+        },
+        {
+          "type": "tick",
+          "at_frac": 0.42
+        },
+        {
+          "type": "zap",
+          "at_frac": 0.6
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "The 4 Failure Modes",
+          "sub": "Why clever demos break in the wild",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "coral",
+          "at_frac": 0.02,
+          "effect": "slide_left"
+        },
+        {
+          "type": "bullets",
+          "title": "When Agents Go Rogue",
+          "items": [
+            "Silent infinite tool loops",
+            "Prompt injection from web text",
+            "Tool misuse and bad arguments",
+            "Runaway token and API bills"
+          ],
+          "x": 0.05,
+          "y": 0.23,
+          "w": 0.43,
+          "color": "coral",
+          "at_frac": 0.1,
+          "effect": "slide_left"
+        },
+        {
+          "type": "box",
+          "label": "Loop Trap",
+          "sub": "Same call x40",
+          "x": 0.52,
+          "y": 0.23,
+          "w": 0.2,
+          "h": 0.14,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "warn",
+          "at_frac": 0.24,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Injection",
+          "sub": "Untrusted text",
+          "x": 0.75,
+          "y": 0.23,
+          "w": 0.2,
+          "h": 0.14,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "warn",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Tool Misuse",
+          "sub": "Wrong params",
+          "x": 0.52,
+          "y": 0.41,
+          "w": 0.2,
+          "h": 0.14,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "warn",
+          "at_frac": 0.48,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Token Burn",
+          "sub": "$40 in 90 sec",
+          "x": 0.75,
+          "y": 0.41,
+          "w": 0.2,
+          "h": 0.14,
+          "fill": "coral_soft",
+          "color": "coral",
+          "icon": "warn",
+          "at_frac": 0.6,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "warn",
+          "x": 0.14,
+          "y": 0.61,
+          "scale": 0.8,
+          "speech": "Seen this bug!",
+          "at_frac": 0.54,
+          "effect": "shake"
+        },
+        {
+          "type": "note",
+          "text": "Rule: Never trust raw text from the open web!",
+          "x": 0.55,
+          "y": 0.59,
+          "w": 0.35,
+          "color": "pink",
+          "angle": -2,
+          "at_frac": 0.68,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "ASSUME FAILURE  •  DESIGN RECOVERY",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "coral",
+          "at_frac": 0.76,
+          "effect": "pulse"
+        }
+      ]
+    },
+    {
+      "id": "ch10_s03",
+      "title": "Hard Deterministic Guardrails",
+      "theme": "blueprint",
+      "transition_in": "eraser",
+      "camera": "pan_right",
+      "narration": "That is why polite instructions inside a prompt are never enough. A prompt can only ask politely; deterministic code enforces the law. Think of guardrails like the steel rails on a roller coaster. Riders still enjoy the full thrill of the ride, because the track makes flying off impossible. In SparkScript, we write guard max steps less than or equal to six and budget less than or equal to one dollar. The virtual machine checks that exact rule before every single step. On top of step and cost caps, we layer circuit breakers that stop after three straight failures, strict schema validators that reject malformed outputs, and human approval checkpoints before any risky action like deploying code or sending money. Prompts suggest, while your runtime guarantees.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.12
+        },
+        {
+          "type": "tick",
+          "at_frac": 0.38
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.72
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Hard Deterministic Guardrails",
+          "sub": "Code enforces what prompts only ask",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "guards.spark",
+          "lines": [
+            "// Deterministic safety wall",
+            "guard max_steps <= 6 and budget <= 1.00",
+            "",
+            "let draft = run Researcher(task)",
+            "if not valid_schema(draft) {",
+            "    return \"Blocked: invalid schema\"",
+            "}",
+            "if risk_score(draft) > 0.7 {",
+            "    return ask_human(draft)",
+            "}"
+          ],
+          "x": 0.05,
+          "y": 0.23,
+          "w": 0.45,
+          "h": 0.45,
+          "highlight_lines": [2, 5, 9],
+          "at_frac": 0.09,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.5,
+          "y1": 0.39,
+          "x2": 0.55,
+          "y2": 0.39,
+          "label": "",
+          "color": "teal",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.21,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "Step & Cost Cap",
+          "sub": "OP_GUARD_CHECK",
+          "x": 0.55,
+          "y": 0.23,
+          "w": 0.19,
+          "h": 0.14,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "shield",
+          "at_frac": 0.24,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Circuit Breaker",
+          "sub": "Halt after 3 fails",
+          "x": 0.76,
+          "y": 0.23,
+          "w": 0.19,
+          "h": 0.14,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "shield",
+          "at_frac": 0.36,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Output Validator",
+          "sub": "Strict JSON check",
+          "x": 0.55,
+          "y": 0.41,
+          "w": 0.19,
+          "h": 0.14,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "shield",
+          "at_frac": 0.48,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Human Checkpoint",
+          "sub": "Pause high risk",
+          "x": 0.76,
+          "y": 0.41,
+          "w": 0.19,
+          "h": 0.14,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "shield",
+          "at_frac": 0.6,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Deploy, delete, or send money? Ask a human first!",
+          "x": 0.56,
+          "y": 0.59,
+          "w": 0.37,
+          "color": "green",
+          "angle": 2,
+          "at_frac": 0.67,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "PROMPTS SUGGEST  •  VM GUARDS ENFORCE",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "teal",
+          "at_frac": 0.76,
+          "effect": "pulse"
+        }
+      ]
+    },
+    {
+      "id": "ch10_s04",
+      "title": "Observability & Trace Trees",
+      "theme": "paper",
+      "transition_in": "page_turn",
+      "camera": "zoom_in",
+      "narration": "Even with solid guardrails, something strange will eventually happen, and when it does, guessing will waste your afternoon. You need X-ray vision into every single run. That is observability and trace debugging. Think of a flight recorder inside an airplane. For every execution, our runtime records a replayable tree of spans: each thought, every tool call, the exact inputs and outputs, how many milliseconds it took, how many tokens it spent, and what it cost in fractions of a cent. Looking at one run side by side, you can replay it step by step and instantly spot that the search step took nine tenths of a second while the guard check took eight milliseconds. If you cannot trace it, you cannot trust it.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pencil",
+          "at_frac": 0.14
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.36
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.72
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Observability & Trace Trees",
+          "sub": "X-ray vision for every agent run",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "blue",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            {
+              "label": "Plan",
+              "sub": "220 tok • 0.4s",
+              "color": "blue"
+            },
+            {
+              "label": "search()",
+              "sub": "180 tok • 0.9s",
+              "color": "teal"
+            },
+            {
+              "label": "Guard",
+              "sub": "OK • $0.004",
+              "color": "green"
+            },
+            {
+              "label": "run_code()",
+              "sub": "410 tok • 1.2s",
+              "color": "amber"
+            },
+            {
+              "label": "Answer",
+              "sub": "160 tok • 0.3s",
+              "color": "violet"
+            }
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.9,
+          "at_frac": 0.1,
+          "effect": "draw"
+        },
+        {
+          "type": "bars",
+          "title": "Latency by Trace Span (ms)",
+          "items": [
+            {
+              "label": "Plan Step",
+              "value": 0.33,
+              "val_text": "400 ms",
+              "color": "blue"
+            },
+            {
+              "label": "search()",
+              "value": 0.75,
+              "val_text": "900 ms",
+              "color": "teal"
+            },
+            {
+              "label": "run_code()",
+              "value": 0.95,
+              "val_text": "1200 ms",
+              "color": "amber"
+            },
+            {
+              "label": "Guard Check",
+              "value": 0.06,
+              "val_text": "8 ms",
+              "color": "green"
+            }
+          ],
+          "x": 0.05,
+          "y": 0.41,
+          "w": 0.48,
+          "h": 0.27,
+          "at_frac": 0.28,
+          "effect": "slide_left"
+        },
+        {
+          "type": "box",
+          "label": "Trace Record",
+          "sub": "Span #4: run_code()",
+          "x": 0.57,
+          "y": 0.41,
+          "w": 0.18,
+          "h": 0.13,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "eye",
+          "at_frac": 0.42,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Replay Log",
+          "sub": "Inputs + outputs",
+          "x": 0.77,
+          "y": 0.41,
+          "w": 0.18,
+          "h": 0.13,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "clock",
+          "at_frac": 0.5,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Total run: 970 tokens, 2.8 sec, $0.012",
+          "x": 0.57,
+          "y": 0.57,
+          "w": 0.23,
+          "color": "yellow",
+          "angle": -2,
+          "at_frac": 0.6,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "think",
+          "x": 0.89,
+          "y": 0.62,
+          "scale": 0.76,
+          "speech": "Slow span!",
+          "at_frac": 0.65,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "IF YOU CAN'T TRACE IT, YOU CAN'T TRUST IT",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "blue",
+          "at_frac": 0.74,
+          "effect": "pulse"
+        }
+      ]
+    },
+    {
+      "id": "ch10_s05",
+      "title": "Evaluation Suites",
+      "theme": "chalkboard",
+      "transition_in": "whoosh",
+      "camera": "static",
+      "narration": "Now let us talk about the single habit that separates hobbyists from serious agent builders: evaluation suites. Eyeballing three happy-path chats and thinking the vibes feel good is not engineering. Real systems change constantly. Tweaking one sentence in a prompt can fix one case while silently breaking five others. So we build a golden test suite of real tasks. For objective outputs, we run fast deterministic code assertions. For open-ended writing or code quality, we add a second model as a judge following a clear written rubric. Then we track pass rate across every release: climbing from fifty four percent on a bare prompt to ninety four percent with tools, memory, and guardrails, gating every deploy before users ever see a regression.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.22
+        },
+        {
+          "type": "rise",
+          "at_frac": 0.48
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.72
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Evaluation Suites",
+          "sub": "Why vibes aren't engineering",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "bullets",
+          "title": "3 Layers of Agent Evals",
+          "items": [
+            "Golden dataset of real tasks",
+            "Deterministic code assertions",
+            "LLM-as-judge rubric scores",
+            "Regression gate on every commit"
+          ],
+          "x": 0.05,
+          "y": 0.24,
+          "w": 0.4,
+          "color": "amber",
+          "at_frac": 0.1,
+          "effect": "slide_left"
+        },
+        {
+          "type": "bars",
+          "title": "Pass Rate Across Releases (%)",
+          "items": [
+            {
+              "label": "v0.1 Prompt",
+              "value": 0.54,
+              "val_text": "54%",
+              "color": "coral"
+            },
+            {
+              "label": "v0.2 + Tools",
+              "value": 0.72,
+              "val_text": "72%",
+              "color": "amber"
+            },
+            {
+              "label": "v0.3 + Memory",
+              "value": 0.84,
+              "val_text": "84%",
+              "color": "blue"
+            },
+            {
+              "label": "v1.0 + Guards",
+              "value": 0.94,
+              "val_text": "94%",
+              "color": "green"
+            }
+          ],
+          "x": 0.49,
+          "y": 0.24,
+          "w": 0.46,
+          "h": 0.31,
+          "at_frac": 0.26,
+          "effect": "slide_right"
+        },
+        {
+          "type": "box",
+          "label": "CI Gate",
+          "sub": "Fail if under 90%",
+          "x": 0.5,
+          "y": 0.58,
+          "w": 0.2,
+          "h": 0.12,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "check",
+          "at_frac": 0.5,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "200 Tasks",
+          "sub": "Nightly suite",
+          "x": 0.73,
+          "y": 0.58,
+          "w": 0.2,
+          "h": 0.12,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "layers",
+          "at_frac": 0.58,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Changed a prompt? Re-run the evals!",
+          "x": 0.08,
+          "y": 0.56,
+          "w": 0.32,
+          "color": "yellow",
+          "angle": 2,
+          "at_frac": 0.65,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "MEASURE PASS RATE  •  STOP GUESSING",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "green",
+          "at_frac": 0.74,
+          "effect": "pulse"
+        }
+      ]
+    },
+    {
+      "id": "ch10_s06",
+      "title": "End-to-End Grand Showcase",
+      "theme": "blueprint",
+      "transition_in": "iris",
+      "camera": "pan_right",
+      "narration": "Let us step back and admire the entire machine running together from ink to intelligence. Start with a plain text file named launch dot spark. First, the lexer scans raw characters into clean, typed tokens. Next, our Pratt parser turns those tokens into an abstract syntax tree that honors every operator precedence rule. Then our compiler emits compact bytecode instructions into our virtual machine. When execution hits the team pipeline, the virtual machine fires an agent run instruction, launching Researcher and Coder together in strict sequence. Before every tool call and every model step, our guard check instruction verifies our six-step ceiling and one-dollar budget. Out the other side comes a working, tested mini lexer, backed by full traces, automated checks, and proof you can actually trust.",
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at_frac": 0.0
+        },
+        {
+          "type": "type",
+          "at_frac": 0.18
+        },
+        {
+          "type": "zap",
+          "at_frac": 0.48
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.7
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "End-to-End Grand Showcase",
+          "sub": "From .spark source to verified result",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            {
+              "label": ".spark",
+              "sub": "Source",
+              "color": "gray"
+            },
+            {
+              "label": "Lexer",
+              "sub": "Tokens",
+              "color": "blue"
+            },
+            {
+              "label": "Pratt",
+              "sub": "AST",
+              "color": "teal"
+            },
+            {
+              "label": "VM",
+              "sub": "Opcodes",
+              "color": "amber"
+            },
+            {
+              "label": "Team",
+              "sub": "Agents",
+              "color": "violet"
+            },
+            {
+              "label": "Guard",
+              "sub": "Verify",
+              "color": "coral"
+            },
+            {
+              "label": "Result",
+              "sub": "Trusted",
+              "color": "green"
+            }
+          ],
+          "x": 0.04,
+          "y": 0.2,
+          "w": 0.92,
+          "at_frac": 0.08,
+          "effect": "draw"
+        },
+        {
+          "type": "code",
+          "title": "launch.spark",
+          "lines": [
+            "// launch.spark - full stack!",
+            "agent Researcher {",
+            "    tools: [search], memory: episodic,",
+            "    max_steps: 5, budget: 0.25",
+            "}",
+            "guard max_steps <= 6 and budget <= 1.00",
+            "let out = team [Researcher, Coder]",
+            "    -> pipeline(\"Build a tiny lexer\")"
+          ],
+          "x": 0.05,
+          "y": 0.38,
+          "w": 0.51,
+          "h": 0.32,
+          "highlight_lines": [2, 6, 7],
+          "at_frac": 0.2,
+          "effect": "typewriter"
+        },
+        {
+          "type": "arrow",
+          "x1": 0.56,
+          "y1": 0.46,
+          "x2": 0.6,
+          "y2": 0.46,
+          "label": "",
+          "color": "amber",
+          "style": "solid",
+          "pulse": true,
+          "at_frac": 0.39,
+          "effect": "draw"
+        },
+        {
+          "type": "box",
+          "label": "OP_AGENT_RUN",
+          "sub": "Calls Researcher",
+          "x": 0.6,
+          "y": 0.39,
+          "w": 0.17,
+          "h": 0.13,
+          "fill": "violet_soft",
+          "color": "violet",
+          "icon": "bot",
+          "at_frac": 0.42,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "OP_GUARD_CHECK",
+          "sub": "Steps & $ OK",
+          "x": 0.79,
+          "y": 0.39,
+          "w": 0.16,
+          "h": 0.13,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "shield",
+          "at_frac": 0.52,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Verified Lexer",
+          "sub": "Tests passed 100%",
+          "x": 0.6,
+          "y": 0.56,
+          "w": 0.2,
+          "h": 0.13,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "rocket",
+          "at_frac": 0.64,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "point",
+          "x": 0.89,
+          "y": 0.62,
+          "scale": 0.76,
+          "speech": "Ship it!",
+          "at_frac": 0.68,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "ONE LANGUAGE: INK TO VERIFIED ACTION",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.75,
+          "effect": "pulse"
+        }
+      ]
+    },
+    {
+      "id": "ch10_s07",
+      "title": "Your Creator's Roadmap",
+      "theme": "paper",
+      "transition_in": "page_turn",
+      "camera": "zoom_out",
+      "narration": "By now, you have seen every gear under the hood of both programming languages and AI agents. There are no magic black boxes left. So what should you actually build this weekend? Start tiny, because twenty working lines beat zero ambitious pages. On day one, write a fifty-line calculator interpreter that turns text into answers. On day two, add variables, conditionals, and functions with proper scope. On day three, wrap a single model inside a clean ReAct tool-calling loop with step limits. On day four, expose that tool through the Model Context Protocol so any compatible client can use it. And on day five, invent your own small domain-specific language for a problem you genuinely care about.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "pencil",
+          "at_frac": 0.16
+        },
+        {
+          "type": "pop",
+          "at_frac": 0.42
+        },
+        {
+          "type": "rise",
+          "at_frac": 0.66
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Your Creator's Roadmap",
+          "sub": "Five weekend builds from zero to DSL",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "teal",
+          "at_frac": 0.02,
+          "effect": "draw"
+        },
+        {
+          "type": "timeline",
+          "steps": [
+            {
+              "label": "Step 1",
+              "sub": "50-line calc",
+              "color": "gray"
+            },
+            {
+              "label": "Step 2",
+              "sub": "Add fn scope",
+              "color": "blue"
+            },
+            {
+              "label": "Step 3",
+              "sub": "1 ReAct loop",
+              "color": "teal"
+            },
+            {
+              "label": "Step 4",
+              "sub": "Wrap in MCP",
+              "color": "amber"
+            },
+            {
+              "label": "Step 5",
+              "sub": "Your own DSL",
+              "color": "violet"
+            }
+          ],
+          "x": 0.05,
+          "y": 0.22,
+          "w": 0.9,
+          "at_frac": 0.1,
+          "effect": "draw"
+        },
+        {
+          "type": "bullets",
+          "title": "Weekend Starter Checklist",
+          "items": [
+            "Day 1: 50-line calculator interpreter",
+            "Day 2: Variables, if, and functions",
+            "Day 3: One ReAct tool-calling loop",
+            "Day 4: Expose tools via MCP server",
+            "Day 5: Invent your own domain DSL"
+          ],
+          "x": 0.05,
+          "y": 0.4,
+          "w": 0.47,
+          "color": "teal",
+          "at_frac": 0.24,
+          "effect": "slide_left"
+        },
+        {
+          "type": "box",
+          "label": "Start Tiny",
+          "sub": "20 lines beat 0",
+          "x": 0.56,
+          "y": 0.41,
+          "w": 0.18,
+          "h": 0.13,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "spark",
+          "at_frac": 0.42,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Ship & Share",
+          "sub": "Write 3 eval tests",
+          "x": 0.77,
+          "y": 0.41,
+          "w": 0.18,
+          "h": 0.13,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "rocket",
+          "at_frac": 0.52,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "No magic black boxes left. You know every gear!",
+          "x": 0.56,
+          "y": 0.57,
+          "w": 0.23,
+          "color": "blue",
+          "angle": -2,
+          "at_frac": 0.62,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "point",
+          "x": 0.89,
+          "y": 0.62,
+          "scale": 0.76,
+          "speech": "Your turn!",
+          "at_frac": 0.68,
+          "effect": "pop"
+        },
+        {
+          "type": "badge",
+          "text": "BUILD SMALL  •  LEARN DEEP  •  KEEP SKETCHING",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "violet",
+          "at_frac": 0.75,
+          "effect": "pulse"
+        }
+      ]
+    },
+    {
+      "id": "ch10_s08",
+      "title": "Every Great Tool Started as a Sketch",
+      "theme": "sunset_paper",
+      "transition_in": "fade",
+      "camera": "zoom_out",
+      "narration": "Take a quiet breath and look at how far we came together. Ten chapters ago, there was nothing on this desk except a blank cream page, a pencil, and a spark of curiosity. From single characters to tokens, trees, virtual machines, memory, tools, teams, and guardrails, Sketch and Nova walked every step right beside you. Software is not a locked castle built by distant wizards. It is just ink, logic, and careful craft arranged one clear idea at a time. Whenever you feel intimidated by a brand-new technology, pull up a fresh sheet, draw the boxes, and start small. Thank you for watching Ink to Intelligence. Every great tool started as a sketch on a blank page.",
+      "sfx": [
+        {
+          "type": "page_turn",
+          "at_frac": 0.0
+        },
+        {
+          "type": "rise",
+          "at_frac": 0.24
+        },
+        {
+          "type": "aha",
+          "at_frac": 0.56
+        },
+        {
+          "type": "chime",
+          "at_frac": 0.82
+        }
+      ],
+      "elements": [
+        {
+          "type": "banner",
+          "text": "Ink to Intelligence",
+          "sub": "Thank you for watching this 10-chapter journey",
+          "x": 0.5,
+          "y": 0.11,
+          "color": "amber",
+          "at_frac": 0.02,
+          "effect": "fade"
+        },
+        {
+          "type": "mascot",
+          "who": "sketch",
+          "pose": "celebrate",
+          "x": 0.12,
+          "y": 0.57,
+          "scale": 0.96,
+          "speech": "We built it!",
+          "at_frac": 0.14,
+          "effect": "pop"
+        },
+        {
+          "type": "mascot",
+          "who": "nova",
+          "pose": "celebrate",
+          "x": 0.88,
+          "y": 0.57,
+          "scale": 0.96,
+          "speech": "What's next?",
+          "at_frac": 0.22,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Created by You & Curiosity",
+          "sub": "SparkScript  •  Lexers to Agents",
+          "x": 0.26,
+          "y": 0.24,
+          "w": 0.48,
+          "h": 0.16,
+          "fill": "amber_soft",
+          "color": "amber",
+          "icon": "spark",
+          "at_frac": 0.18,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Act I-II",
+          "sub": "Syntax to VM",
+          "x": 0.24,
+          "y": 0.44,
+          "w": 0.15,
+          "h": 0.12,
+          "fill": "blue_soft",
+          "color": "blue",
+          "icon": "code",
+          "at_frac": 0.3,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Act III",
+          "sub": "Tools & Memory",
+          "x": 0.425,
+          "y": 0.44,
+          "w": 0.15,
+          "h": 0.12,
+          "fill": "teal_soft",
+          "color": "teal",
+          "icon": "brain",
+          "at_frac": 0.38,
+          "effect": "pop"
+        },
+        {
+          "type": "box",
+          "label": "Act IV",
+          "sub": "Teams & Trust",
+          "x": 0.61,
+          "y": 0.44,
+          "w": 0.15,
+          "h": 0.12,
+          "fill": "green_soft",
+          "color": "green",
+          "icon": "shield",
+          "at_frac": 0.46,
+          "effect": "pop"
+        },
+        {
+          "type": "note",
+          "text": "Every great tool started as a sketch on a blank page.",
+          "x": 0.3,
+          "y": 0.59,
+          "w": 0.4,
+          "color": "yellow",
+          "angle": 0,
+          "at_frac": 0.58,
+          "effect": "fade"
+        },
+        {
+          "type": "badge",
+          "text": "THE END  •  NOW GO BUILD SOMETHING WONDERFUL",
+          "x": 0.5,
+          "y": 0.74,
+          "color": "amber",
+          "at_frac": 0.74,
+          "effect": "pulse"
+        }
+      ]
+    }
+  ]
+}

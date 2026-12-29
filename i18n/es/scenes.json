@@ -1,0 +1,322 @@
+[
+  {
+    "id": "ch01_s01",
+    "text": "Bienvenido a De la tinta a la inteligencia: creando tu propio lenguaje de programación y agentes de IA. En la próxima hora transformaremos una hoja en blanco en ingeniería real. Diseñaremos un lenguaje desde cero, lo impulsaremos con una máquina virtual y le daremos agentes autónomos de IA en los que puedas confiar."
+  },
+  {
+    "id": "ch01_s02",
+    "text": "Antes de trazar una llave o palabra clave, hagamos una pregunta simple: ¿qué es un lenguaje de programación? Es como escribir una receta para un chef rapidísimo y muy literal. En tu mente vive una idea llena de intuición y atajos. En la máquina hay miles de millones de interruptores que solo entienden unos y ceros. El lenguaje tiende el puente entre ambos mundos. En los años cuarenta se programaba en binario puro. Luego llegó ensamblador, cambiando números por palabras como cargar y sumar. En los setenta, C aportó estructura portátil. Python priorizó la legibilidad humana. Después, Rust ofreció seguridad de memoria sin perder velocidad. Cada ola buscó lo mismo: expresar intención humana con claridad y precisión exacta para la máquina."
+  },
+  {
+    "id": "ch01_s03",
+    "text": "Una vez escrito el código, ¿cómo se ejecuta? Existen tres estrategias clásicas. Un compilador traduce una novela entera antes de abrirla: esperas un instante al inicio y luego corre en instrucciones nativas a toda velocidad, como C o Rust. Un intérprete actúa como traductor simultáneo en una conferencia: lee una frase, la ejecuta y avanza. Arranca al instante y es fácil depurar, pero retraducir dentro de bucles lo frena. Luego aparece el punto medio ideal: la máquina virtual de bytecode. Compila el código a opcodes numéricos compactos y los corre en un procesador de software veloz. Primero construiremos un intérprete por claridad y luego pasaremos a bytecode por velocidad."
+  },
+  {
+    "id": "ch01_s04",
+    "text": "Espera un segundo. En dos mil veintiséis, cuando los modelos de IA ya escriben código desde inglés simple, ¿por qué inventar un lenguaje propio? Porque el lenguaje natural sirve para idear, pero falla como cableado. Si todo un sistema de agentes vive en prompts difusos, se desvía en silencio. Una frase ambigua activa la herramienta equivocada, entra en bucle infinito o agota tu presupuesto antes del desayuno. De ahí nace nuestra tesis central: los lenguajes específicos de dominio son la columna vertebral determinista de los agentes de IA. Imagina rieles de acero guiando un tren veloz. El modelo aporta creatividad y razonamiento, mientras un lenguaje estricto asegura estructura, contratos de herramientas, memoria y límites. Creatividad arriba, certeza abajo."
+  },
+  {
+    "id": "ch01_s05",
+    "text": "Conoce a la estrella de esta película: SparkScript. Cada ejemplo vive en un archivo punto spark, breve para caber en tu cabeza y expresivo para orquestar agentes reales. Arriba luce familiar: declaras valores con let, agrupas lógica con fn y unes texto sin esfuerzo. Justo debajo viven primitivas nativas para inteligencia. Declaras un contrato tool con entradas y salidas tipadas. Configuras un agent con su modelo, memoria, herramientas y límite de pasos. Una sola línea guard impone topes firmes a pasos y gasto, mientras team conecta varios agentes en un flujo coordinado. Un solo lenguaje limpio, sin scripts pegote, directo al trabajo en equipo autónomo."
+  },
+  {
+    "id": "ch01_s06",
+    "text": "Para guiarnos en este viaje nos acompañan dos amigos. A la izquierda está Sketch, nuestro constructor y artesano. Él cuida las gramáticas limpias, estructuras ordenadas, bytecode rápido y garantías sólidas. A la derecha está Nova, nuestra curiosa agente de IA. Ella quiere buscar, planear, recordar lecciones y colaborar, aunque rinde mejor con límites claros. En cuatro actos y diez capítulos verás cómo se complementan, sumando cada capítulo sobre el anterior. El Acto Uno convierte texto en tokens. El Acto Dos crea el parser, el intérprete de recorrido de árbol y la máquina virtual de bytecode. El Acto Tres despierta a Nova con razonamiento, herramientas y memoria en capas. El Acto Cuatro coordina equipos bajo barreras, trazas y evaluaciones."
+  },
+  {
+    "id": "ch01_s07",
+    "text": "Miremos el plano completo antes de colocar un solo ladrillo. Cada ejecución de SparkScript pasa por seis etapas limpias. Primero está el archivo punto spark, simples caracteres en disco. Segundo, el lexer corta esos caracteres en tokens etiquetados, como palabras y puntuación. Tercero, el parser los ordena en un árbol de sintaxis abstracta que captura el significado y la precedencia. Cuarto, el motor de ejecución recorre el árbol o lo compila a bytecode para la máquina virtual. Quinto, el entorno de agentes conecta herramientas, memoria y flujos multiagente. Sexto, las barreras y evaluaciones verifican presupuestos, bloquean errores y califican resultados. Cada frontera permanece clara, sin cajas negras, para inspeccionar, probar o cambiar cualquier pieza."
+  },
+  {
+    "id": "ch01_s08",
+    "text": "Antes de pasar la página, adoptemos una regla tranquila: empieza pequeño, construye en vertical y prueba cada etapa. No diseñes un lenguaje enorme antes de correr tu primera línea. Crea una rebanada delgada de principio a fin, comprueba que funciona y suma complejidad solo al ganártela. Esa mentalidad convierte sistemas intimidantes en rompecabezas de cuaderno que sí puedes terminar. Cada pequeño logro genera impulso. Nuestra hoja ya no está en blanco: tenemos una tesis clara, el lenguaje SparkScript y un mapa de seis etapas. Toma tu lápiz, porque en el capítulo dos ponemos el primer ladrillo: el lexer, que transforma caracteres en tokens limpios."
+  },
+  {
+    "id": "ch02_s01",
+    "text": "En el capítulo uno diseñamos SparkScript en papel, un lenguaje limpio con límites para agentes de IA. Ahora toca convertir la tinta en código real. Todo lenguaje inicia con un primer paso humilde: leer texto plano. Bienvenido al capítulo dos, El Lexer, donde volvemos caracteres sueltos en tokens claros."
+  },
+  {
+    "id": "ch02_s02",
+    "text": "Abre cualquier archivo de SparkScript: ¿qué ve en realidad la computadora? No ve variables ni agentes. Solo una larga fila plana de caracteres individuales: espacios, comillas, dígitos, letras y signos juntos en una sola cadena. Imagina leer una novela letra por letra, memorizando la l, la e y la t antes de notar la palabra let. Perderías la trama al instante. Tu cerebro salta directo a palabras completas, y el lexer hace lo mismo con el código. Toma la línea let budget igual a cero punto cincuenta. Nuestro lexer la barre y la agrupa en cuatro fichas ordenadas: la palabra clave let, el identificador budget, el signo igual y el número cero punto cincuenta."
+  },
+  {
+    "id": "ch02_s03",
+    "text": "¿Qué vive exactamente dentro de cada ficha token? En Python, nuestra clase Token solo necesita cinco campos compactos. Primero, el tipo, una etiqueta clara como número o identificador. Segundo, el lexema, el fragmento exacto copiado del archivo, como los caracteres cero punto cincuenta. Tercero, el literal, el valor real listo para operar, como el decimal cero punto cinco. Cuarto y quinto, la línea y columna donde empezó el token, que cuidaremos para reportar errores. Abajo ves seis palabras clave propias de SparkScript: let, fn, tool, agent, guard y team. Cada vez que el lexer detecta una de las veintidós palabras reservadas, la marca con su tipo especial."
+  },
+  {
+    "id": "ch02_s04",
+    "text": "¿Cómo recorre el archivo nuestro lexer sin perderse? Imagina dos marcadores deslizándose sobre una cinta de caracteres. Uno llamado start señala el inicio del token actual. El otro llamado current apunta al siguiente carácter por leer. En el bucle principal, mientras no lleguemos al final, igualamos start a current y llamamos a scan token. Tres pequeñas funciones lo impulsan todo: advance devuelve el carácter actual y avanza uno; peek lo observa sin consumirlo; y peek next mira un paso más adelante. Como current solo avanza hacia adelante, todo el lexer termina en una sola pasada lineal y veloz."
+  },
+  {
+    "id": "ch02_s05",
+    "text": "He aquí una trampa clásica para creadores de lenguajes. Si tu lexer ve un signo igual, ¿emite un igual simple o hay otro justo al lado? Si decides demasiado pronto, partes una comparación en dos tokens rotos. La regla salvadora es la coincidencia máxima: toma siempre el token válido más largo primero. Antes de conformarnos con igual, admiración, menor que o menos, llamamos a una función llamada match. Esta revisa el siguiente carácter, lo consume solo si coincide y devuelve true. Así, un vistazo extra convierte igual igual, distinto de, menor o igual y la flecha en tokens atómicos."
+  },
+  {
+    "id": "ch02_s06",
+    "text": "Ya domados los operadores, veamos literales y comentarios. Espacios, tabulaciones y retornos no aportan significado en SparkScript, así que el lexer los omite. Si ve dos barras seguidas, salta hasta el salto de línea e ignora el comentario. En las cadenas, lee tras la comilla inicial hasta la de cierre y descarta ambas para guardar solo el texto. En los números, reúne dígitos, y si peek next ve un dígito tras un punto, toma también la parte decimal, volviendo cero punto veinticinco en flotante real. En las palabras, lee el identificador y consulta el diccionario: guard es palabra clave, mientras budget queda como identificador."
+  },
+  {
+    "id": "ch02_s07",
+    "text": "Todos cometemos errores de tipeo, así que un buen lexer mantiene la calma cuando el código falla. Pensemos en dos casos difíciles. Primero, alguien escribe let name igual a comilla Nova y olvida cerrar la comilla. Nuestro bucle llega al fin de archivo, y en lugar de fallar en silencio, reporta una cadena sin terminar. Segundo, ¿qué pasa si se cuela una arroba en let cost igual a arroba cero punto cincuenta? SparkScript no usa arrobas, así que reportamos carácter inesperado. Aquí brilla el rastreo de línea y columna: cada salto de línea suma uno a la línea y reinicia la columna a uno. Así señalamos el error con exactitud y seguimos escaneando para hallar otros fallos en una pasada."
+  },
+  {
+    "id": "ch02_s08",
+    "text": "Demos un paso atrás para admirar lo que creamos. Dale al lexer cualquier archivo punto spark y, en una rápida pasada, filtra espacios y comentarios, detecta errores con coordenadas exactas y devuelve un flujo limpio de tokens que cierra con fin de archivo. Mira la regla guard budget menor o igual a uno punto cero. El lexer la transforma en cinco fichas cristalinas: guard, budget, menor o igual, uno punto cero y fin. Aun así, una lista plana ignora qué piezas van dentro de otras o qué operación va primero. En el capítulo tres, El Parser y el AST, tejeremos estos tokens planos en ricos árboles de sintaxis."
+  },
+  {
+    "id": "ch03_s01",
+    "text": "En el capítulo anterior, nuestro lexer cortó el código de SparkScript en una cinta ordenada de tokens. Está limpia, etiquetada y fácil de leer, pero es totalmente plana. Por sí sola no sabe qué piezas van dentro de otras. Bienvenido al capítulo tres, El Parser y el AST, donde damos estructura real al caos plano."
+  },
+  {
+    "id": "ch03_s02",
+    "text": "Imagina un flujo de tokens como palabras volcadas sobre una mesa. Puedes leerlas todas, pero la gramática une cada verbo con su sustantivo. Observa cinco tokens inocentes: dos, más, tres, por, cuatro. Si los agrupas de izquierda a derecha, dos más tres da cinco, y cinco por cuatro da veinte. Error. En matemáticas aprendimos que la multiplicación va antes que la suma. Así que tres por cuatro se agrupa más profundo en el árbol, dando doce, y solo entonces la suma agrega dos para dar catorce. Las listas planas no expresan anidación ni bucles dentro de funciones. Esa forma anidada es un AST, y la profundidad decide el orden."
+  },
+  {
+    "id": "ch03_s03",
+    "text": "Antes de escribir el parser, necesitamos el plano de cada frase válida en SparkScript. En computación se llama gramática libre de contexto, escrita en forma Backus-Naur, o BNF. Imagínala como tarjetas de cocina. La tarjeta superior dice que un programa tiene cero o más sentencias seguidas de fin de archivo. Cada sentencia se ramifica con barras verticales: let, declaración de función, if o nuestra futura declaración agent, con comas finales opcionales. Las expresiones se dividen en términos y factores, anidándose como muñecas rusas hasta tocar un token real. Qué legible luce ahora el lenguaje. Cuando tu gramática cabe en una tarjeta, el parser casi se escribe solo."
+  },
+  {
+    "id": "ch03_s04",
+    "text": "La forma más amigable de pasar una gramática a código es el descenso recursivo. El secreto es simple: cada regla se vuelve una función. Nuestra función parse program recorre sentencias hasta el final. Dentro de parse statement usamos match para mirar el token actual y derivar a la ayuda correcta. ¿Aparece let? Llama a parse let, exige un identificador y un signo igual con expect, y analiza la expresión derecha. ¿Aparece if? Llama a parse if, lee la condición y vuelve a llamar a parse statement dentro de sus llaves. Los bloques anidados funcionan solos porque la pila de llamadas de Python recuerda dónde estábamos."
+  },
+  {
+    "id": "ch03_s05",
+    "text": "Las sentencias son fáciles con descenso recursivo, pero muchos niveles de precedencia llenan el código de funciones pequeñas. En mil novecientos setenta y tres, Vaughan Pratt inventó el parsing de Pratt. Imagina operadores tirando de una cuerda según su poder de enlace. Más y menos tiran con diez; por y dividir con veinte; el menos unario con treinta; los paréntesis de llamada con cuarenta, negando la llamada entera. En dos más tres por cuatro, el tres queda entre diez y veinte. Cada operador binario tiene poder izquierdo y derecho: más usa diez y once; por usa veinte y veintiuno. Veinte supera a once, así que multiplicar gana el tres primero, y otro más se agrupa a la izquierda."
+  },
+  {
+    "id": "ch03_s06",
+    "text": "Ahora demos objetos reales al parser. Se llama árbol de sintaxis abstracta porque paréntesis, comas y puntos y coma desaparecen cuando el agrupamiento queda fijo en el árbol. Las etapas siguientes ya no miran puntuación ni espacios: solo recorren nodos limpios. Cada concepto de SparkScript es una clase pequeña. Literal guarda un valor como cuarenta y dos o Nova. Binary enlaza hijo izquierdo, operador e hijo derecho. Let guarda nombre y expresión. La función guarda parámetros y cuerpo, y la llamada la invoca con argumentos. Debajo asoma nuestro adelanto del Acto Tres: la declaración agent, con modelo, memoria, herramientas, pasos y presupuesto como sintaxis nativa."
+  },
+  {
+    "id": "ch03_s07",
+    "text": "Claro que todos olvidamos cerrar una llave. Un parser frágil se detiene de golpe o escupe cincuenta errores falsos. Queremos un corrector amable. Aquí rinde frutos el rastreo de línea y columna. Si falta una llave en SparkScript, muestra un aviso exacto: línea cuatro, columna doce, se esperaba llave de cierre. Luego entra en recuperación en modo pánico. En vez de atascarse con cada token del bloque roto, salta en silencio hasta un límite seguro como let, fn, if, agent u otra llave de cierre. Así un simple error de tipeo nunca esconde los fallos reales más abajo en el archivo."
+  },
+  {
+    "id": "ch03_s08",
+    "text": "Miremos el flujo que ya trazamos. Los caracteres punto spark entran al lexer y salen como tokens limpios. Luego pasan por nuestra gramática BNF, el descenso recursivo y el bucle de Pratt, aterrizando en nodos AST ordenados con recuperación ante errores. Por ahora, sin embargo, el árbol es solo un plano silencioso en papel: nada calcula todavía. En el capítulo cuatro, Dando vida al código, haremos un intérprete de recorrido de árbol que sube en postorden, maneja variables y clausuras, vuelve dos más tres por cuatro en catorce y al fin ejecuta programas reales. Despertemos este árbol."
+  },
+  {
+    "id": "ch04_s01",
+    "text": "En el capítulo anterior, el parser volvió texto desordenado en un AST impecable. Luce genial en papel, pero todavía no ocurre nada. Una receta no se hornea sola ni un árbol corre por su cuenta. Ahora, en el capítulo cuatro, construimos el intérprete que da vida a SparkScript."
+  },
+  {
+    "id": "ch04_s02",
+    "text": "Empecemos con una expresión sencilla: dos más tres, todo por cuatro. Al leerla parece plana, pero el parser ya la dobló en árbol. La multiplicación está en la raíz, el más espera a la izquierda y el cuatro a la derecha. Para evaluarla, el intérprete usa recorrido en postorden. Piensa en cocinar: picas las verduras antes de hervir la sopa. Por eso eval node visita primero al hijo izquierdo y al derecho, toma dos y tres, los suma para obtener cinco, y solo entonces sube ese cinco al nodo de multiplicar. Cinco por cuatro devuelve veinte. Los hijos siempre terminan antes que su padre."
+  },
+  {
+    "id": "ch04_s03",
+    "text": "Un lenguaje real necesita mucho más que números. En nuestro intérprete, cada valor de SparkScript se mapea a Python. Números como uno punto cero y cuarenta y dos son flotantes. Cadenas como Nova son texto. Los booleanos siguen siendo true o false, las listas son listas de Python, los mapas diccionarios y null equivale a None. Como el tipado es dinámico, cada valor lleva su etiqueta y cualquier variable admite cualquier tipo. Esto nos da una regla de veracidad clara: en SparkScript solo false y null se evalúan como falsos. El cero y las cadenas vacías son verdaderos, evitando errores donde datos faltantes se confunden con cero."
+  },
+  {
+    "id": "ch04_s04",
+    "text": "¿Dónde viven exactamente las variables? Dentro de un entorno: un mapa hash que une nombres con valores. La magia surge cuando cada entorno guarda un puntero a su padre. Las variables globales residen en la raíz, sin padre arriba. Al iniciar una función o bloque, creamos un mapa hijo vinculado al cuarto exterior. Buscar una variable implica mirar el mapa actual y subir por los punteros padre hasta hallarla. Si no aparece, no fue definida. Además, el sombreado sale natural: declarar name igual a Guest dentro de un if agrega una entrada local, así que imprimir name afuera sigue mostrando Nova intacta."
+  },
+  {
+    "id": "ch04_s05",
+    "text": "Ahora llamemos a una función. ¿Recuerdas greet de SparkScript, que recibe el parámetro who? Al hallar greet de Nova, el intérprete pausa al llamador y apila un marco nuevo en la pila de llamadas. Ese marco tiene su propio entorno, ligando who con la cadena Nova. Luego recorre el cuerpo sentencia por sentencia. Nota ese return escondido dentro del if. Retornar pronto no puede salir solo de un bloque: debe desenrollar todo hasta el llamador. Por eso lanzamos una señal ligera de retorno, la atrapamos en el borde de la función, sacamos el marco y devolvemos Hola, Nova, separando bien las llamadas recursivas."
+  },
+  {
+    "id": "ch04_s06",
+    "text": "Aquí el ámbito léxico desbloquea un superpoder genial: las clausuras. Imagina una fábrica llamada make counter. Dentro declara count en cero, define una función anidada inc que suma uno a count, y devuelve inc. Espera: al terminar make counter, ¿no debería desaparecer su marco local? No si capturamos una clausura. En vez de devolver código suelto, el intérprete agrupa la función junto al enlace del entorno donde nació. Imagina una mochila pequeña que carga count a todas partes. Cada llamada a tick abre esa mochila y sube count a uno, luego a dos. Dos contadores jamás chocan, ideal para reintentos y estado privado sin globales."
+  },
+  {
+    "id": "ch04_s07",
+    "text": "Con valores, ámbitos y llamadas listos, el control de flujo encaja solo. Un if prueba su condición según nuestra veracidad y corre solo la rama ganadora. While repite mientras la condición siga verdadera, y for t in topics asigna cada elemento. Los operadores and y or usan evaluación en cortocircuito: si el lado izquierdo ya decide el resultado, el derecho ni siquiera corre. Revisar ready antes de dividir hace las guardas rápidas y seguras. Si surge un fallo como dividir entre cero o usar una variable indefinida, en vez de colapsar, el intérprete lanza un error claro con la línea exacta y la traza de llamadas."
+  },
+  {
+    "id": "ch04_s08",
+    "text": "Corramos nuestro primer programa SparkScript de principio a fin. El lexer crea tokens, el parser arma el árbol y el intérprete recorre cada rama. Instantes después, la terminal imprime Hola, Nova, seguido de Aprendiendo lexing, Aprendiendo parsing y Aprendiendo agentes. Nuestro lenguaje cobra vida. Pero hay un truco oculto: en cada vuelta de un bucle, el intérprete salta por nodos dispersos y busca nombres en diccionarios una y otra vez. En scripts cortos se siente instantáneo; en bucles intensos de agentes se arrastra. En el capítulo cinco compilaremos el árbol a bytecode plano y armaremos una máquina virtual veloz que conserva todo SparkScript."
+  },
+  {
+    "id": "ch05_s01",
+    "text": "En el capítulo anterior, SparkScript cobró vida. Nuestro intérprete ejecutó bucles, funciones y clausuras. Funcionó, pero hay un detalle: recorrer un árbol enorme de objetos se vuelve lento rápido. En el capítulo cinco cambiamos ese paseo por velocidad real. Es hora de compilar SparkScript a bytecode y crear una máquina virtual."
+  },
+  {
+    "id": "ch05_s02",
+    "text": "¿Por qué se frena un intérprete de recorrido de árbol? Imagina leer un cuento donde cada frase está en una nota pegada en un cuarto distinto de tu casa. Corres más entre cuartos de lo que lees. Eso le hace al procesador: cada nodo vive disperso en memoria, unido por punteros. Pasar a un hijo obliga a perseguir punteros y perder la caché rápida. Además, se comprueba el tipo y se llama en recursión por cada signo más. Leer la caché L1 tarda cerca de un nanosegundo; esperar a la RAM, unos ochenta. Empaquetar instrucciones en un arreglo plano deja al CPU avanzar recto y precargar bytes."
+  },
+  {
+    "id": "ch05_s03",
+    "text": "Con el código en un arreglo plano surge una decisión clásica: ¿máquina virtual basada en pila o en registros? Imagina una pila como bandejas con resorte. Para calcular dos más tres, apilamos dos, apilamos tres y corremos op add. Saca ambos, los suma y apila cinco arriba. Sin números de ranura, las instrucciones son compactas y el compilador sencillo. Además es fácil portarla entre chips, por eso CPython y Java la prefieren. Una máquina de registros, usada por Lua cinco y V8 Ignition de JavaScript, nombra ranuras directas como add R3, R1, R2. Corre menos instrucciones, pero complica el compilador. En SparkScript gana la máquina de pila."
+  },
+  {
+    "id": "ch05_s04",
+    "text": "Diseñemos el formato bytecode de SparkScript. Cada bloque compilado trae dos arreglos: instrucciones crudas y una tabla de constantes. Si el programa usa la cadena Nova o el número uno punto cero, lo guardamos una vez en la tabla. La instrucción solo conserva un índice entero pequeño, manteniendo el bucle ligero. Conoce los opcodes clave: op const apila una constante; op load y op store mueven variables; op add suma junto a resta, multiplicación, división y comparaciones; op jump if false desvía ramas, op call llama funciones y op halt detiene todo. Y justo al lado reservamos op agent run, op tool call y op guard check para el Acto Tres."
+  },
+  {
+    "id": "ch05_s05",
+    "text": "¿Cómo convertimos un AST en bytes planos? Recorremos el árbol una vez emitiendo instrucciones en lugar de valores. La aritmética es fácil; el truco está en ramas y bucles. Al compilar un if, emitimos op jump if false para saltar el bloque si falla la condición. Problema: aún no compilamos el cuerpo, así que ignoramos la dirección destino. La solución es el parcheo de saltos. Como escribir ver página en blanco en un cuaderno, terminar el tema y volver atrás a llenar el número. Emitimos un cero provisional, guardamos su posición, compilamos el cuerpo y sobrescribimos el salto real. Else añade otro parche y while salta hacia atrás."
+  },
+  {
+    "id": "ch05_s06",
+    "text": "Con el bytecode listo, falta el motor que lo mueve: el bucle obtener, decodificar y ejecutar, latido de la máquina virtual. Guarda solo tres estados: el arreglo de código, una pila de valores y un puntero de instrucción, o IP, empezando en cero. En cada ciclo obtiene el byte en IP y lo avanza uno. Luego decodifica qué opcode llegó y ejecuta su regla. Op const apila desde la tabla; op add saca dos números, suma y apila el total. Ojo al orden en la resta: primero sale el derecho, luego el izquierdo. Como el código es plano y el IP un entero simple, vuela hasta op halt."
+  },
+  {
+    "id": "ch05_s07",
+    "text": "Antes de cargas reales, agreguemos dos redes de seguridad. Primero, limpieza automática de memoria. Los programas crean cadenas, listas y objetos sin parar. Un recolector de basura de marcado y barrido limpia en tres pasos: parte de las raíces activas, como pila y globales; marca todo objeto alcanzable; y barre el montón liberando lo no marcado, incluso ciclos enredados. Segundo, verificación estática ligera. ¿Recuerdas tool con query de tipo texto devolviendo texto? Revisar esos tipos tras el parsing detecta errores antes de correr un solo byte. Si pasas un número donde va texto, SparkScript avisa al compilar en vez de fallar en ejecución."
+  },
+  {
+    "id": "ch05_s08",
+    "text": "Mira lo construido en los Actos Uno y Dos. El texto entra al lexer y sale en tokens. El parser forma un AST. El compilador lo aplana en bytecode con parcheo de saltos y chequeo de tipos. La máquina virtual lo recorre con recolección de basura automática. Cada capa trabaja en armonía y con transparencia, desde el primer carácter hasta op halt. SparkScript ya no es tinta en papel: es un lenguaje veloz y determinista con opcodes para agentes integrados. Pero un lenguaje solo obedece lo que escribimos. ¿Y si el software pudiera razonar, planear y usar herramientas solo? Acto Tres: Conoce al agente de IA."
+  },
+  {
+    "id": "ch06_s01",
+    "text": "Bienvenido al Acto Tres de De la tinta a la inteligencia. En los dos primeros actos construimos un lenguaje real desde cero: lexer, parser, intérprete y máquina virtual de bytecode. Ahora el código es rápido y fiable. En el capítulo seis saltamos de programas fijos a flujos vivos. Conoce al agente de IA."
+  },
+  {
+    "id": "ch06_s02",
+    "text": "Se llama agente a casi cualquier cosa con un modelo de lenguaje, así que tracemos una línea clara entre tres sistemas. Primero, el chatbot clásico: envías un prompt, responde una vez y el humano decide qué sigue. Segundo, un flujo de trabajo: el desarrollador fija la ruta, paso A, paso B y paso C, como una receta estricta. Un agente autónomo cambia quién lleva el volante. En lugar de pasos fijos, recibe una meta. Observa la situación, elige su siguiente acción, revisa qué pasó y repite hasta completar la tarea. Mismo modelo debajo, control totalmente distinto arriba."
+  },
+  {
+    "id": "ch06_s03",
+    "text": "¿Qué transforma una simple llamada al modelo en un agente real? Casi todo agente en producción comparte seis capas en un plano limpio. Arriba está percepción, que traduce prompts, archivos y eventos en señales claras. Sigue razonamiento, donde el modelo evalúa opciones. Debajo está planificación, dividiendo una meta amplia en pasos alcanzables. La cuarta capa es memoria, con la charla inmediata y lecciones previas. La quinta es uso de herramientas, llamando funciones externas, leyendo código o buscando datos. Y como base que sostiene todo está la supervisión: presupuestos, validaciones y frenos duros que mantienen segura a Nova."
+  },
+  {
+    "id": "ch06_s04",
+    "text": "El corazón de casi todo agente sigue un ritmo sencillo llamado bucle ReAct: razonar y actuar. Es como un chef probando la salsa antes de sumar sal. Primero surge un pensamiento, donde el modelo revisa la meta y planea el mejor paso siguiente. Luego viene una acción: invocar una herramienta externa o entregar la respuesta final. Después llega una observación, donde el entorno devuelve lo que pasó realmente, no lo que el modelo imaginó. Con esa evidencia fresca, el bucle regresa a otro pensamiento. El ciclo se repite hasta cumplir una condición clara: se logra la meta o se agota el límite de pasos."
+  },
+  {
+    "id": "ch06_s05",
+    "text": "Aquí falla en la práctica el código descuidado. Si dejas que el modelo responda en texto libre, añade charla, olvida campos o cierra vago diciendo ya casi termino. Un bucle en código normal no puede guiarse por corazonadas. La solución es salida estructurada estricta. Damos un esquema JSON preciso, como una guía de carga con claves fijas: pensamiento, tipo de acción, nombre de herramienta, argumentos tipados, número de paso y bandera booleana done. Si entra un JSON inválido, el entorno lo atrapa y pide reintento limpio. Junto con un tope firme de max steps, Nova se mantiene predecible en lugar de girar sin fin."
+  },
+  {
+    "id": "ch06_s06",
+    "text": "Con el bucle seguro, moldeas cómo piensa el agente con dos mitades de contexto. Mantén estable el prompt del sistema: define identidad, reglas de seguridad, tono y uso de herramientas, como la lista de un piloto en cabina. Separa el estado dinámico, reemplazando meta actual, historial reciente y última observación en cada turno. Además cuentas con dos perillas. La temperatura regula la creatividad: al elegir herramientas o escribir JSON estricto, bájala a cero punto uno para respuestas firmes y repetibles; al idear opciones, súbela hacia cero punto nueve. Únela al presupuesto de razonamiento: ideas rápidas para enrutar y análisis profundo solo al planear lo difícil."
+  },
+  {
+    "id": "ch06_s07",
+    "text": "Llevemos todo eso directo a SparkScript, el lenguaje que hicimos en los Actos Uno y Dos. En vez de enterrar al agente en cincuenta líneas de pegamento, SparkScript lo vuelve ciudadano de primera. Mira esta declaración: escribimos agent Researcher, abrimos llaves y definimos todo claro: modelo rápido, memoria episódica, acceso a búsqueda, tope de cinco pasos y presupuesto de veinticinco centavos. Abajo guardamos la pregunta y ejecutamos run Researcher. ¿Recuerdas la máquina virtual del capítulo cinco? El compilador baja esa sola línea run a un opcode op agent run, envolviendo la especificación en un bucle ReAct protegido."
+  },
+  {
+    "id": "ch06_s08",
+    "text": "Detente un momento y mira lo que logramos. Nova ya no es un loro astuto esperando un prompt con suerte. En SparkScript tiene arquitectura, bucle de razonamiento, contratos estructurados, perillas finas y frenos integrados. Ahora mismo, sin embargo, Nova parece una mente brillante encerrada en un cuarto silencioso con un cuaderno. Planea con cuidado, hace buenas preguntas y arma JSON impecable, pero todavía no puede salir a consultar una web, leer una base de datos ni correr código. Eso cambia ahora. En el capítulo siete, Manos y ojos, conectamos herramientas, esquemas, aislamiento y MCP para actuar en el mundo real."
+  },
+  {
+    "id": "ch07_s01",
+    "text": "En el capítulo seis dimos a Nova un cerebro ReAct capaz de pensar, planear y reflexionar en bucle. Pero por ahora sigue siendo puro pensamiento sin tacto. Bienvenido al capítulo siete, Manos y ojos. Es hora de darle herramientas reales, API limpias y un enchufe universal llamado Protocolo de Contexto de Modelo, o MCP."
+  },
+  {
+    "id": "ch07_s02",
+    "text": "Imagina encerrar al mejor navegante del mundo en un cuarto sin ventanas. Memorizó cada atlas impreso, pero no puede ver el clima actual, mirar el reloj ni girar el timón. Un modelo de lenguaje solo funciona igual: su saber se congela al entrenarse. Carece de reloj en vivo, calculadora fiable y acceso a tus archivos o la web. Si pides el horario de trenes de hoy, solo puede adivinar con confianza. Las herramientas cambian todo: convierten palabras predichas en acción verificada. Le dan ojos para ver datos vivos y manos para calcular exacto y tocar archivos reales. Sin herramientas adivina; con ellas demuestra."
+  },
+  {
+    "id": "ch07_s03",
+    "text": "El gran secreto al llamar herramientas es que el modelo jamás corre código directo. Imagina a un chef pasando una comanda por la ventana de cocina. Primero, el modelo escribe un JSON con un identificador único, el nombre exacto de la herramienta y argumentos tipados, como pedir el clima de Tokio en grados Celsius. Segundo, tu entorno de ejecución toma la comanda, llama la función real afuera y recoge el resultado vivo. Tercero, devuelve un mensaje de observación al historial con el mismo identificador, evitando confusiones. Ahora el modelo lee hechos verificados en vez de adivinar y avanza hacia la respuesta final."
+  },
+  {
+    "id": "ch07_s04",
+    "text": "Pasar comandas solo sirve si ambos lados respetan el contrato. Eso exige validación estricta y buen diseño. En lugar de una palanca gigante que invita a accidentes, crea herramientas pequeñas y enfocadas, con verbos claros y descripciones precisas. Define cada parámetro con un esquema estricto: tipos explícitos, opciones permitidas y rangos lógicos, rechazando campos extra. Si el modelo alucina y pide el clima para novecientos noventa y nueve días, el validador actúa como guardia en la puerta: frena el argumento inválido y pide corrección antes de ejecutar una sola línea. Contratos claros hacen al agente exacto y fácil de depurar."
+  },
+  {
+    "id": "ch07_s05",
+    "text": "Al conectar varias herramientas surge otro dolor de cabeza. Tres aplicaciones de IA ligadas a cinco servicios pronto crean quince adaptadores frágiles que mantener. Aquí entra MCP, el puerto USB-C de los agentes de IA. Construyes un enchufe estándar y cualquier app compatible se conecta al instante. MCP divide el trabajo en tres roles limpios. El Host es tu aplicación principal, como un editor o asistente. Dentro vive el Cliente, con enlace bidireccional sobre JSON-RPC. Al otro lado espera el Servidor, exponiendo tres bloques: Herramientas para ejecutar acciones, Recursos para leer datos vivos y Prompts para flujos reutilizables."
+  },
+  {
+    "id": "ch07_s06",
+    "text": "En el mundo real las cosas fallan: la red parpadea, los servidores limitan llamadas y las API devuelven errores. El peor fallo es ocultarlos o dejar que un tropiezo tire al agente. Convierte cada fallo en una pista útil y devuelve un mensaje claro al bucle para que Nova se adapte. Ante conexiones inestables usa retroceso exponencial: espera un segundo, luego dos, luego cuatro, sin golpear la puerta. Si falla la herramienta principal, pasa a una alternativa segura. Y si una acción cambia estado real, como cobrar o enviar un correo, agrega una clave de idempotencia única para no repetirla jamás al reintentar."
+  },
+  {
+    "id": "ch07_s07",
+    "text": "Darle manos a un agente exige fronteras firmes. Piensa en el aislamiento como prestar a un aprendiz la llave de un banco de práctica, no del edificio entero. Todo código no confiable debe correr en un contenedor o máquina virtual aislada, con lista permitida de comandos y destinos, archivos en solo lectura y topes de tiempo y memoria. Si un script se cuelga, el temporizador lo frena limpio. Claves y tokens quedan en el entorno, nunca en el prompt. SparkScript integra esto en su sintaxis con tool search y tool run code, delegando en un entorno aislado. Gran poder envuelto en mínimo privilegio."
+  },
+  {
+    "id": "ch07_s08",
+    "text": "Mira cuánto avanzó Nova. En el capítulo seis activamos su cerebro con el bucle ReAct. Hoy, en el capítulo siete, le dimos manos y ojos reales: llamadas JSON estructuradas, validación estricta, MCP universal, reintentos inteligentes y herramientas de SparkScript aisladas con límites claros. Ya puede consultar datos vivos, probar código seguro y recuperarse si el mundo falla. Pero falta una gran pieza: cada vez que una charla crece o se reinicia, su cuaderno se borra. ¿Cómo hacer que recuerde pistas pasadas y busque en grandes bibliotecas? Nos vemos en el capítulo ocho, Recordándolo todo, con memoria y RAG."
+  },
+  {
+    "id": "ch08_s01",
+    "text": "En el capítulo siete, las herramientas y MCP dieron a Nova manos para actuar y ojos para ver el mundo. Pero cada vez que una sesión se reinicia, su bloc queda en blanco, como contratar a un gran detective sin libretas. Bienvenido al capítulo ocho, Recordándolo todo. Activemos memoria persistente, notas y RAG."
+  },
+  {
+    "id": "ch08_s02",
+    "text": "¿Y si pegamos cada mensaje y archivo en una ventana de contexto gigante? Tentador, ¿no? Esa idea choca pronto con tres muros. Primero, amnesia total al reiniciar la sesión, borrando todo a cero. Segundo, la factura de tokens se dispara, pues cada turno reenvía el historial entero. En el turno veinte pagas veinte veces el turno uno, y la latencia sube igual. Tercero, los modelos sufren el problema de perdido en el medio: recuerdan bien el inicio y el final, pero fallan si un dato clave queda enterrado al centro. Llenar el escritorio no vuelve más inteligente al agente; solo lo desordena."
+  },
+  {
+    "id": "ch08_s03",
+    "text": "Los humanos no metemos toda nuestra vida en la atención inmediata, y los buenos agentes tampoco. Usamos una arquitectura de memoria en tres niveles. El nivel uno es la memoria de trabajo: la ventana activa frente a Nova, como un escritorio pequeño con solo las notas de este paso, rápido y efímero. El nivel dos es la memoria episódica: el diario del detective con ejecuciones recientes, resultados, errores y lo que funcionó el martes. El nivel tres es la memoria semántica: una biblioteca fija de hechos destilados, reglas y documentación. Con el tiempo, las lecciones del diario pasan a los estantes. Separar velocidad, historia y saber duradero mantiene ágil a Nova."
+  },
+  {
+    "id": "ch08_s04",
+    "text": "Ahora llega un truco mágico. Cuando Nova busca en la biblioteca, las palabras clave exactas pierden sinónimos como fallo y defecto. Por eso convertimos texto en embeddings: listas de números creadas por un modelo. Imagina ubicar cada palabra en un mapa de significado. Los modelos reales usan cientos o miles de coordenadas, pero un mapa simple de dos números muestra el secreto: parser y tokens caen cerca de gramática, apuntando casi igual, mientras sándwich queda lejos. Para medir cercanía usamos similitud del coseno, el ángulo entre dos flechas. Ángulo pequeño significa sentido afín: parser y gramática marcan cero punto noventa y cinco; gramática y sándwich, apenas cero punto cero nueve."
+  },
+  {
+    "id": "ch08_s05",
+    "text": "Con embeddings listos, conectamos RAG, generación aumentada por recuperación. Imagínalo como un examen a libro abierto donde Nova consulta la biblioteca antes de responder. Primero cortamos documentos largos en fragmentos pequeños con diez a veinte por ciento de solapamiento para no partir ideas clave. Segundo, convertimos cada fragmento en vector. Tercero, los guardamos en un índice vectorial rápido para buscar vecinos cercanos. Cuarto, al llegar una pregunta, la volvemos vector y traemos los K fragmentos más próximos. Al final pegamos solo esos extractos en el prompt y pedimos citar archivo y línea. Menos conjeturas, muchas menos alucinaciones y respuestas verificables."
+  },
+  {
+    "id": "ch08_s06",
+    "text": "He aquí un secreto que separa demos de agentes de producción. La búsqueda vectorial pura tiene un punto ciego: capta el significado difuso, pero tropieza con cadenas exactas como un nombre de variable, un opcode de SparkScript o un código como error parse 42. Aquí brilla la búsqueda híbrida. Corremos dos buscadores en paralelo: BM25 por palabras clave clava identificadores exactos, mientras vectores atrapan conceptos y paráfrasis. Luego unimos ambas listas con fusión de rangos recíprocos y pasamos los mejores candidatos por un reordenador que los puntúa directo contra la pregunta. En consultas técnicas mixtas, la búsqueda híbrida con reordenación supera a ambos métodos por separado."
+  },
+  {
+    "id": "ch08_s07",
+    "text": "Por supuesto, una biblioteca que solo crece termina siendo un cajón de sastre. Un buen sistema también comprime, reflexiona y olvida. Tras una tarea larga, un paso ligero resume turnos viejos en notas breves en vez de guardar todo literal. La reflexión extrae lecciones duraderas, como notar que una prueba del parser exige un salto de línea final. La deduplicación fusiona datos repetidos, y las reglas de tiempo de vida expiran notas temporales antes de que estorben. Podar también protege datos privados. En SparkScript basta una línea por agente: Researcher usa memoria episódica de hallazgos y Coder recurre a memoria semántica del repositorio."
+  },
+  {
+    "id": "ch08_s08",
+    "text": "Toma un segundo para ver cuánto logramos en el Acto Tres. En el capítulo seis, Nova ganó cerebro con el bucle ReAct. En el siete, herramientas y MCP le dieron manos y ojos para tocar el mundo real. Y en el ocho, la memoria de trabajo, episódica y semántica le permite aprender y responder con pruebas. Un solo agente ya es muy capaz. Pero los grandes proyectos rara vez dependen de un genio solitario. En el Acto Cuatro, capítulo nueve, traemos a todo un equipo: unimos Researcher y Coder en un flujo y compilamos agent, tool, team y guard directo en SparkScript."
+  },
+  {
+    "id": "ch09_s01",
+    "text": "Bienvenido al Acto Cuatro, donde ambas mitades del viaje por fin encajan. En los últimos tres capítulos dimos a un agente cerebro, herramientas y memoria. Ahora abramos el plano. ¿Qué pasa al crear equipos de agentes e integrarlos directo en SparkScript? Esto es el capítulo nueve: Equipos de agentes."
+  },
+  {
+    "id": "ch09_s02",
+    "text": "Antes de contratar a todo un equipo, recuerda la regla uno: empieza con un buen agente. Un agente enfocado con reglas claras y buenas herramientas cuesta menos, es más rápido y más fácil de depurar. Dividir algo simple entre tres agentes es como pedir a tres chefs que hiervan una olla de agua: solo hay más vapor, cena lenta y tropiezos. Los equipos valen la pena ante fronteras reales: tareas con distintas herramientas o permisos, contextos ruidosos que dañan la precisión, subtareas independientes en paralelo o un crítico que atrapa fallos del redactor. Divide por claridad real, nunca por moda."
+  },
+  {
+    "id": "ch09_s03",
+    "text": "Cuando un equipo sí aporta valor, casi todos siguen cinco patrones probados. Primero, la cadena de prompts: una línea de montaje donde A redacta, B revisa y C pule en orden. Segundo, el enrutador: un recepcionista inteligente que envía cada pedido al especialista de documentación, código o cálculo. Tercero, distribución en paralelo: partir una consulta grande en piezas independientes que corren juntas y luego unir resultados. Cuarto, orquestador y trabajadores: un planificador divide metas abiertas, delega y mezcla respuestas. Quinto, evaluador y optimizador: un generador crea y un evaluador critica hasta alcanzar la calidad exigida. Cinco formas simples, enorme flexibilidad."
+  },
+  {
+    "id": "ch09_s04",
+    "text": "Un equipo rinde tanto como su comunicación. Si los agentes pasan párrafos vagos, recrean el juego del teléfono descompuesto: al cuarto salto desaparecen cifras, cambian requisitos y el programador construye otra cosa. La solución viene de la ingeniería de software: contratos de entrega tipados y estado compartido. En vez de susurrar relatos libres, Researcher emite un paquete estructurado con emisor, destino, meta, hechos verificados, fuentes y tokens gastados. Esos paquetes viajan por una cola ordenada hacia un tablero de estado compartido. Todos leen una sola fuente de verdad, cada entrega se valida y registra, y el equipo no pierde el rumbo."
+  },
+  {
+    "id": "ch09_s05",
+    "text": "Llega la gran fusión prometida en el capítulo uno. En lugar de ocultar agentes en código pegote, elevamos cuatro palabras al propio SparkScript: tool, agent, team y guard. Mira cómo todo el compilador se enciende a la vez. Primero, el lexer del capítulo dos escanea el texto y marca agent como palabra clave junto a Researcher, llaves, model y fast. Luego, el parser del capítulo tres construye un nodo AST llamado declaración agent. De ese árbol cuelgan nombre, modelo, memoria, herramientas permitidas y límites de pasos y presupuesto. Como las reglas viven en el árbol, cualquier campo faltante falla al compilar antes de ejecutarse."
+  },
+  {
+    "id": "ch09_s06",
+    "text": "Cuando el parser arma ese árbol, toma el mando la máquina virtual del capítulo cinco. Sin inventar un motor aparte, compilamos primitivas de agentes en tres nuevos opcodes: op guard check, op tool call y op agent run. Imagina el mismo bucle obtener, decodificar y ejecutar avanzando por el bytecode. Apila el prompt, la referencia a Researcher, el tope de pasos y el presupuesto en dólares. Antes de llamar al modelo, op guard check verifica esos límites dentro de la máquina virtual y frena sin gastar un centavo si algo se rompe. Solo tras aprobar corren op tool call y op agent run. Inteligencia flexible, control determinista."
+  },
+  {
+    "id": "ch09_s07",
+    "text": "Mira qué limpio se ve un equipo real en SparkScript. En solo once líneas legibles declaramos a Researcher con modelo rápido, memoria episódica y búsqueda tipada, y a Coder con modelo inteligente, memoria semántica y ejecución aislada. Debajo va una línea guard limitando a seis pasos y un dólar total. Y la pieza central: let demo igual a team Researcher y Coder, flecha pipeline, construye un pequeño lexer. Researcher reúne hechos precisos, guard verifica el presupuesto, la entrega estructurada pasa a Coder y sale un lexer probado. ¿Buscas velocidad? Cambia pipeline por parallel y correrán a la vez."
+  },
+  {
+    "id": "ch09_s08",
+    "text": "Respira y contempla todo este lienzo. Partimos de una hoja en blanco y volvimos caracteres en tokens, árboles de sintaxis y bytecode veloz. Luego enseñamos al sistema a razonar, usar herramientas, recordar sesiones y coordinar equipos enteros en un solo lenguaje. Ambos mundos forman ahora un único plano vivo. Pero la buena ingeniería no se detiene cuando una demo funciona. ¿Qué ocurre si un agente entra en bucle, obedece texto malicioso o vacía tu presupuesto de noche? Eso nos lleva al gran final, capítulo diez: Confianza y lanzamiento, con barreras, evaluaciones, trazas y un despliegue seguro."
+  },
+  {
+    "id": "ch10_s01",
+    "text": "Llegamos al capítulo final. En el nueve enseñamos a SparkScript a coordinar equipos de agentes como código nativo. Ahora toca marcar la diferencia entre una demo curiosa y un sistema fiable. Bienvenido a Confianza y lanzamiento, donde sumamos barreras, trazas, evaluaciones y cerramos el viaje."
+  },
+  {
+    "id": "ch10_s02",
+    "text": "Antes de celebrar, pongámonos lentes escépticos para ver cómo fallan los agentes en producción. Hay cuatro modos clásicos. Primero, el bucle infinito silencioso, llamando cuarenta veces la misma herramienta esperando otro resultado. Segundo, la inyección de prompts, donde texto no confiable de una web cuela órdenes ocultas para secuestrar la meta. Tercero, mal uso de herramientas: parámetros erróneos, borrar el registro equivocado o enviar un correo antes de verificar datos. Y cuarto, la factura desbocada, donde una sola tarea curiosa quema cuarenta dólares en noventa segundos sin que nadie mire. Si asumes perfección en cada llamada, la realidad te dará una lección rápida."
+  },
+  {
+    "id": "ch10_s03",
+    "text": "Por eso pedir por favor en un prompt jamás basta. Un prompt solo sugiere con amabilidad; el código determinista hace cumplir la ley. Imagina las barreras como rieles de acero en una montaña rusa: disfrutas toda la emoción porque descarrilar es imposible. En SparkScript escribimos guard max steps menor o igual a seis y budget menor o igual a un dólar. La máquina virtual revisa esa regla antes de cada paso. Además sumamos cortacircuitos que paran tras tres fallos seguidos, validadores estrictos de esquema y aprobaciones humanas antes de acciones riesgosas como desplegar o transferir dinero. Los prompts sugieren; el entorno garantiza."
+  },
+  {
+    "id": "ch10_s04",
+    "text": "Aun con sólidas barreras, algo extraño acabará ocurriendo, y adivinar te hará perder la tarde. Necesitas rayos X en cada ejecución: eso es observabilidad y depuración por trazas. Piensa en la caja negra de un avión. En cada corrida el entorno graba un árbol reproducible de tramos: cada pensamiento, llamada a herramienta, entradas y salidas exactas, milisegundos, tokens y fracciones de centavo. Revisando la corrida paso a paso ves al instante que buscar tardó nueve décimas de segundo y la guarda solo ocho milisegundos. Si no puedes trazarlo, no puedes confiar en ello."
+  },
+  {
+    "id": "ch10_s05",
+    "text": "Hablemos del hábito que separa aficionados de ingenieros serios de agentes: las suites de evaluación. Mirar tres charlas exitosas y sentir buena vibra no es ingeniería. Los sistemas cambian siempre: ajustar una frase en un prompt arregla un caso y rompe cinco en silencio. Por eso creamos una suite dorada de pruebas reales. Para salidas objetivas corremos aserciones deterministas de código. Para redacción o calidad abierta añadimos un segundo modelo juez con rúbrica clara. Seguimos la tasa de acierto en cada versión: subir de cincuenta y cuatro por ciento en un prompt suelto a noventa y cuatro con herramientas, memoria y barreras, frenando despliegues ante regresiones."
+  },
+  {
+    "id": "ch10_s06",
+    "text": "Admiremos toda la máquina corriendo junta de la tinta a la inteligencia. Parte de un archivo llamado launch punto spark. Primero, el lexer escanea caracteres en tokens tipados. Luego el parser de Pratt los vuelve un AST que respeta cada precedencia. Después el compilador emite bytecode compacto para la máquina virtual. Al llegar al equipo en pipeline, la máquina dispara op agent run, lanzando a Researcher y Coder en secuencia estricta. Antes de cada herramienta y paso del modelo, op guard check confirma el tope de seis pasos y un dólar. Al final sale un mini lexer funcional y probado, con trazas completas, chequeos automáticos y evidencia real."
+  },
+  {
+    "id": "ch10_s07",
+    "text": "Ya viste cada engranaje bajo el capó tanto de lenguajes de programación como de agentes de IA: no quedan cajas negras mágicas. ¿Qué deberías construir este fin de semana? Empieza pequeño, pues veinte líneas funcionando valen más que cero páginas ambiciosas. Día uno: un intérprete calculadora de cincuenta líneas. Día dos: suma variables, condicionales y funciones con ámbito. Día tres: envuelve un modelo en un bucle ReAct con límite de pasos. Día cuatro: expón esa herramienta vía MCP para cualquier cliente compatible. Día cinco: inventa tu propio lenguaje específico de dominio para un problema que de verdad te importe."
+  },
+  {
+    "id": "ch10_s08",
+    "text": "Respira hondo y mira qué lejos llegamos juntos. Diez capítulos atrás solo había una hoja crema en blanco, un lápiz y curiosidad. De caracteres sueltos a tokens, árboles, máquinas virtuales, memoria, herramientas, equipos y barreras, Sketch y Nova caminaron cada paso a tu lado. El software no es un castillo cerrado hecho por magos lejanos: es tinta, lógica y oficio cuidadoso ordenados idea por idea. Cuando una tecnología nueva te intimide, saca una hoja limpia, dibuja las cajas y empieza pequeño. Gracias por ver De la tinta a la inteligencia. Toda gran herramienta nació como un boceto en blanco."
+  }
+]
