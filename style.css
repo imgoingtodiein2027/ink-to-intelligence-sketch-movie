@@ -540,12 +540,22 @@ kbd {
 }
 
 @media (max-width: 1024px) {
-  .layout { grid-template-columns: 1fr; padding: 14px; }
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .layout > section { min-width: 0; }
   .sidebar { position: static; max-height: 460px; }
 }
 @media (max-width: 640px) {
-  .topbar { padding: 12px 14px; }
+  html, body { overflow-x: hidden; }
+  .topbar { padding: 10px 12px; flex-wrap: wrap; gap: 10px; }
+  .topbar-links { width: 100%; }
+  .topbar-links .btn { flex: 1; justify-content: center; padding: 7px 10px; font-size: 0.8rem; }
   .brand h1 { font-size: 1.05rem; }
-  .controls { padding: 10px 12px; }
+  .layout { padding: 10px; gap: 14px; }
+  .controls { padding: 10px 10px 12px; }
+  .seek-row { gap: 6px; flex-wrap: wrap; }
+  .seek-bar { order: -1; flex: 1 0 100%; width: 100%; min-width: 0; }
+  .time-code { font-size: 0.74rem; }
+  .select-wrap { padding: 3px 6px; }
+  .select-wrap select { max-width: 112px; font-size: 0.78rem; }
   .vol-slider { width: 52px; }
 }
