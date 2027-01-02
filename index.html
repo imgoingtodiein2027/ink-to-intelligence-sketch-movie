@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SparkScript: Code &amp; AI Agents Movie — Watch Free (58m 39s)</title>
+  <meta name="description" content="Watch the 58-minute hand-drawn animated sketch movie on building your own coding language (SparkScript) and AI agents — with 5 neural voiceovers and 10 language subtitles." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">⚡</div>
+      <div>
+        <h1>SparkScript: Code &amp; AI Agents Movie</h1>
+        <p>58m 39s Hand-Drawn Sketch Film • 5 Neural Voices • 10 Subtitles</p>
+      </div>
+    </div>
+    <nav class="topbar-links">
+      <button id="shareBtn" class="btn" type="button">🔗 Share timestamp</button>
+      <a class="btn btn-accent" href="https://github.com/imgoingtodiein2027/spark-code-agents-movie" target="_blank" rel="noopener">GitHub Repo ↗</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <section>
+      <div class="player-card">
+        <div id="stage" class="stage">
+          <video id="video" playsinline preload="metadata" poster="gallery/frame_ch01_sparkscript.png"></video>
+          <audio id="audio" preload="metadata"></audio>
+          <div id="buffering" class="buffering">⏳ Syncing audio &amp; video…</div>
+          <div class="subtitle-overlay">
+            <div id="subPill" class="subtitle-pill"></div>
+          </div>
+          <button id="bigPlay" class="big-play" type="button" aria-label="Play movie">▶</button>
+        </div>
+
+        <div class="controls">
+          <div class="seek-row">
+            <span id="chTime" class="time-code">00:00 / 06:11</span>
+            <input id="seekBar" class="seek-bar" type="range" min="0" max="1000" value="0" aria-label="Seek within chapter" />
+            <span id="globalTime" class="time-code">00:00 / 58:39</span>
+          </div>
+          <div class="ctrl-row">
+            <div class="ctrl-group">
+              <button id="prevBtn" class="icon-btn" type="button" title="Previous chapter (P)">⏮</button>
+              <button id="playBtn" class="icon-btn" type="button">▶ Play</button>
+              <button id="nextBtn" class="icon-btn" type="button" title="Next chapter (N)">⏭</button>
+              <button id="muteBtn" class="icon-btn" type="button" title="Mute (M)">🔊</button>
+              <input id="volSlider" class="vol-slider" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
+            </div>
+            <div class="ctrl-group">
+              <label class="select-wrap" title="Voiceover language">
+                🎙 <select id="audioSel" aria-label="Voiceover language"></select>
+              </label>
+              <label class="select-wrap" title="Subtitle language">
+                CC <select id="subSel" aria-label="Subtitle language"></select>
+              </label>
+              <label class="select-wrap" title="Subtitle size">
+                Aa <select id="subSizeSel" aria-label="Subtitle size">
+                  <option value="sm">Small</option>
+                  <option value="md" selected>Normal</option>
+                  <option value="lg">Large</option>
+                </select>
+              </label>
+              <label class="select-wrap" title="Playback speed">
+                ⏱ <select id="speedSel" aria-label="Playback speed">
+                  <option value="0.75">0.75×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="1.25">1.25×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2×</option>
+                </select>
+              </label>
+              <button id="fsBtn" class="icon-btn" type="button" title="Fullscreen (F)">⛶</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="now-playing">
+          <div>
+            <div id="nowKicker" class="now-kicker">CHAPTER 01 • ACT 1 • CURIOUS</div>
+            <h2 id="nowTitle" class="now-title">The Blank Page</h2>
+            <p id="nowSub" class="now-sub">Why Invent a Coding Language?</p>
+            <div class="chips">
+              <span class="chip">Clean video (no double subs)</span>
+              <span class="chip">Auto-plays Ch 01 → Ch 10</span>
+              <span class="chip">Free &amp; open source</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="below-tabs">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="tabTranscript" type="button">📜 Live Screenplay</button>
+          <button class="tab-btn" data-tab="tabGallery" type="button">🖼️ Frame Gallery</button>
+          <button class="tab-btn" data-tab="tabDownloads" type="button">⬇️ Downloads</button>
+        </div>
+        <div id="tabTranscript" class="tab-panel active">
+          <div id="transcriptBox"></div>
+        </div>
+        <div id="tabGallery" class="tab-panel">
+          <div id="galleryBox" class="gallery-grid"></div>
+        </div>
+        <div id="tabDownloads" class="tab-panel">
+          <div id="downloadsBox" class="dl-grid"></div>
+        </div>
+      </div>
+
+      <p class="kbd-hint">
+        Shortcuts: <kbd>Space</kbd> Play/Pause • <kbd>←</kbd>/<kbd>→</kbd> ±10s • <kbd>C</kbd> Subtitles • <kbd>M</kbd> Mute • <kbd>F</kbd> Fullscreen • <kbd>P</kbd>/<kbd>N</kbd> Prev/Next Chapter
+      </p>
+    </section>
+
+    <aside class="sidebar">
+      <div class="side-head">
+        <h2>Chapters</h2>
+        <span>10 • 58:39</span>
+      </div>
+      <div id="chList" class="ch-list"></div>
+    </aside>
+  </main>
+
+  <script src="movie_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

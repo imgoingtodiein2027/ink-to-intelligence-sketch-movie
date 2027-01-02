@@ -1,4 +1,9 @@
-# Ink to Intelligence: Building Your Own Coding Language & AI Agents
+# SparkScript: Code & AI Agents Movie
+
+> **▶️ Watch Online (Free, No Download):** [**https://imgoingtodiein2027.github.io/spark-code-agents-movie/**](https://imgoingtodiein2027.github.io/spark-code-agents-movie/)
+> Stream all **58m 39s** directly in your browser with **5 selectable neural voiceovers** (`EN`, `HI`, `ES`, `DE`, `ZH`), **10 selectable UTF-8 subtitles** (`en`, `hi`, `ta`, `te`, `bn`, `mr`, `es`, `fr`, `de`, `zh`), clean no-double-subtitle video, live screenplay, frame gallery, and keyboard shortcuts!
+
+*(Originally created as Ink to Intelligence: Building Your Own Coding Language & AI Agents.)*
 
 A **58-minute, 39-second** (`3,519.33 s`, `52,790` frames) hand-drawn animated sketch feature film explaining how to design your own programming language (**SparkScript** `.spark`) and build autonomous AI agents from scratch — complete with smooth neural voiceovers, procedural SFX, mood-matched ducked ambient score, **10 language subtitles**, **5 completed free neural audio tracks**, and an **offline 74-language dubbing engine**.
 
