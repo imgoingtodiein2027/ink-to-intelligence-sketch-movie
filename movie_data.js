@@ -718,10 +718,45 @@ window.MOVIE_DATA = {
       "file": "movies/audio_tracks/ink_to_intelligence_hi.m4a"
     },
     {
+      "code": "ta",
+      "label": "தமிழ் (Tamil)",
+      "voice": "ta-IN-ValluvarNeural",
+      "file": "movies/audio_ch/ta/ch01.m4a",
+      "chapterOnly": true
+    },
+    {
+      "code": "te",
+      "label": "తెలుగు (Telugu)",
+      "voice": "te-IN-MohanNeural",
+      "file": "movies/audio_ch/te/ch01.m4a",
+      "chapterOnly": true
+    },
+    {
+      "code": "bn",
+      "label": "বাংলা (Bengali)",
+      "voice": "bn-IN-BashkarNeural",
+      "file": "movies/audio_ch/bn/ch01.m4a",
+      "chapterOnly": true
+    },
+    {
+      "code": "mr",
+      "label": "मराठी (Marathi)",
+      "voice": "mr-IN-ManoharNeural",
+      "file": "movies/audio_ch/mr/ch01.m4a",
+      "chapterOnly": true
+    },
+    {
       "code": "es",
       "label": "Español (Spanish)",
       "voice": "es-MX-JorgeNeural",
       "file": "movies/audio_tracks/ink_to_intelligence_es.m4a"
+    },
+    {
+      "code": "fr",
+      "label": "Français (French)",
+      "voice": "fr-FR-YvesNeural",
+      "file": "movies/audio_ch/fr/ch01.m4a",
+      "chapterOnly": true
     },
     {
       "code": "de",

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SparkScript: Code &amp; AI Agents Movie — Watch Free (58m 39s)</title>
   <meta name="description" content="Watch the 58-minute hand-drawn animated sketch movie on building your own coding language (SparkScript) and AI agents — with 5 neural voiceovers and 10 language subtitles." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f59e0b'/%3E%3Cpath d='M36 10L16 36h15l-3 18 20-26H33z' fill='%230f172a'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -13,7 +14,7 @@
       <div class="brand-badge">⚡</div>
       <div>
         <h1>SparkScript: Code &amp; AI Agents Movie</h1>
-        <p>58m 39s Hand-Drawn Sketch Film • 5 Neural Voices • 10 Subtitles</p>
+        <p>58m 39s Hand-Drawn Sketch Film • 10 Neural Voices • 10 Subtitles</p>
       </div>
     </div>
     <nav class="topbar-links">
@@ -26,9 +27,16 @@
     <section>
       <div class="player-card">
         <div id="stage" class="stage">
-          <video id="video" playsinline preload="metadata" poster="gallery/frame_ch01_sparkscript.png"></video>
+          <video id="video" playsinline webkit-playsinline preload="metadata" poster="gallery/frame_ch01_sparkscript.png"></video>
           <audio id="audio" preload="metadata"></audio>
-          <div id="buffering" class="buffering">⏳ Syncing audio &amp; video…</div>
+          <div id="buffering" class="buffering" role="status">
+            <span class="spinner"></span>
+            <span id="bufText">Buffering…</span>
+          </div>
+          <div id="errBanner" class="err-banner" role="alert">
+            <span id="errText">Playback interrupted.</span>
+            <button id="retryBtn" class="btn btn-accent" type="button">Retry</button>
+          </div>
           <div class="subtitle-overlay">
             <div id="subPill" class="subtitle-pill"></div>
           </div>
@@ -83,9 +91,9 @@
             <h2 id="nowTitle" class="now-title">The Blank Page</h2>
             <p id="nowSub" class="now-sub">Why Invent a Coding Language?</p>
             <div class="chips">
+              <span class="chip">Fast per-chapter streaming (~2.8 MB audio)</span>
+              <span class="chip">Audio-master smooth sync</span>
               <span class="chip">Clean video (no double subs)</span>
-              <span class="chip">Auto-plays Ch 01 → Ch 10</span>
-              <span class="chip">Free &amp; open source</span>
             </div>
           </div>
         </div>
